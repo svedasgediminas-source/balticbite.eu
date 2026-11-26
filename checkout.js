@@ -229,4 +229,129 @@ function load(){
 load();
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}};
 BB.on("lang",rerender);BB.on("market",rerender);BB.on("cart",rerender);
+
+/* ---------- withdrawal form "Atsisakyti sutarties" (EU 2023/2673 art. 11a) ----------
+   Mounted by index.html (renderInfo) into #wdHost in the info dialog (topics withdraw and terms); the footer link opens it.
+   Texts: T[lang].wd. POST {API}/api/public/withdrawals. The notice is only "received": no mail is promised as already sent. */
+const wcss=document.createElement("style");
+wcss.textContent=`
+#wdHost [hidden]{display:none!important}
+#wdHost{scroll-margin-top:12px}
+#wdHost fieldset{border:0;margin:0 0 4px;padding:0;min-width:0}
+#wdHost legend{font-size:14px;color:var(--ink-2);margin:0 0 6px;padding:0}
+#wdHost .f{display:block;margin:0 0 12px}
+#wdHost .f>span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:5px}
+#wdHost input[type=text],#wdHost input[type=email],#wdHost textarea{display:block;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--field);border-radius:3px;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--fb)}
+#wdHost textarea{min-height:84px;resize:vertical}
+#wdHost input:focus,#wdHost textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#wdHost .opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1px solid var(--line-2);border-radius:3px;margin-bottom:8px;cursor:pointer;font-size:15.5px;color:var(--ink)}
+#wdHost .opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#wdHost .opt input,#wdHost .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+#wdHost .hint{display:block;font-size:13.5px;color:var(--ink-3);margin-top:5px}
+#wdHost .acc{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;font-size:15.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+#wdHost .note{font-size:13.5px;line-height:1.45;color:var(--ink-3);margin:8px 0 12px}
+#wdHost .err{margin:12px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg-2);font-size:14.5px;color:var(--ink)}
+#wdHost .btn{width:100%;min-height:50px}
+#wdHost .wd-ok{padding:14px 16px;border-left:3px solid var(--accent);background:var(--bg-2)}
+#wdHost .wd-ok h3{margin:0 0 10px}
+#wdHost .wd-ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px;font-size:15px}
+#wdHost .wd-ok dt{color:var(--ink-2)}#wdHost .wd-ok dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}
+#wdHost .wd-ok p{margin:0}
+.foot .fl.fl-wd{font-weight:600}
+`;
+document.head.appendChild(wcss);
+
+const WLOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
+let WD={order:"",email:"",mode:"all",list:"",note:"",accept:false},wdDone=null,wdBusy=false,wdHost=null;
+const wt=()=>BB.D().wd||BB.T.en.wd;
+function wdWhen(iso){
+  const d=new Date(iso);if(isNaN(d))return "";
+  try{return d.toLocaleString(WLOC[BB.lang()]||"en-GB",{dateStyle:"medium",timeStyle:"short"})}catch(e){return d.toLocaleString()}
+}
+/* one item per line: "code × qty" (separator × * ; or " x "); no separator = quantity 1 (a code may itself contain spaces) */
+function wdParse(txt){
+  const lines=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return{empty:true};
+  if(lines.length>100)return{max:true};
+  const items=[];
+  for(const l of lines){
+    const m=/^(.+?)\s*(?:×|\*|;|\sx\s)\s*(\d{1,4})$/i.exec(l);
+    const sku=(m?m[1]:l).trim(),qty=m?+m[2]:1;
+    if(!sku||sku.length>64||qty<1||qty>999)return{bad:l};
+    items.push({sku,qty});
+  }
+  return{items};
+}
+function wdRender(err){
+  if(!wdHost||!wdHost.isConnected)return;
+  const t=wt(),w=WD,v=k=>esc(w[k]);
+  if(wdDone){
+    const when=wdWhen(wdDone.at);
+    wdHost.innerHTML=`<h3>${esc(t.t)}</h3><div class="wd-ok" role="status" tabindex="-1"><h3>${esc(t.okT)}</h3><dl><dt>${esc(t.okNr)}</dt><dd>${esc(wdDone.receipt)}</dd>${when?`<dt>${esc(t.okAt)}</dt><dd>${esc(when)}</dd>`:""}</dl><p>${esc(t.okP)}</p></div>`;
+    return;
+  }
+  wdHost.innerHTML=`<h3>${esc(t.t)}</h3><p>${esc(t.intro)}</p>
+  <form class="wd-f" novalidate>
+    <label class="f"><span>${esc(t.ordL)}</span><input type="text" name="order" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${v("order")}"></label>
+    <label class="f"><span>${esc(t.emL)}</span><input type="email" name="email" required maxlength="160" autocomplete="email" value="${v("email")}"></label>
+    <fieldset><legend>${esc(t.itL)}</legend>
+      <label class="opt"><input type="radio" name="mode" value="all"${w.mode==="all"?" checked":""}><span>${esc(t.all)}</span></label>
+      <label class="opt"><input type="radio" name="mode" value="some"${w.mode==="some"?" checked":""}><span>${esc(t.some)}</span></label>
+      <label class="f" data-list${w.mode==="some"?"":" hidden"}><span>${esc(t.listL)}</span><textarea name="list" maxlength="6000" spellcheck="false" placeholder="${esc(t.listP)}">${v("list")}</textarea><small class="hint">${esc(t.listP)}</small></label>
+    </fieldset>
+    <label class="f"><span>${esc(t.noteL)}</span><textarea name="note" maxlength="1000">${v("note")}</textarea></label>
+    <label class="acc"><input type="checkbox" name="accept"${w.accept?" checked":""}><span>${esc(t.acc)}</span></label>
+    <p class="note">${esc(t.notice)}</p>
+    <div id="wdErr" aria-live="polite">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>
+    <button type="submit" class="btn btn-p"${wdBusy?" disabled":""}>${esc(wdBusy?t.sending:t.btn)}</button>
+  </form>`;
+}
+async function wdSubmit(f){
+  if(wdBusy)return;
+  const t=wt(),el=f.elements,fail=(k,field,extra)=>{
+    const box=f.querySelector("#wdErr");box.innerHTML='<p class="err" role="alert"></p>';
+    box.firstChild.textContent=(t.e[k]||t.e.any).replace("{l}",extra||"");
+    if(field)field.focus()};
+  const order=el.order.value.trim(),email=el.email.value.trim();
+  if(!order)return fail("order",el.order);
+  if(!/^[A-Za-z0-9][A-Za-z0-9-]{2,39}$/.test(order))return fail("orderF",el.order);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return fail("email",el.email);
+  let items="all";
+  if(WD.mode==="some"){
+    const p=wdParse(el.list.value);
+    if(p.empty)return fail("items",el.list);
+    if(p.max)return fail("itemsMax",el.list);
+    if(p.bad)return fail("itemsF",el.list,p.bad);
+    items=p.items;
+  }
+  if(!el.accept.checked)return fail("accept",el.accept);
+  const body={order_number:order,email,items,market:MK()};
+  const note=el.note.value.trim();if(note)body.note=note;
+  wdBusy=true;wdRender();
+  let r,data={};
+  try{r=await fetch(API+"/api/public/withdrawals",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});data=await r.json().catch(()=>({}))}
+  catch(x){wdBusy=false;wdRender(wt().e.net);return}
+  wdBusy=false;
+  if(r.status===201&&data&&data.ok&&data.receipt){
+    wdDone={receipt:String(data.receipt),at:data.received_at};
+    WD={order:"",email:"",mode:"all",list:"",note:"",accept:false};
+    wdRender();
+    const ok=wdHost&&wdHost.querySelector(".wd-ok");if(ok)ok.focus({preventScroll:true});
+    return;
+  }
+  const e=wt().e,code=r.status===429?"rate":data&&data.error;
+  const k=code==="rate"?"rate":code==="order_number"?"orderF":code==="email"?"email":code==="items"?"itemsS":"any";
+  wdRender(e[k]||e.any);
+}
+BB.mountWithdraw=function(host){
+  if(!host)return;
+  wdHost=host;wdRender();
+  host.addEventListener("input",e=>{const n=e.target.name;if(n==="order"||n==="email"||n==="list"||n==="note")WD[n]=e.target.value});
+  host.addEventListener("change",e=>{
+    const n=e.target.name;
+    if(n==="mode"){WD.mode=e.target.value;const l=host.querySelector("[data-list]");if(l)l.hidden=WD.mode!=="some"}
+    else if(n==="accept")WD.accept=e.target.checked;
+  });
+  host.addEventListener("submit",e=>{e.preventDefault();return wdSubmit(e.target)});
+};
 })();
