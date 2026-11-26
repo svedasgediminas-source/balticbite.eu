@@ -64,9 +64,6 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
 };
 const s=()=>S[BB.lang()]||S.en;
 const MK=()=>BB.market()==="de"?"DE":"LT";
-/* DE pristatymą savininkas įjungia admin nustatymuose (orders_de_open); kol išjungta – DE rinkoje užsakyti negalima */
-const deOff=()=>!!(cfg&&MK()==="DE"&&cfg.DE&&cfg.DE.open===false);
-const isOpen=()=>!!(cfg&&cfg.open&&!deOff());
 
 /* ---------- styles (site tokens) ---------- */
 const css=document.createElement("style");
@@ -208,7 +205,6 @@ $("#coF").addEventListener("submit",async e=>{
     draft={};renderOk(data);return}
   const code=r.status===429?"rate":data.error;
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
-  if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm(BB.D().deClosed);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
 $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCart()});
@@ -216,13 +212,12 @@ $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCa
 /* ---------- cart button ---------- */
 function setButton(){
   const b=document.getElementById("checkout"),n=document.getElementById("cNote");if(!b)return;
-  if(isOpen()){b.removeAttribute("aria-disabled");if(n)n.hidden=true}
-  else{b.setAttribute("aria-disabled","true");if(n){n.hidden=false;const sp=n.querySelector("span"),k=deOff()?"deClosed":"checkoutNote";
-    if(sp){sp.setAttribute("data-t",k);sp.textContent=BB.D()[k]}}}
+  if(cfg&&cfg.open){b.removeAttribute("aria-disabled");if(n)n.hidden=true}
+  else{b.setAttribute("aria-disabled","true");if(n)n.hidden=false}
 }
 BB.checkout=function(opener){
   const t=BB.D();
-  if(!isOpen()){BB.toast(t.checkout,deOff()?t.deClosed:t.checkoutNote,null,"info");return}
+  if(!cfg||!cfg.open){BB.toast(t.checkout,t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
@@ -234,7 +229,6 @@ function load(){
 load();
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}};
 BB.on("lang",rerender);BB.on("market",rerender);BB.on("cart",rerender);
-BB.on("lang",setButton);BB.on("market",setButton);
 
 /* ---------- withdrawal form "Atsisakyti sutarties" (EU 2023/2673 art. 11a) ----------
    Mounted by index.html (renderInfo) into #wdHost in the info dialog (topics withdraw and terms); the footer link opens it.
