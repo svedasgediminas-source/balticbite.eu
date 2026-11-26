@@ -14,7 +14,7 @@ const S={
 lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas ir pavardė",email:"El. paštas",phone:"Telefonas",
   dlv:"Pristatymas",pastomatas:"Į paštomatą",kurjeris:"Kurjeriu į namus",lockerL:"Paštomatas (tinklas, miestas, adresas)",lockerP:"pvz. LP Express, Vilnius, Ozo g. 25",
   addr:"Adresas",city:"Miestas",zip:"Pašto kodas",comment:"Pastaba (nebūtina)",items:"Prekės",ship:"Pristatymas",free:"nemokamai",total:"Iš viso",
-  accept:"Sutinku su pirkimo sąlygomis:",shipL:"pristatymas",retL:"grąžinimas",payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
+  acc:["Sutinku su ","pirkimo sąlygomis",", ","privatumo politika"," ir ","atsisakymo informacija","."],payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
   send:"Užsakyti ir sumokėti",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
   okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Netrukus el. paštu atsiųsime patvirtinimą su apmokėjimo informacija. Prekes išsiųsime gavę apmokėjimą.",
   payT:"Mokėjimo duomenys",recv:"Gavėjas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
@@ -24,7 +24,7 @@ lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas i
 de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und Nachname",email:"E-Mail",phone:"Telefon",
   dlv:"Versand",pastomatas:"An Packstation",kurjeris:"Paketdienst nach Hause",lockerL:"Packstation (Anbieter, Ort, Adresse)",lockerP:"z. B. DHL Packstation 123, Berlin",
   addr:"Straße und Hausnummer",city:"Ort",zip:"PLZ",comment:"Anmerkung (optional)",items:"Artikel",ship:"Versand",free:"kostenlos",total:"Gesamt",
-  accept:"Ich akzeptiere die Kaufbedingungen:",shipL:"Versand",retL:"Rückgabe",payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
+  acc:["Ich akzeptiere die ","Kaufbedingungen",", die ","Datenschutzerklärung"," und die ","Informationen zum Widerruf","."],payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
   send:"Zahlungspflichtig bestellen",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
   okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Du erhältst in Kürze eine Bestätigung mit den Zahlungsdaten per E-Mail. Wir versenden nach Zahlungseingang.",
   payT:"Zahlungsdaten",recv:"Empfänger",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
@@ -34,7 +34,7 @@ de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und
 en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Email",phone:"Phone",
   dlv:"Delivery",pastomatas:"To a parcel locker",kurjeris:"Courier to your door",lockerL:"Parcel locker (network, city, address)",lockerP:"e.g. LP Express, Vilnius, Ozo g. 25",
   addr:"Address",city:"City",zip:"Postcode",comment:"Note (optional)",items:"Items",ship:"Delivery",free:"free",total:"Total",
-  accept:"I accept the terms of purchase:",shipL:"delivery",retL:"returns",payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
+  acc:["I agree to the ","terms of purchase",", the ","privacy policy"," and the ","withdrawal information","."],payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
   send:"Order and pay",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
   okT:"Thank you! Order received",okNr:"Order number",okP:"We will shortly email you a confirmation with the payment details. Items ship once payment is received.",
   payT:"Payment details",recv:"Recipient",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
@@ -44,7 +44,7 @@ en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Emai
 ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты",name:"Имя и фамилия",email:"Эл. почта",phone:"Телефон",
   dlv:"Доставка",pastomatas:"В почтомат",kurjeris:"Курьером на дом",lockerL:"Почтомат (сеть, город, адрес)",lockerP:"напр. LP Express, Vilnius, Ozo g. 25",
   addr:"Адрес",city:"Город",zip:"Почтовый индекс",comment:"Примечание (необязательно)",items:"Товары",ship:"Доставка",free:"бесплатно",total:"Итого",
-  accept:"Я согласен с условиями покупки:",shipL:"доставка",retL:"возврат",payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
+  acc:["Я согласен с ","условиями покупки",", ","политикой конфиденциальности"," и ","информацией об отказе от договора","."],payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
   send:"Заказать и оплатить",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
   okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Вскоре мы пришлём подтверждение с платёжными данными на эл. почту. Товары отправим после оплаты.",
   payT:"Платёжные данные",recv:"Получатель",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
@@ -54,7 +54,7 @@ ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты
 pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i nazwisko",email:"E-mail",phone:"Telefon",
   dlv:"Dostawa",pastomatas:"Do paczkomatu",kurjeris:"Kurierem do domu",lockerL:"Paczkomat (sieć, miasto, adres)",lockerP:"np. LP Express, Vilnius, Ozo g. 25",
   addr:"Adres",city:"Miasto",zip:"Kod pocztowy",comment:"Uwagi (opcjonalnie)",items:"Produkty",ship:"Dostawa",free:"gratis",total:"Razem",
-  accept:"Akceptuję warunki zakupu:",shipL:"dostawa",retL:"zwroty",payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
+  acc:["Akceptuję ","warunki zakupu",", ","politykę prywatności"," i ","informację o odstąpieniu od umowy","."],payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
   send:"Zamawiam i płacę",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
   okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Wkrótce wyślemy e-mailem potwierdzenie z danymi do płatności. Wysyłka po zaksięgowaniu wpłaty.",
   payT:"Dane do płatności",recv:"Odbiorca",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
@@ -124,6 +124,11 @@ function lines(){
 function shipCents(items,dlv){const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
 function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value}
 
+/* checkbox text: [text, link, text, link, text, link, text]; the links open the info sections terms, priv and withdraw (the same dialog as the footer links) */
+function accHTML(a){
+  const L=["terms","priv","withdraw"];
+  return esc(a[0])+L.map((k,i)=>`<button type="button" class="lnk" data-info="${k}">${esc(a[1+2*i])}</button>${esc(a[2+2*i])}`).join("");
+}
 function renderForm(err){
   const t=s(),mk=MK(),ls=lines(),items=ls.reduce((a,l)=>a+l.cents*l.qty,0);
   const opts=mk==="DE"?["kurjeris"]:["pastomatas","kurjeris"];
@@ -148,7 +153,7 @@ function renderForm(err){
     <li><span>${esc(t.ship)}</span><b>${sh?eur(sh):esc(t.free)}</b></li>
     <li class="tot"><span>${esc(t.total)}</span><b>${eur(items+sh)}</b></li></ul>
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
-  <label class="acc"><input type="checkbox" name="accept" required><span>${esc(t.accept)} <button type="button" class="lnk" data-info="ship">${esc(t.shipL)}</button>, <button type="button" class="lnk" data-info="ret">${esc(t.retL)}</button>.</span></label>
+  <label class="acc"><input type="checkbox" name="accept" required><span>${accHTML(t.acc)}</span></label>
   <p class="note">${esc(t.payNote)}</p>
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
