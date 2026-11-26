@@ -2882,7 +2882,7 @@ const TMK={
 
 (function(){
 "use strict";
-const FREE=49,PAGE=24,LOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"},SK_CART="bb-cart",SK_LANG="bb-lang",SK_AV="bb-instock";
+const FREE_MK={lt:49,de:99},PAGE=24,LOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"},SK_CART="bb-cart",SK_LANG="bb-lang",SK_AV="bb-instock";
 /* UI languages; each one shops in a market: "de" is the German shop, every other language the Lithuanian one (LT prices) */
 const LANGS=["lt","en","ru","pl","de"],XL=["en","ru","pl"],MK=l=>l==="de"?"de":"lt";
 const SEASON={lt:{cat:8,tag:"season"},de:{cat:7,tag:"sea"}};
@@ -2954,6 +2954,8 @@ if(!market)market=guessMarket();
 if(!lang){for(const x of (navigator.languages||[navigator.language||""])){const b=String(x).slice(0,2).toLowerCase();if(LANGS.indexOf(b)>=0){lang=b;break}}}
 if(!lang)lang=market;
 const mk=()=>market;
+/* free-delivery threshold (EUR) of the shop the visitor buys in: LT 49, DE 99 (as the admin setting and the shipping texts); display only, the server prices the order */
+const free=()=>FREE_MK[market]||FREE_MK.lt;
 const st={cat:-1,q:"",tok:[],sort:"rec",avail:false,shown:PAGE,res:{list:[],counts:[],total:0,base:[]},sel:{lt:new Map(),de:new Map()},cart:{lt:new Map(),de:new Map()},
   sf:{g:[],mm:[],kg:[],hook:[],cw:null},scope:null,vav:false};
 /* "Tik turimos / Nur lieferbare" is remembered for this browser session only */
@@ -3701,9 +3703,9 @@ function renderCart(){
   const d=D(),t=totals();
   $("#cN").textContent=t.n?`${t.n} ${word(t.n)}`:"";
   $("#cSub").textContent=money(t.s);
-  const left=Math.max(0,Math.round((FREE-t.s)*100)/100);
+  const left=Math.max(0,Math.round((free()-t.s)*100)/100);
   $("#cFree").innerHTML=left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
-  $("#cMeter").style.width=Math.min(100,t.s/FREE*100)+"%";
+  $("#cMeter").style.width=Math.min(100,t.s/free()*100)+"%";
   $("#cEmpty").hidden=t.n>0;$("#cList").hidden=!t.n;$("#cFoot").hidden=!t.n;$(".c-ship").hidden=!t.n;
   $("#cList").innerHTML=Array.from(cart()).map(([key,q])=>{const r=resolve(key);if(!r)return"";const p=P[r.i],v=p.v[r.j],L=p[lang],pr=vprice(v);
     const vt=p.v.length>1||!(L.s||[]).some(x=>norm(x)===norm(vlabel(v)))?vlabel(v):"";
@@ -3955,10 +3957,10 @@ function renderPDBar(){
   renderPDFree();
 }
 function renderPDFree(){
-  const d=D(),t=totals(),left=Math.max(0,Math.round((FREE-t.s)*100)/100),tx=$("#pbFreeT");if(!tx)return;
+  const d=D(),t=totals(),left=Math.max(0,Math.round((free()-t.s)*100)/100),tx=$("#pbFreeT");if(!tx)return;
   const h=!t.n?esc(d.shipShort):left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
   if(tx.dataset.sig!==h){tx.dataset.sig=h;tx.innerHTML=h}/* unchanged text is not re-announced */
-  $("#pbMeter").style.width=Math.min(100,t.s/FREE*100)+"%";$("#pbMeter").parentElement.hidden=!t.n;
+  $("#pbMeter").style.width=Math.min(100,t.s/free()*100)+"%";$("#pbMeter").parentElement.hidden=!t.n;
   $("#pbFree").classList.toggle("ok",!!t.n&&left<=0);
 }
 function openPD(i,opener,j){
@@ -4238,7 +4240,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 const HANDLERS={};
 function emit(ev,detail){(HANDLERS[ev]||[]).slice().forEach(fn=>{try{fn(detail||{})}catch(e){console.error(e)}})}
 window.BB={version:2,
-  P,C,T,FREE,PAGE,
+  P,C,T,get FREE(){return free()},PAGE,
   lang:()=>lang,market:()=>mk(),setMarket:m=>setMarket(m),langs:LANGS.slice(),D,ix:l=>ix(l||lang),money,esc,ui,art,plural,word,norm,
   stockOf,stockText:(s,short)=>stockText(s||{},short),vprice,vlabel,selOf,select,photos,photoIdx,phHTML,mediaInner,fbIcon,
   keyOf:(i,j)=>P[i].k+"|"+P[i].v[j][0],indexOfKey:k=>KEY.get(k),resolve,
