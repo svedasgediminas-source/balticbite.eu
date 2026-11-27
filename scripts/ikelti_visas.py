@@ -39,6 +39,12 @@ from lt_taisykles import KABLIUKU_RIBA, effective_cats, effective_images, is_vou
 KAINA_NETRUKUS = 'kaina netrukus'
 
 
+
+def de_kaina(lt):
+    """DE = LT x 1,17, apvalinimas pusė aukštyn (be float klaidų)."""
+    from decimal import Decimal, ROUND_HALF_UP
+    return float((Decimal(str(lt)) * Decimal(str(B.DE_FACTOR))).quantize(Decimal("0.01"), ROUND_HALF_UP))
+
 def rd(path):
     return list(csv.DictReader(open(path, encoding='utf-8-sig', newline='')))
 
@@ -165,7 +171,7 @@ def main():
             t = tekstai[sku]
             c = json.loads(t['c'])
             lt_p = B.clean(round(r['regular'], 2))
-            p = B.text_product(t, c, sku, lt_p, B.clean(round(lt_p * B.DE_FACTOR, 2)), x['imgs'][0], '')
+            p = B.text_product(t, c, sku, lt_p, B.clean(de_kaina(lt_p)), x['imgs'][0], '')
             text_new.append(p)
             info[sku] = ('tekstai', x)
             continue
@@ -177,7 +183,7 @@ def main():
         p = stems.get((stem, tuple(c))) if '#' in r['title'] else None
         if p is not None:
             lt_p = B.clean(round(r['regular'], 2))
-            p['v'].append([sku, label, B.de_label(label), lt_p, B.clean(round(lt_p * B.DE_FACTOR, 2)),
+            p['v'].append([sku, label, B.de_label(label), lt_p, B.clean(de_kaina(lt_p)),
                            '', 0])
             p['vi'][sku] = x['imgs'][0]
             p['v'].sort(key=lambda v: v[1])
@@ -203,7 +209,7 @@ def main():
         kaina = B.clean(kaina)
         if kaina > 0:
             v[3] = kaina
-            v[4] = B.clean(round(kaina * B.DE_FACTOR, 2))
+            v[4] = B.clean(de_kaina(kaina))
             if not x['sandelyje']:
                 v[5] = 'out'
                 busena = 'out'
