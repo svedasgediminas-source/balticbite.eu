@@ -65,7 +65,7 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
 /* Payment by Stripe Checkout (online: card, Apple Pay, Google Pay, PayPal) next to the bank transfer. Offered only when the order app reports
    stripe:true in /api/public/config; otherwise the form is exactly the bank-transfer form. Texts here; terms/privacy texts are not touched. */
 const X={
-lt:{legend:"Apmokėjimo būdas",online:"Mokėti internetu (kortelė, Apple Pay, Google Pay, PayPal)",bank:"Bankinis pavedimas",
+lt:{sendB:"Užsakyti",pendT:"Užsakymas gautas",legend:"Apmokėjimo būdas",online:"Mokėti internetu (kortelė, Apple Pay, Google Pay, PayPal)",bank:"Bankinis pavedimas",
   noteOnline:"Būsite nukreipti į saugų Stripe mokėjimo puslapį. Apmokėjimą patvirtinsime el. paštu.",redir:"Nukreipiame į mokėjimo puslapį…",
   failed:"Nepavyko pereiti prie mokėjimo internetu. Užsakymas išsaugotas – galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
   off:"Mokėjimas internetu šiuo metu neprieinamas. Pasirink bankinį pavedimą.",
@@ -73,7 +73,7 @@ lt:{legend:"Apmokėjimo būdas",online:"Mokėti internetu (kortelė, Apple Pay, 
   pendP:"Mokėjimo patvirtinimo dar nesulaukėme (paprastai užtrunka kelias minutes). Jei mokėjimas pavyko, patvirtinimą atsiųsime el. paštu.",
   cancT:"Mokėjimas nebaigtas",cancP:"Užsakymas išsaugotas, bet mokėjimas internetu nebaigtas. Galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
   cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį."},
-de:{legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, PayPal)",bank:"Banküberweisung",
+de:{sendB:"Zahlungspflichtig bestellen",pendT:"Bestellung erhalten",legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, PayPal)",bank:"Banküberweisung",
   noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Die Zahlung bestätigen wir per E-Mail.",redir:"Weiterleitung zur Zahlungsseite…",
   failed:"Die Weiterleitung zur Online-Zahlung ist fehlgeschlagen. Ihre Bestellung ist gespeichert – Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
   off:"Die Online-Zahlung ist derzeit nicht verfügbar. Bitte Banküberweisung wählen.",
@@ -81,7 +81,7 @@ de:{legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, 
   pendP:"Die Zahlungsbestätigung steht noch aus (dauert meist wenige Minuten). Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail.",
   cancT:"Zahlung nicht abgeschlossen",cancP:"Ihre Bestellung ist gespeichert, aber die Online-Zahlung wurde nicht abgeschlossen. Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
   cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer."},
-en:{legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, PayPal)",bank:"Bank transfer",
+en:{sendB:"Place order",pendT:"Order received",legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, PayPal)",bank:"Bank transfer",
   noteOnline:"You will be redirected to Stripe's secure payment page. We will confirm the payment by email.",redir:"Redirecting to the payment page…",
   failed:"We couldn't open the online payment. Your order is saved – you can pay by bank transfer using the details below.",
   off:"Online payment is not available right now. Please choose bank transfer.",
@@ -89,7 +89,7 @@ en:{legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, Pay
   pendP:"We are still waiting for the payment confirmation (usually a few minutes). If the payment went through, we will send a confirmation by email.",
   cancT:"Payment not completed",cancP:"Your order is saved, but the online payment was not completed. You can pay by bank transfer using the details below.",
   cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number."},
-ru:{legend:"Способ оплаты",online:"Оплатить онлайн (карта, Apple Pay, Google Pay, PayPal)",bank:"Банковский перевод",
+ru:{sendB:"Оформить заказ",pendT:"Заказ получен",legend:"Способ оплаты",online:"Оплатить онлайн (карта, Apple Pay, Google Pay, PayPal)",bank:"Банковский перевод",
   noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. Оплату подтвердим по эл. почте.",redir:"Переходим на страницу оплаты…",
   failed:"Не удалось перейти к онлайн-оплате. Заказ сохранён – вы можете оплатить банковским переводом по указанным ниже данным.",
   off:"Онлайн-оплата сейчас недоступна. Выберите банковский перевод.",
@@ -97,7 +97,7 @@ ru:{legend:"Способ оплаты",online:"Оплатить онлайн (к
   pendP:"Подтверждения оплаты пока нет (обычно это занимает несколько минут). Если оплата прошла, мы пришлём подтверждение по эл. почте.",
   cancT:"Оплата не завершена",cancP:"Заказ сохранён, но онлайн-оплата не завершена. Вы можете оплатить банковским переводом по данным ниже.",
   cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа."},
-pl:{legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Google Pay, PayPal)",bank:"Przelew bankowy",
+pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Google Pay, PayPal)",bank:"Przelew bankowy",
   noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Płatność potwierdzimy e-mailem.",redir:"Przekierowanie do strony płatności…",
   failed:"Nie udało się przejść do płatności online. Zamówienie zostało zapisane – możesz zapłacić przelewem bankowym według danych poniżej.",
   off:"Płatność online jest obecnie niedostępna. Wybierz przelew bankowy.",
@@ -108,6 +108,7 @@ pl:{legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Goog
 };
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
+const sendTxt=()=>online()?s().send:xs().sendB;
 const MK=()=>BB.market()==="de"?"DE":"LT";
 
 /* ---------- styles (site tokens) ---------- */
@@ -208,7 +209,7 @@ function renderForm(err){
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
   renderAddr(dlv);
-  const go=$("#coGo");go.textContent=t.send;go.disabled=!ls.length||!!short;
+  const go=$("#coGo");go.textContent=sendTxt();go.disabled=!ls.length||!!short;
   $("#coFoot").hidden=false;
 }
 function renderAddr(dlv){
@@ -238,7 +239,7 @@ function renderOk(r,warn){
 
 $("#coF").addEventListener("change",e=>{
   if(e.target.name==="delivery"){keep();renderForm()}
-  else if(e.target.name==="pay"){keep();const n=$("#coPayNote");if(n)n.textContent=online()?xs().noteOnline:s().payNote}/* no re-render: the typed fields and the consent box stay as they are */
+  else if(e.target.name==="pay"){keep();const n=$("#coPayNote");if(n)n.textContent=online()?xs().noteOnline:s().payNote;const g=$("#coGo");if(g&&!$("#coF .ok")&&!busy)g.textContent=sendTxt()}/* no re-render: the typed fields and the consent box stay as they are */
 });
 $("#coF").addEventListener("submit",async e=>{
   e.preventDefault();
@@ -312,7 +313,7 @@ function renderRet(){
   const t=s(),xt=xs(),st=ret.st,confirmed=!!(st&&st.found&&st.paid);
   let h;
   if(confirmed||ret.flag==="1"){
-    h=`<h3>${esc(xt.paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>`;
+    h=`<h3>${esc(confirmed?xt.paidT:xt.pendT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>`;
   }else{
     const bank=st&&st.found&&st.pay&&st.pay.iban?bankHTML(st.pay,st.total_cents):"";
     h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(bank?xt.cancP:xt.cancNo)}</p>${bank}`;
