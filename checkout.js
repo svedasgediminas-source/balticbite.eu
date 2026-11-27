@@ -111,6 +111,37 @@ pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",on
   cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia. Nieopłacone zamówienie jest automatycznie anulowane po około godzinie.",
   cancPend:"Nie udało się jeszcze zamknąć strony płatności – płatność może być w toku. Na razie nie płać przelewem. Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem; w razie wątpliwości napisz na info@balticbite.eu, podając numer zamówienia.",cancDone:"To zamówienie zostało anulowane. Jeśli płatność została jednak dokonana, napisz na info@balticbite.eu, podając numer zamówienia. Jeśli nadal chcesz kupić, złóż nowe zamówienie.",deClosed:"Zamówienia do Niemiec są tymczasowo wstrzymane. Produkty i ceny można nadal przeglądać."}
 };
+/* Shipping methods for the LT market (Omniva / DPD Pickup / Venipak parcel lockers, courier). Shown only when the order app answers
+   GET /api/public/shipping with at least one enabled method; otherwise the old two-option form (parcel locker text field + courier) is used.
+   Locker lists come from the order app (GET /api/public/lockers) – the browser never contacts a carrier. Same meaning in all 5 languages. */
+const H={
+lt:{m:{omniva:"Omniva paštomatas",dpd:"DPD Pickup paštomatas",venipak:"Venipak paštomatas",courier:"Kurjeris į namus"},
+  country:"Šalis",countryV:"Lietuva",onlyLt:"Pristatome tik Lietuvoje (LT rinka).",
+  lqL:"Paieška (miestas arba adresas)",lqP:"pvz. Vilnius arba Ozo g. 25",lHint:"Įvesk bent 2 simbolius, kad parodytume paštomatus.",lWait:"Ieškoma…",lNone:"Paštomatų nerasta. Pabandyk kitą miestą ar adresą.",
+  lFail:"Nepavyko gauti paštomatų sąrašo. Įrašyk paštomato adresą ranka.",lChosen:"Pasirinktas paštomatas",lmL:"Paštomato adresas / pavadinimas",lmP:"pvz. Vilnius, Ozo g. 25",
+  e:{locker:"Pasirink paštomatą iš sąrašo.",postcode:"Pašto kodą sudaro 5 skaitmenys (pvz. 01100 arba LT-01100).",price:"Pasikeitė pristatymo kaina. Patikrink krepšelį ir bandyk dar kartą."}},
+de:{m:{omniva:"Omniva Paketautomat",dpd:"DPD Pickup Paketautomat",venipak:"Venipak Paketautomat",courier:"Paketdienst nach Hause"},
+  country:"Land",countryV:"Litauen",onlyLt:"Wir liefern nur nach Litauen (LT-Markt).",
+  lqL:"Suche (Ort oder Adresse)",lqP:"z. B. Vilnius oder Ozo g. 25",lHint:"Geben Sie mindestens 2 Zeichen ein, um Paketautomaten anzuzeigen.",lWait:"Suche…",lNone:"Keine Paketautomaten gefunden. Versuchen Sie einen anderen Ort oder eine andere Adresse.",
+  lFail:"Die Liste der Paketautomaten konnte nicht geladen werden. Bitte geben Sie die Adresse des Paketautomaten manuell ein.",lChosen:"Gewählter Paketautomat",lmL:"Adresse / Name des Paketautomaten",lmP:"z. B. Vilnius, Ozo g. 25",
+  e:{locker:"Bitte wählen Sie einen Paketautomaten aus der Liste.",postcode:"Die Postleitzahl hat 5 Ziffern (z. B. 01100 oder LT-01100).",price:"Der Versandpreis hat sich geändert. Bitte prüfen Sie den Warenkorb und versuchen Sie es erneut."}},
+en:{m:{omniva:"Omniva parcel locker",dpd:"DPD Pickup parcel locker",venipak:"Venipak parcel locker",courier:"Courier to your door"},
+  country:"Country",countryV:"Lithuania",onlyLt:"We deliver only in Lithuania (LT market).",
+  lqL:"Search (city or address)",lqP:"e.g. Vilnius or Ozo g. 25",lHint:"Type at least 2 characters to see parcel lockers.",lWait:"Searching…",lNone:"No parcel lockers found. Try another city or address.",
+  lFail:"We couldn't load the parcel locker list. Please enter the locker address manually.",lChosen:"Selected parcel locker",lmL:"Parcel locker address / name",lmP:"e.g. Vilnius, Ozo g. 25",
+  e:{locker:"Please choose a parcel locker from the list.",postcode:"The postcode has 5 digits (e.g. 01100 or LT-01100).",price:"The delivery price has changed. Check your cart and try again."}},
+ru:{m:{omniva:"Почтомат Omniva",dpd:"Почтомат DPD Pickup",venipak:"Почтомат Venipak",courier:"Курьером на дом"},
+  country:"Страна",countryV:"Литва",onlyLt:"Мы доставляем только по Литве (рынок LT).",
+  lqL:"Поиск (город или адрес)",lqP:"напр. Vilnius или Ozo g. 25",lHint:"Введите не менее 2 символов, чтобы показать почтоматы.",lWait:"Идёт поиск…",lNone:"Почтоматы не найдены. Попробуйте другой город или адрес.",
+  lFail:"Не удалось загрузить список почтоматов. Введите адрес почтомата вручную.",lChosen:"Выбранный почтомат",lmL:"Адрес / название почтомата",lmP:"напр. Vilnius, Ozo g. 25",
+  e:{locker:"Выберите почтомат из списка.",postcode:"Почтовый индекс состоит из 5 цифр (напр. 01100 или LT-01100).",price:"Стоимость доставки изменилась. Проверьте корзину и повторите попытку."}},
+pl:{m:{omniva:"Paczkomat Omniva",dpd:"Paczkomat DPD Pickup",venipak:"Paczkomat Venipak",courier:"Kurierem do domu"},
+  country:"Kraj",countryV:"Litwa",onlyLt:"Dostarczamy tylko na Litwie (rynek LT).",
+  lqL:"Wyszukiwanie (miasto lub adres)",lqP:"np. Vilnius lub Ozo g. 25",lHint:"Wpisz co najmniej 2 znaki, aby zobaczyć paczkomaty.",lWait:"Szukam…",lNone:"Nie znaleziono paczkomatów. Spróbuj inne miasto lub adres.",
+  lFail:"Nie udało się pobrać listy paczkomatów. Wpisz adres paczkomatu ręcznie.",lChosen:"Wybrany paczkomat",lmL:"Adres / nazwa paczkomatu",lmP:"np. Vilnius, Ozo g. 25",
+  e:{locker:"Wybierz paczkomat z listy.",postcode:"Kod pocztowy ma 5 cyfr (np. 01100 lub LT-01100).",price:"Cena dostawy się zmieniła. Sprawdź koszyk i spróbuj ponownie."}}
+};
+const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
 const sendTxt=()=>online()?s().send:xs().sendB;
@@ -141,6 +172,9 @@ css.textContent=`
 #co .opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 #co .opt b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
 #co .opt input,#co .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+#co .lks{max-height:280px;overflow:auto;overscroll-behavior:contain;margin:0 0 8px}
+#co .lk span{display:block;min-width:0}#co .lk small{display:block;font-size:13px;color:var(--ink-3)}
+#co input[disabled]{opacity:1;background:var(--bg-2);color:var(--ink-2);cursor:not-allowed}
 #co .sum{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
 #co .sum li{display:flex;gap:12px;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
 #co .sum li span{color:var(--ink-2)}
@@ -176,7 +210,31 @@ function lines(){
   return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r)return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
     const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
 }
-function shipCents(items,dlv){const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
+/* ---------- shipping methods from the order app (LT market only) ---------- */
+let ship=null,shipSig="";
+const SHIP_IDS=["omniva","dpd","venipak","courier"];
+function cleanShip(d){
+  if(!d||typeof d!=="object"||!Array.isArray(d.methods))return null;
+  const seen={},ms=[];
+  d.methods.forEach(m=>{if(m&&SHIP_IDS.indexOf(m.id)>=0&&!seen[m.id]&&Number.isInteger(m.price_cents)&&m.price_cents>=0){seen[m.id]=1;ms.push({id:m.id,price_cents:m.price_cents})}});
+  if(!ms.length)return null;
+  const l=d.lockers&&typeof d.lockers==="object"?d.lockers:{};
+  return{methods:ms,lockers:{omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents};
+}
+function loadShip(){
+  return fetch(API+"/api/public/shipping").then(r=>r.ok?r.json():null).then(d=>{
+    ship=cleanShip(d);const sig=JSON.stringify(ship);
+    if(sig!==shipSig){shipSig=sig;if(typeof rerender==="function")rerender()}
+  }).catch(()=>{if(ship){ship=null;shipSig="";if(typeof rerender==="function")rerender()}});
+}
+const shipNew=()=>MK()==="LT"&&!!ship;/* false = the old form (also whenever /api/public/shipping fails or has no methods) */
+const shipMethod=id=>ship&&ship.methods.find(m=>m.id===id);
+const isLocker=id=>id==="omniva"||id==="dpd"||id==="venipak";
+const lockerList=id=>!!(ship&&ship.lockers[id]&&!draft.lfail);/* searchable list only when the order app has the carrier's list and it loaded */
+const ZIP=/^(LT-)?\d{5}$/i;
+function shipCents(items,dlv){
+  if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */return fr&&items>=fr?0:m.price_cents}
+  const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
 function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value}
 const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
 
@@ -188,8 +246,9 @@ function accHTML(a){
 function renderForm(err){
   if(deOff())err=xs().deClosed;
   const t=s(),mk=MK(),ls=lines(),items=ls.reduce((a,l)=>a+l.cents*l.qty,0);
-  const opts=mk==="DE"?["kurjeris"]:["pastomatas","kurjeris"];
-  let dlv=opts.indexOf(draft.delivery)>=0?draft.delivery:opts[0];
+  const nw=shipNew(),h=hs();
+  const opts=mk==="DE"?["kurjeris"]:nw?ship.methods.map(m=>m.id):["pastomatas","kurjeris"];
+  let dlv=opts.indexOf(draft.delivery)>=0?draft.delivery:opts[0];draft.delivery=dlv;
   const sh=shipCents(items,dlv),min=(cfg&&cfg[mk]&&cfg[mk].min_cents)||0,short=min&&items<min?min-items:0;
   const v=k=>esc(draft[k]||"");
   $("#coT").textContent=t.t;$("#coBack").setAttribute("aria-label",t.back);
@@ -201,7 +260,8 @@ function renderForm(err){
     <label class="f"><span>${esc(t.phone)}</span><input type="tel" name="phone" autocomplete="tel" required maxlength="40" value="${v("phone")}"></label>
   </fieldset>
   <fieldset><legend>${esc(t.dlv)}</legend>
-    ${opts.map(o=>`<label class="opt"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}><span>${esc(t[o])}</span><b>${sh?eur(sh):esc(t.free)}</b></label>`).join("")}
+    ${opts.map(o=>{const p=shipCents(items,o);return `<label class="opt"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}><span>${esc(nw?h.m[o]:t[o])}</span><b>${p?eur(p):esc(t.free)}</b></label>`}).join("")}
+    ${nw?`<p class="note">${esc(h.onlyLt)}</p>`:""}
     <div id="coAddr"></div>
   </fieldset>
   <label class="f"><span>${esc(t.comment)}</span><textarea name="comment" maxlength="1000">${v("comment")}</textarea></label>
@@ -222,8 +282,30 @@ function renderForm(err){
   const go=$("#coGo");go.textContent=sendTxt();go.disabled=!ls.length||!!short||deOff();
   $("#coFoot").hidden=false;
 }
+const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
+function lockerListHTML(){
+  const h=hs(),r=draft.lres,sel=draft.locker;
+  const chosen=sel?`<p class="note" id="coLkSel"><b>${esc(h.lChosen)}:</b> ${esc(lkLabel(sel))}</p>`:"";
+  if(draft.lbusy)return chosen+`<p class="note">${esc(h.lWait)}</p>`;
+  if(!r)return chosen+`<p class="note">${esc(h.lHint)}</p>`;
+  if(!r.length)return chosen+`<p class="note">${esc(h.lNone)}</p>`;
+  return chosen+r.map(x=>`<label class="opt lk"><input type="radio" name="locker" value="${esc(x.id)}"${sel&&sel.id===x.id?" checked":""}><span>${esc(x.name)}<small>${esc([x.address,x.city].filter(Boolean).join(", "))}</small></span></label>`).join("");
+}
 function renderAddr(dlv){
-  const t=s();const v=k=>esc(draft[k]||"");
+  const t=s(),h=hs();const v=k=>esc(draft[k]||"");
+  if(shipNew()&&isLocker(dlv)){
+    $("#coAddr").innerHTML=lockerList(dlv)
+      ?`<label class="f"><span>${esc(h.lqL)}</span><input type="text" name="lq" autocomplete="off" maxlength="80" placeholder="${esc(h.lqP)}" value="${v("lq")}"></label><div id="coLk" class="lks">${lockerListHTML()}</div>`
+      :`${draft.lfail?`<p class="note">${esc(h.lFail)}</p>`:""}<label class="f"><span>${esc(h.lmL)}</span><input type="text" name="address" required maxlength="240" placeholder="${esc(h.lmP)}" value="${v("address")}"></label>`;
+    return;
+  }
+  if(shipNew()){/* courier: the country is fixed to Lithuania */
+    $("#coAddr").innerHTML=`<label class="f"><span>${esc(t.addr)}</span><input type="text" name="address" autocomplete="street-address" required maxlength="240" value="${v("address")}"></label>
+      <div class="row2"><label class="f"><span>${esc(t.city)}</span><input type="text" name="city" autocomplete="address-level2" required maxlength="80" value="${v("city")}"></label>
+      <label class="f"><span>${esc(t.zip)}</span><input type="text" name="postcode" autocomplete="postal-code" inputmode="text" required maxlength="8" placeholder="LT-01100" value="${v("postcode")}"></label></div>
+      <label class="f"><span>${esc(h.country)}</span><input type="text" name="country_fixed" value="${esc(h.countryV)}" readonly disabled tabindex="-1"></label>`;
+    return;
+  }
   $("#coAddr").innerHTML=dlv==="pastomatas"
     ?`<label class="f"><span>${esc(t.lockerL)}</span><input type="text" name="address" required maxlength="240" placeholder="${esc(t.lockerP)}" value="${v("address")}"></label>`
     :`<label class="f"><span>${esc(t.addr)}</span><input type="text" name="address" autocomplete="street-address" required maxlength="240" value="${v("address")}"></label>
@@ -247,8 +329,29 @@ function renderOk(r,warn){
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
 
+let lkTimer=0,lkSeq=0;
+function lockerSearch(car,q){
+  const seq=++lkSeq;draft.lbusy=true;const box=$("#coLk");if(box)box.innerHTML=lockerListHTML();
+  fetch(API+"/api/public/lockers?carrier="+encodeURIComponent(car)+"&q="+encodeURIComponent(q)).then(r=>r.ok?r.json():Promise.reject()).then(a=>{
+    if(seq!==lkSeq||!Array.isArray(a))return Promise.reject(seq!==lkSeq?"stale":undefined);
+    draft.lres=a.slice(0,50).filter(x=>x&&(typeof x.id==="string"||typeof x.id==="number")&&typeof x.name==="string").map(x=>({id:String(x.id).slice(0,60),name:x.name.slice(0,120),address:typeof x.address==="string"?x.address.slice(0,160):"",city:typeof x.city==="string"?x.city.slice(0,80):""}));
+    draft.lbusy=false;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML();
+  }).catch(x=>{if(x==="stale")return;draft.lbusy=false;draft.lfail=true;draft.lres=null;if(dl.open&&!$("#coF .ok")){keep();renderAddr(draft.delivery)}});
+}
+$("#coF").addEventListener("input",e=>{
+  if(e.target.name!=="lq")return;
+  const car=draft.delivery,q=e.target.value.trim();draft.lq=e.target.value;clearTimeout(lkTimer);
+  if(q.length<2){lkSeq++;draft.lbusy=false;draft.lres=null;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML();return}
+  lkTimer=setTimeout(()=>lockerSearch(car,q),300);
+});
 $("#coF").addEventListener("change",e=>{
-  if(e.target.name==="delivery"){keep();renderForm()}
+  if(e.target.name==="locker"){const x=(draft.lres||[]).find(y=>y.id===e.target.value);if(x){draft.locker=x;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML()}return}
+  if(e.target.name==="delivery"){
+    const prev=draft.delivery;keep();
+    if(shipNew()&&prev!==draft.delivery){/* another carrier or kind: the old locker, search and typed address do not apply */
+      clearTimeout(lkTimer);lkSeq++;draft.locker=null;draft.lres=null;draft.lq="";draft.lbusy=false;draft.lfail=false;
+      if(isLocker(prev)!==isLocker(draft.delivery))draft.address=""}
+    renderForm()}
   else if(e.target.name==="pay"){keep();const n=$("#coPayNote");if(n)n.textContent=online()?xs().noteOnline:s().payNote;const g=$("#coGo");if(g&&!$("#coF .ok")&&!busy)g.textContent=sendTxt()}/* no re-render: the typed fields and the consent box stay as they are */
 });
 $("#coF").addEventListener("submit",async e=>{
@@ -262,9 +365,19 @@ $("#coF").addEventListener("submit",async e=>{
     $("#coErr").innerHTML=`<p class="err" role="alert">${esc(t.e[k])}</p>`;bad.focus();return}
   const ls=lines();if(!ls.length)return;
   const dlv=draft.delivery||(MK()==="DE"?"kurjeris":"pastomatas");
-  const body={market:MK(),name:draft.name.trim(),email:draft.email.trim(),phone:draft.phone.trim(),delivery:dlv,
-    address:draft.address.trim(),city:dlv==="kurjeris"?(draft.city||"").trim():"",postcode:dlv==="kurjeris"?(draft.postcode||"").trim():"",
+  const nw=shipNew()&&!!shipMethod(dlv),h=hs(),lk=nw&&isLocker(dlv)&&lockerList(dlv);
+  /* new shipping form: the price is NOT sent (the order app computes it); only the chosen method, the locker or the Lithuanian address */
+  if(lk&&!draft.locker){$("#coErr").innerHTML=`<p class="err" role="alert">${esc(h.e.locker)}</p>`;const q=f.querySelector("[name=lq]");q&&q.focus();return}
+  if(nw&&dlv==="courier"&&!ZIP.test((draft.postcode||"").trim())){$("#coErr").innerHTML=`<p class="err" role="alert">${esc(h.e.postcode)}</p>`;const q=f.querySelector("[name=postcode]");q&&q.focus();return}
+  const body={market:MK(),name:draft.name.trim(),email:draft.email.trim(),phone:draft.phone.trim(),delivery:nw?(dlv==="courier"?"kurjeris":"pastomatas"):dlv,
+    address:(draft.address||"").trim(),city:dlv==="kurjeris"||dlv==="courier"?(draft.city||"").trim():"",postcode:dlv==="kurjeris"||dlv==="courier"?(draft.postcode||"").trim():"",
     country:MK(),comment:(draft.comment||"").trim(),accept:true,website:el.website.value,items:ls.map(l=>({sku:l.sku,qty:l.qty}))};
+  if(nw){
+    body.carrier=dlv;
+    if(dlv==="courier"){body.country="LT";body.postcode=body.postcode.toUpperCase()}/* the country is fixed, not an input */
+    else if(lk){body.locker_id=draft.locker.id;body.locker_name=draft.locker.name;body.address=lkLabel(draft.locker).slice(0,240)}
+    else body.locker_name=body.address;/* typed locker address / name (no list for this carrier) */
+  }
   const wantOnline=online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
   if(cfg&&cfg.stripe){body.pay=wantOnline?"stripe":"transfer";body.lang=BB.lang()}
   busy=true;const go=$("#coGo");go.disabled=true;go.textContent=t.sending;
@@ -289,6 +402,7 @@ $("#coF").addEventListener("submit",async e=>{
   const code=r.status===429?"rate":data.error;
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
   if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm();return}
+  if(code==="price_changed"){loadShip();renderForm(hs().e.price);return}
   if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
@@ -305,12 +419,14 @@ BB.checkout=function(opener){
   const t=BB.D();
   if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
+  draft.lfail=false;loadShip();/* refresh the methods and prices; the form below is drawn at once from what is known */
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
   BB.openDlg(dl,opener);
 };
 function load(){
   fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;setButton()}).catch(()=>{});
+  loadShip();
 }
 load();
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
