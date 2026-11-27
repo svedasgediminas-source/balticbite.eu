@@ -14,53 +14,53 @@ const S={
 lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas ir pavardė",email:"El. paštas",phone:"Telefonas",
   dlv:"Pristatymas",pastomatas:"Į paštomatą",kurjeris:"Kurjeriu į namus",lockerL:"Paštomatas (tinklas, miestas, adresas)",lockerP:"pvz. LP Express, Vilnius, Ozo g. 25",
   addr:"Adresas",city:"Miestas",zip:"Pašto kodas",comment:"Pastaba (nebūtina)",items:"Prekės",ship:"Pristatymas",free:"nemokamai",total:"Iš viso",
-  accept:"Sutinku su pirkimo sąlygomis:",shipL:"pristatymas",retL:"grąžinimas",payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
-  send:"Pateikti užsakymą",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
+  acc:["Sutinku su ","pirkimo sąlygomis",", ","privatumo politika"," ir ","atsisakymo informacija","."],payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
+  send:"Užsakyti ir sumokėti",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
   okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Netrukus el. paštu atsiųsime patvirtinimą su apmokėjimo informacija. Prekes išsiųsime gavę apmokėjimą.",
   payT:"Mokėjimo duomenys",recv:"Gavėjas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
   e:{closed:"Šiuo metu užsakymų nepriimame.",unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujink puslapį ir patikrink krepšelį.",
     contact:"Nurodyk el. paštą ir telefoną.",address:"Nurodyk pristatymo adresą arba paštomatą.",terms:"Pažymėk, kad sutinki su pirkimo sąlygomis.",
-    rate:"Per daug bandymų. Pabandyk po valandos.",net:"Nepavyko susisiekti su parduotuve. Patikrink ryšį ir bandyk dar kartą.",any:"Užsakymo pateikti nepavyko."}},
+    rate:"Per daug bandymų. Pabandyk po valandos.",net:"Nepavyko susisiekti su parduotuve. Patikrink ryšį ir bandyk dar kartą.",min:"Nepasiekta mažiausia užsakymo suma. Atnaujink puslapį ir patikrink krepšelį.",email:"Neteisingas el. pašto adresas. Patikrink jį ir bandyk dar kartą.",delivery:"Neteisingas pristatymo būdas. Pasirink pristatymą dar kartą.",any:"Užsakymo pateikti nepavyko."}},
 de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und Nachname",email:"E-Mail",phone:"Telefon",
   dlv:"Versand",pastomatas:"An Packstation",kurjeris:"Paketdienst nach Hause",lockerL:"Packstation (Anbieter, Ort, Adresse)",lockerP:"z. B. DHL Packstation 123, Berlin",
   addr:"Straße und Hausnummer",city:"Ort",zip:"PLZ",comment:"Anmerkung (optional)",items:"Artikel",ship:"Versand",free:"kostenlos",total:"Gesamt",
-  accept:"Ich akzeptiere die Kaufbedingungen:",shipL:"Versand",retL:"Rückgabe",payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
-  send:"Bestellung absenden",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
+  acc:["Ich akzeptiere die ","Kaufbedingungen",", die ","Datenschutzerklärung"," und die ","Informationen zum Widerruf","."],payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
+  send:"Zahlungspflichtig bestellen",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
   okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Du erhältst in Kürze eine Bestätigung mit den Zahlungsdaten per E-Mail. Wir versenden nach Zahlungseingang.",
   payT:"Zahlungsdaten",recv:"Empfänger",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
   e:{closed:"Derzeit nehmen wir keine Bestellungen an.",unavailable:"Einige Artikel sind nicht mehr verfügbar oder der Preis hat sich geändert. Bitte Seite neu laden und Warenkorb prüfen.",
     contact:"Bitte E-Mail und Telefon angeben.",address:"Bitte Lieferadresse oder Packstation angeben.",terms:"Bitte die Kaufbedingungen akzeptieren.",
-    rate:"Zu viele Versuche. Bitte in einer Stunde erneut versuchen.",net:"Keine Verbindung zum Shop. Bitte Verbindung prüfen und erneut versuchen.",any:"Bestellung konnte nicht gesendet werden."}},
+    rate:"Zu viele Versuche. Bitte in einer Stunde erneut versuchen.",net:"Keine Verbindung zum Shop. Bitte Verbindung prüfen und erneut versuchen.",min:"Der Mindestbestellwert ist nicht erreicht. Bitte Seite neu laden und Warenkorb prüfen.",email:"Ungültige E-Mail-Adresse. Bitte prüfen und erneut versuchen.",delivery:"Ungültige Versandart. Bitte Versand erneut wählen.",any:"Bestellung konnte nicht gesendet werden."}},
 en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Email",phone:"Phone",
   dlv:"Delivery",pastomatas:"To a parcel locker",kurjeris:"Courier to your door",lockerL:"Parcel locker (network, city, address)",lockerP:"e.g. LP Express, Vilnius, Ozo g. 25",
   addr:"Address",city:"City",zip:"Postcode",comment:"Note (optional)",items:"Items",ship:"Delivery",free:"free",total:"Total",
-  accept:"I accept the terms of purchase:",shipL:"delivery",retL:"returns",payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
-  send:"Place order",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
+  acc:["I agree to the ","terms of purchase",", the ","privacy policy"," and the ","withdrawal information","."],payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
+  send:"Order and pay",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
   okT:"Thank you! Order received",okNr:"Order number",okP:"We will shortly email you a confirmation with the payment details. Items ship once payment is received.",
   payT:"Payment details",recv:"Recipient",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
   e:{closed:"We are not taking orders right now.",unavailable:"Some items are no longer available or their price changed. Reload the page and check your cart.",
     contact:"Enter your email and phone.",address:"Enter a delivery address or parcel locker.",terms:"Please accept the terms of purchase.",
-    rate:"Too many attempts. Try again in an hour.",net:"Couldn't reach the shop. Check your connection and try again.",any:"The order couldn't be placed."}},
+    rate:"Too many attempts. Try again in an hour.",net:"Couldn't reach the shop. Check your connection and try again.",min:"The minimum order value has not been reached. Reload the page and check your cart.",email:"Invalid email address. Check it and try again.",delivery:"Invalid delivery method. Choose a delivery option again.",any:"The order couldn't be placed."}},
 ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты",name:"Имя и фамилия",email:"Эл. почта",phone:"Телефон",
   dlv:"Доставка",pastomatas:"В почтомат",kurjeris:"Курьером на дом",lockerL:"Почтомат (сеть, город, адрес)",lockerP:"напр. LP Express, Vilnius, Ozo g. 25",
   addr:"Адрес",city:"Город",zip:"Почтовый индекс",comment:"Примечание (необязательно)",items:"Товары",ship:"Доставка",free:"бесплатно",total:"Итого",
-  accept:"Я согласен с условиями покупки:",shipL:"доставка",retL:"возврат",payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
-  send:"Оформить заказ",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
+  acc:["Я согласен с ","условиями покупки",", ","политикой конфиденциальности"," и ","информацией об отказе от договора","."],payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
+  send:"Заказать и оплатить",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
   okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Вскоре мы пришлём подтверждение с платёжными данными на эл. почту. Товары отправим после оплаты.",
   payT:"Платёжные данные",recv:"Получатель",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
-  e:{closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обнови страницу и проверь корзину.",
-    contact:"Укажи эл. почту и телефон.",address:"Укажи адрес доставки или почтомат.",terms:"Отметь согласие с условиями покупки.",
-    rate:"Слишком много попыток. Попробуй через час.",net:"Не удалось связаться с магазином. Проверь соединение и попробуй ещё раз.",any:"Не удалось оформить заказ."}},
+  e:{closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обновите страницу и проверьте корзину.",
+    contact:"Укажите эл. почту и телефон.",address:"Укажите адрес доставки или почтомат.",terms:"Отметьте согласие с условиями покупки.",
+    rate:"Слишком много попыток. Попробуйте через час.",net:"Не удалось связаться с магазином. Проверьте соединение и попробуйте ещё раз.",min:"Минимальная сумма заказа не достигнута. Обновите страницу и проверьте корзину.",email:"Неверный адрес эл. почты. Проверьте его и попробуйте ещё раз.",delivery:"Неверный способ доставки. Выберите доставку ещё раз.",any:"Не удалось оформить заказ."}},
 pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i nazwisko",email:"E-mail",phone:"Telefon",
   dlv:"Dostawa",pastomatas:"Do paczkomatu",kurjeris:"Kurierem do domu",lockerL:"Paczkomat (sieć, miasto, adres)",lockerP:"np. LP Express, Vilnius, Ozo g. 25",
   addr:"Adres",city:"Miasto",zip:"Kod pocztowy",comment:"Uwagi (opcjonalnie)",items:"Produkty",ship:"Dostawa",free:"gratis",total:"Razem",
-  accept:"Akceptuję warunki zakupu:",shipL:"dostawa",retL:"zwroty",payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
-  send:"Złóż zamówienie",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
+  acc:["Akceptuję ","warunki zakupu",", ","politykę prywatności"," i ","informację o odstąpieniu od umowy","."],payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
+  send:"Zamawiam i płacę",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
   okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Wkrótce wyślemy e-mailem potwierdzenie z danymi do płatności. Wysyłka po zaksięgowaniu wpłaty.",
   payT:"Dane do płatności",recv:"Odbiorca",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
   e:{closed:"Obecnie nie przyjmujemy zamówień.",unavailable:"Niektóre produkty są niedostępne lub zmieniła się cena. Odśwież stronę i sprawdź koszyk.",
     contact:"Podaj e-mail i telefon.",address:"Podaj adres dostawy lub paczkomat.",terms:"Zaakceptuj warunki zakupu.",
-    rate:"Zbyt wiele prób. Spróbuj za godzinę.",net:"Brak połączenia ze sklepem. Sprawdź połączenie i spróbuj ponownie.",any:"Nie udało się złożyć zamówienia."}}
+    rate:"Zbyt wiele prób. Spróbuj za godzinę.",net:"Brak połączenia ze sklepem. Sprawdź połączenie i spróbuj ponownie.",min:"Nie osiągnięto minimalnej wartości zamówienia. Odśwież stronę i sprawdź koszyk.",email:"Nieprawidłowy adres e-mail. Sprawdź go i spróbuj ponownie.",delivery:"Nieprawidłowy sposób dostawy. Wybierz dostawę ponownie.",any:"Nie udało się złożyć zamówienia."}}
 };
 const s=()=>S[BB.lang()]||S.en;
 const MK=()=>BB.market()==="de"?"DE":"LT";
@@ -124,6 +124,11 @@ function lines(){
 function shipCents(items,dlv){const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
 function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value}
 
+/* checkbox text: [text, link, text, link, text, link, text]; the links open the info sections terms, priv and withdraw (the same dialog as the footer links) */
+function accHTML(a){
+  const L=["terms","priv","withdraw"];
+  return esc(a[0])+L.map((k,i)=>`<button type="button" class="lnk" data-info="${k}">${esc(a[1+2*i])}</button>${esc(a[2+2*i])}`).join("");
+}
 function renderForm(err){
   const t=s(),mk=MK(),ls=lines(),items=ls.reduce((a,l)=>a+l.cents*l.qty,0);
   const opts=mk==="DE"?["kurjeris"]:["pastomatas","kurjeris"];
@@ -148,7 +153,7 @@ function renderForm(err){
     <li><span>${esc(t.ship)}</span><b>${sh?eur(sh):esc(t.free)}</b></li>
     <li class="tot"><span>${esc(t.total)}</span><b>${eur(items+sh)}</b></li></ul>
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
-  <label class="acc"><input type="checkbox" name="accept" required><span>${esc(t.accept)} <button type="button" class="lnk" data-info="ship">${esc(t.shipL)}</button>, <button type="button" class="lnk" data-info="ret">${esc(t.retL)}</button>.</span></label>
+  <label class="acc"><input type="checkbox" name="accept" required><span>${accHTML(t.acc)}</span></label>
   <p class="note">${esc(t.payNote)}</p>
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
@@ -224,4 +229,129 @@ function load(){
 load();
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}};
 BB.on("lang",rerender);BB.on("market",rerender);BB.on("cart",rerender);
+
+/* ---------- withdrawal form "Atsisakyti sutarties" (EU 2023/2673 art. 11a) ----------
+   Mounted by index.html (renderInfo) into #wdHost in the info dialog (topics withdraw and terms); the footer link opens it.
+   Texts: T[lang].wd. POST {API}/api/public/withdrawals. The notice is only "received": no mail is promised as already sent. */
+const wcss=document.createElement("style");
+wcss.textContent=`
+#wdHost [hidden]{display:none!important}
+#wdHost{scroll-margin-top:12px}
+#wdHost fieldset{border:0;margin:0 0 4px;padding:0;min-width:0}
+#wdHost legend{font-size:14px;color:var(--ink-2);margin:0 0 6px;padding:0}
+#wdHost .f{display:block;margin:0 0 12px}
+#wdHost .f>span{display:block;font-size:14px;color:var(--ink-2);margin-bottom:5px}
+#wdHost input[type=text],#wdHost input[type=email],#wdHost textarea{display:block;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--field);border-radius:3px;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--fb)}
+#wdHost textarea{min-height:84px;resize:vertical}
+#wdHost input:focus,#wdHost textarea:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#wdHost .opt{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1px solid var(--line-2);border-radius:3px;margin-bottom:8px;cursor:pointer;font-size:15.5px;color:var(--ink)}
+#wdHost .opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#wdHost .opt input,#wdHost .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
+#wdHost .hint{display:block;font-size:13.5px;color:var(--ink-3);margin-top:5px}
+#wdHost .acc{display:flex;gap:12px;align-items:flex-start;margin:16px 0 6px;font-size:15.5px;line-height:1.45;color:var(--ink);cursor:pointer}
+#wdHost .note{font-size:13.5px;line-height:1.45;color:var(--ink-3);margin:8px 0 12px}
+#wdHost .err{margin:12px 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg-2);font-size:14.5px;color:var(--ink)}
+#wdHost .btn{width:100%;min-height:50px}
+#wdHost .wd-ok{padding:14px 16px;border-left:3px solid var(--accent);background:var(--bg-2)}
+#wdHost .wd-ok h3{margin:0 0 10px}
+#wdHost .wd-ok dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 10px;font-size:15px}
+#wdHost .wd-ok dt{color:var(--ink-2)}#wdHost .wd-ok dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;word-break:break-word}
+#wdHost .wd-ok p{margin:0}
+.foot .fl.fl-wd{font-weight:600}
+`;
+document.head.appendChild(wcss);
+
+const WLOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
+let WD={order:"",email:"",mode:"all",list:"",note:"",accept:false},wdDone=null,wdBusy=false,wdHost=null;
+const wt=()=>BB.D().wd||BB.T.en.wd;
+function wdWhen(iso){
+  const d=new Date(iso);if(isNaN(d))return "";
+  try{return d.toLocaleString(WLOC[BB.lang()]||"en-GB",{dateStyle:"medium",timeStyle:"short"})}catch(e){return d.toLocaleString()}
+}
+/* one item per line: "code × qty" (separator × * ; or " x "); no separator = quantity 1 (a code may itself contain spaces) */
+function wdParse(txt){
+  const lines=txt.split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  if(!lines.length)return{empty:true};
+  if(lines.length>100)return{max:true};
+  const items=[];
+  for(const l of lines){
+    const m=/^(.+?)\s*(?:×|\*|;|\sx\s)\s*(\d{1,4})$/i.exec(l);
+    const sku=(m?m[1]:l).trim(),qty=m?+m[2]:1;
+    if(!sku||sku.length>64||qty<1||qty>999)return{bad:l};
+    items.push({sku,qty});
+  }
+  return{items};
+}
+function wdRender(err){
+  if(!wdHost||!wdHost.isConnected)return;
+  const t=wt(),w=WD,v=k=>esc(w[k]);
+  if(wdDone){
+    const when=wdWhen(wdDone.at);
+    wdHost.innerHTML=`<h3>${esc(t.t)}</h3><div class="wd-ok" role="status" tabindex="-1"><h3>${esc(t.okT)}</h3><dl><dt>${esc(t.okNr)}</dt><dd>${esc(wdDone.receipt)}</dd>${when?`<dt>${esc(t.okAt)}</dt><dd>${esc(when)}</dd>`:""}</dl><p>${esc(t.okP)}</p></div>`;
+    return;
+  }
+  wdHost.innerHTML=`<h3>${esc(t.t)}</h3><p>${esc(t.intro)}</p>
+  <form class="wd-f" novalidate>
+    <label class="f"><span>${esc(t.ordL)}</span><input type="text" name="order" required maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${v("order")}"></label>
+    <label class="f"><span>${esc(t.emL)}</span><input type="email" name="email" required maxlength="160" autocomplete="email" value="${v("email")}"></label>
+    <fieldset><legend>${esc(t.itL)}</legend>
+      <label class="opt"><input type="radio" name="mode" value="all"${w.mode==="all"?" checked":""}><span>${esc(t.all)}</span></label>
+      <label class="opt"><input type="radio" name="mode" value="some"${w.mode==="some"?" checked":""}><span>${esc(t.some)}</span></label>
+      <label class="f" data-list${w.mode==="some"?"":" hidden"}><span>${esc(t.listL)}</span><textarea name="list" maxlength="6000" spellcheck="false" placeholder="${esc(t.listP)}">${v("list")}</textarea><small class="hint">${esc(t.listP)}</small></label>
+    </fieldset>
+    <label class="f"><span>${esc(t.noteL)}</span><textarea name="note" maxlength="1000">${v("note")}</textarea></label>
+    <label class="acc"><input type="checkbox" name="accept"${w.accept?" checked":""}><span>${esc(t.acc)}</span></label>
+    <p class="note">${esc(t.notice)}</p>
+    <div id="wdErr" aria-live="polite">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>
+    <button type="submit" class="btn btn-p"${wdBusy?" disabled":""}>${esc(wdBusy?t.sending:t.btn)}</button>
+  </form>`;
+}
+async function wdSubmit(f){
+  if(wdBusy)return;
+  const t=wt(),el=f.elements,fail=(k,field,extra)=>{
+    const box=f.querySelector("#wdErr");box.innerHTML='<p class="err" role="alert"></p>';
+    box.firstChild.textContent=(t.e[k]||t.e.any).replace("{l}",extra||"");
+    if(field)field.focus()};
+  const order=el.order.value.trim(),email=el.email.value.trim();
+  if(!order)return fail("order",el.order);
+  if(!/^[A-Za-z0-9][A-Za-z0-9-]{2,39}$/.test(order))return fail("orderF",el.order);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>160)return fail("email",el.email);
+  let items="all";
+  if(WD.mode==="some"){
+    const p=wdParse(el.list.value);
+    if(p.empty)return fail("items",el.list);
+    if(p.max)return fail("itemsMax",el.list);
+    if(p.bad)return fail("itemsF",el.list,p.bad);
+    items=p.items;
+  }
+  if(!el.accept.checked)return fail("accept",el.accept);
+  const body={order_number:order,email,items,market:MK()};
+  const note=el.note.value.trim();if(note)body.note=note;
+  wdBusy=true;wdRender();
+  let r,data={};
+  try{r=await fetch(API+"/api/public/withdrawals",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});data=await r.json().catch(()=>({}))}
+  catch(x){wdBusy=false;wdRender(wt().e.net);return}
+  wdBusy=false;
+  if(r.status===201&&data&&data.ok&&data.receipt){
+    wdDone={receipt:String(data.receipt),at:data.received_at};
+    WD={order:"",email:"",mode:"all",list:"",note:"",accept:false};
+    wdRender();
+    const ok=wdHost&&wdHost.querySelector(".wd-ok");if(ok)ok.focus({preventScroll:true});
+    return;
+  }
+  const e=wt().e,code=r.status===429?"rate":data&&data.error;
+  const k=code==="rate"?"rate":code==="order_number"?"orderF":code==="email"?"email":code==="items"?"itemsS":"any";
+  wdRender(e[k]||e.any);
+}
+BB.mountWithdraw=function(host){
+  if(!host)return;
+  wdHost=host;wdRender();
+  host.addEventListener("input",e=>{const n=e.target.name;if(n==="order"||n==="email"||n==="list"||n==="note")WD[n]=e.target.value});
+  host.addEventListener("change",e=>{
+    const n=e.target.name;
+    if(n==="mode"){WD.mode=e.target.value;const l=host.querySelector("[data-list]");if(l)l.hidden=WD.mode!=="some"}
+    else if(n==="accept")WD.accept=e.target.checked;
+  });
+  host.addEventListener("submit",e=>{e.preventDefault();return wdSubmit(e.target)});
+};
 })();
