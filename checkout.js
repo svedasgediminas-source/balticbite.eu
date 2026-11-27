@@ -62,7 +62,52 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
     contact:"Podaj e-mail i telefon.",address:"Podaj adres dostawy lub paczkomat.",terms:"Zaakceptuj warunki zakupu.",
     rate:"Zbyt wiele prób. Spróbuj za godzinę.",net:"Brak połączenia ze sklepem. Sprawdź połączenie i spróbuj ponownie.",min:"Nie osiągnięto minimalnej wartości zamówienia. Odśwież stronę i sprawdź koszyk.",email:"Nieprawidłowy adres e-mail. Sprawdź go i spróbuj ponownie.",delivery:"Nieprawidłowy sposób dostawy. Wybierz dostawę ponownie.",any:"Nie udało się złożyć zamówienia."}}
 };
+/* Payment by Stripe Checkout (online: card, Apple Pay, Google Pay, PayPal) next to the bank transfer. Offered only when the order app reports
+   stripe:true in /api/public/config; otherwise the form is exactly the bank-transfer form. Texts here; terms/privacy texts are not touched. */
+const X={
+lt:{legend:"Apmokėjimo būdas",online:"Mokėti internetu (kortelė, Apple Pay, Google Pay, PayPal)",bank:"Bankinis pavedimas",
+  noteOnline:"Būsite nukreipti į saugų Stripe mokėjimo puslapį. Apmokėjimą patvirtinsime el. paštu.",redir:"Nukreipiame į mokėjimo puslapį…",
+  failed:"Nepavyko pereiti prie mokėjimo internetu. Užsakymas išsaugotas – galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
+  off:"Mokėjimas internetu šiuo metu neprieinamas. Pasirink bankinį pavedimą.",
+  paidT:"Ačiū!",paidP:"Mokėjimą gavome, patvirtinimą atsiųsime el. paštu.",
+  pendP:"Mokėjimo patvirtinimo dar nesulaukėme (paprastai užtrunka kelias minutes). Jei mokėjimas pavyko, patvirtinimą atsiųsime el. paštu.",
+  cancT:"Mokėjimas nebaigtas",cancP:"Užsakymas išsaugotas, bet mokėjimas internetu nebaigtas. Galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
+  cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį."},
+de:{legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, PayPal)",bank:"Banküberweisung",
+  noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Die Zahlung bestätigen wir per E-Mail.",redir:"Weiterleitung zur Zahlungsseite…",
+  failed:"Die Weiterleitung zur Online-Zahlung ist fehlgeschlagen. Ihre Bestellung ist gespeichert – Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
+  off:"Die Online-Zahlung ist derzeit nicht verfügbar. Bitte Banküberweisung wählen.",
+  paidT:"Danke!",paidP:"Wir haben Ihre Zahlung erhalten und senden die Bestätigung per E-Mail.",
+  pendP:"Die Zahlungsbestätigung steht noch aus (dauert meist wenige Minuten). Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail.",
+  cancT:"Zahlung nicht abgeschlossen",cancP:"Ihre Bestellung ist gespeichert, aber die Online-Zahlung wurde nicht abgeschlossen. Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
+  cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer."},
+en:{legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, PayPal)",bank:"Bank transfer",
+  noteOnline:"You will be redirected to Stripe's secure payment page. We will confirm the payment by email.",redir:"Redirecting to the payment page…",
+  failed:"We couldn't open the online payment. Your order is saved – you can pay by bank transfer using the details below.",
+  off:"Online payment is not available right now. Please choose bank transfer.",
+  paidT:"Thank you!",paidP:"We have received your payment and will send a confirmation by email.",
+  pendP:"We are still waiting for the payment confirmation (usually a few minutes). If the payment went through, we will send a confirmation by email.",
+  cancT:"Payment not completed",cancP:"Your order is saved, but the online payment was not completed. You can pay by bank transfer using the details below.",
+  cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number."},
+ru:{legend:"Способ оплаты",online:"Оплатить онлайн (карта, Apple Pay, Google Pay, PayPal)",bank:"Банковский перевод",
+  noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. Оплату подтвердим по эл. почте.",redir:"Переходим на страницу оплаты…",
+  failed:"Не удалось перейти к онлайн-оплате. Заказ сохранён – вы можете оплатить банковским переводом по указанным ниже данным.",
+  off:"Онлайн-оплата сейчас недоступна. Выберите банковский перевод.",
+  paidT:"Спасибо!",paidP:"Мы получили вашу оплату и пришлём подтверждение по эл. почте.",
+  pendP:"Подтверждения оплаты пока нет (обычно это занимает несколько минут). Если оплата прошла, мы пришлём подтверждение по эл. почте.",
+  cancT:"Оплата не завершена",cancP:"Заказ сохранён, но онлайн-оплата не завершена. Вы можете оплатить банковским переводом по данным ниже.",
+  cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа."},
+pl:{legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Google Pay, PayPal)",bank:"Przelew bankowy",
+  noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Płatność potwierdzimy e-mailem.",redir:"Przekierowanie do strony płatności…",
+  failed:"Nie udało się przejść do płatności online. Zamówienie zostało zapisane – możesz zapłacić przelewem bankowym według danych poniżej.",
+  off:"Płatność online jest obecnie niedostępna. Wybierz przelew bankowy.",
+  paidT:"Dziękujemy!",paidP:"Otrzymaliśmy płatność i wyślemy potwierdzenie e-mailem.",
+  pendP:"Wciąż czekamy na potwierdzenie płatności (zwykle kilka minut). Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem.",
+  cancT:"Płatność niezakończona",cancP:"Zamówienie zostało zapisane, ale płatność online nie została zakończona. Możesz zapłacić przelewem bankowym według danych poniżej.",
+  cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia."}
+};
 const s=()=>S[BB.lang()]||S.en;
+const xs=()=>X[BB.lang()]||X.en;
 const MK=()=>BB.market()==="de"?"DE":"LT";
 
 /* ---------- styles (site tokens) ---------- */
@@ -122,7 +167,8 @@ function lines(){
     const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
 }
 function shipCents(items,dlv){const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
-function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value}
+function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value}
+const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
 
 /* checkbox text: [text, link, text, link, text, link, text]; the links open the info sections terms, priv and withdraw (the same dialog as the footer links) */
 function accHTML(a){
@@ -148,13 +194,17 @@ function renderForm(err){
     <div id="coAddr"></div>
   </fieldset>
   <label class="f"><span>${esc(t.comment)}</span><textarea name="comment" maxlength="1000">${v("comment")}</textarea></label>
+  ${cfg&&cfg.stripe?`<fieldset><legend>${esc(xs().legend)}</legend>
+    <label class="opt"><input type="radio" name="pay" value="stripe"${online()?" checked":""}><span>${esc(xs().online)}</span></label>
+    <label class="opt"><input type="radio" name="pay" value="transfer"${online()?"":" checked"}><span>${esc(xs().bank)}</span></label>
+  </fieldset>`:""}
   <h3>${esc(t.items)}</h3>
   <ul class="sum">${ls.map(l=>`<li><span>${esc(l.name)} × ${l.qty}</span><b>${eur(l.cents*l.qty)}</b></li>`).join("")}
     <li><span>${esc(t.ship)}</span><b>${sh?eur(sh):esc(t.free)}</b></li>
     <li class="tot"><span>${esc(t.total)}</span><b>${eur(items+sh)}</b></li></ul>
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
   <label class="acc"><input type="checkbox" name="accept" required><span>${accHTML(t.acc)}</span></label>
-  <p class="note">${esc(t.payNote)}</p>
+  <p class="note" id="coPayNote">${esc(online()?xs().noteOnline:t.payNote)}</p>
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
   renderAddr(dlv);
@@ -169,19 +219,27 @@ function renderAddr(dlv){
       <div class="row2"><label class="f"><span>${esc(t.city)}</span><input type="text" name="city" autocomplete="address-level2" required maxlength="80" value="${v("city")}"></label>
       <label class="f"><span>${esc(t.zip)}</span><input type="text" name="postcode" autocomplete="postal-code" inputmode="numeric" required maxlength="20" value="${v("postcode")}"></label></div>`;
 }
-function renderOk(r,email){
+function bankHTML(pay,total){
+  const t=s();
+  return pay&&pay.iban?`<h3>${esc(t.payT)}</h3><dl class="pay"><dt>${esc(t.recv)}</dt><dd>${esc(pay.receiver||"")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>${esc(t.bankL||"Bank")}</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>${esc(t.purpose)}</dt><dd>${esc(pay.purpose)}</dd><dt>${esc(t.amount)}</dt><dd>${eur(total)}</dd></dl>`:"";
+}
+function renderOk(r,warn){
   const t=s();
   $("#coT").textContent=t.t;
   const pay=r.pay||{};
   $("#coF").innerHTML=`<div class="ok" role="status">
     <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
+    ${warn?`<p class="err" role="alert">${esc(warn)}</p>`:""}
     <p>${esc(t.okP)}</p>
-    ${pay.iban?`<h3>${esc(t.payT)}</h3><dl class="pay"><dt>${esc(t.recv)}</dt><dd>${esc(pay.receiver||"")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>${esc(t.bankL||"Bank")}</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>${esc(t.purpose)}</dt><dd>${esc(pay.purpose)}</dd><dt>${esc(t.amount)}</dt><dd>${eur(r.total_cents)}</dd></dl>`:""}
+    ${bankHTML(pay,r.total_cents)}
   </div>`;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
 
-$("#coF").addEventListener("change",e=>{if(e.target.name==="delivery"){keep();renderForm()}});
+$("#coF").addEventListener("change",e=>{
+  if(e.target.name==="delivery"){keep();renderForm()}
+  else if(e.target.name==="pay"){keep();const n=$("#coPayNote");if(n)n.textContent=online()?xs().noteOnline:s().payNote}/* no re-render: the typed fields and the consent box stay as they are */
+});
 $("#coF").addEventListener("submit",async e=>{
   e.preventDefault();
   if($("#coF .ok")){BB.closeDlg(dl);return}
@@ -195,6 +253,8 @@ $("#coF").addEventListener("submit",async e=>{
   const body={market:MK(),name:draft.name.trim(),email:draft.email.trim(),phone:draft.phone.trim(),delivery:dlv,
     address:draft.address.trim(),city:dlv==="kurjeris"?(draft.city||"").trim():"",postcode:dlv==="kurjeris"?(draft.postcode||"").trim():"",
     country:MK(),comment:(draft.comment||"").trim(),accept:true,website:el.website.value,items:ls.map(l=>({sku:l.sku,qty:l.qty}))};
+  const wantOnline=online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
+  if(cfg&&cfg.stripe){body.pay=wantOnline?"stripe":"transfer";body.lang=BB.lang()}
   busy=true;const go=$("#coGo");go.disabled=true;go.textContent=t.sending;
   let r,data={};
   try{r=await fetch(API+"/api/public/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});data=await r.json().catch(()=>({}))}
@@ -202,9 +262,21 @@ $("#coF").addEventListener("submit",async e=>{
   busy=false;
   if(r.ok&&data.number){
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
+    if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
+      /* the order exists (status "new") until the webhook confirms the payment; the return page needs the e-mail to ask for its status */
+      try{sessionStorage.setItem("bbOrder",JSON.stringify({n:data.number,e:body.email}))}catch(x){}
+      draft={};
+      $("#coF").innerHTML=`<div class="ok redir" role="status" data-nr="${esc(data.number)}"><p>${esc(xs().redir)}</p></div>`;
+      $("#coFoot").hidden=true;
+      location.href=data.url;return}
     draft={};renderOk(data);return}
+  if(r.status===502&&data.error==="stripe_failed"&&data.number){
+    /* online payment could not be started, but the order is saved: show it with the bank details */
+    Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
+    draft={};renderOk(data,xs().failed);return}
   const code=r.status===429?"rate":data.error;
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
+  if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
 $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCart()});
@@ -227,8 +299,64 @@ function load(){
   fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;setButton()}).catch(()=>{});
 }
 load();
-const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}};
+const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
 BB.on("lang",rerender);BB.on("market",rerender);BB.on("cart",rerender);
+
+/* ---------- return from Stripe Checkout (?order=BB-…&paid=1|0) ----------
+   The page never claims "paid" on its own: the shop's order app is asked (POST /api/public/orders/status, order no. + e-mail) and answers paid=true
+   only after Stripe's signed webhook confirmed the payment. paid=1 but not yet confirmed -> neutral text, polled a few times.
+   paid=0 (cancelled) -> the order and the bank-transfer details as a fallback. The e-mail comes from this tab's sessionStorage (set when the order was placed). */
+let ret=null;
+function renderRet(){
+  if(!ret)return;
+  const t=s(),xt=xs(),st=ret.st,confirmed=!!(st&&st.found&&st.paid);
+  let h;
+  if(confirmed||ret.flag==="1"){
+    h=`<h3>${esc(xt.paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>`;
+  }else{
+    const bank=st&&st.found&&st.pay&&st.pay.iban?bankHTML(st.pay,st.total_cents):"";
+    h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(bank?xt.cancP:xt.cancNo)}</p>${bank}`;
+  }
+  $("#coT").textContent=t.t;
+  $("#coF").innerHTML=`<div class="ok" role="status" data-ret="${esc(ret.nr)}">${h}</div>`;
+  $("#coFoot").hidden=false;
+  const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
+}
+async function orderStatus(nr,email){
+  const r=await fetch(API+"/api/public/orders/status",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({number:nr,email})});
+  return r.ok?r.json():null;
+}
+async function showReturn(nr,flag){
+  let email="";
+  try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string")email=o.e}catch(x){}
+  const ask=async()=>{if(!email)return null;try{return await orderStatus(nr,email)}catch(x){return null}};
+  ret={nr,flag,st:await ask()};
+  renderRet();
+  if(!dl.open)BB.openDlg(dl);
+  if(flag==="1"&&email&&!(ret.st&&ret.st.paid)){
+    for(let i=0;i<8;i++){
+      await new Promise(r=>setTimeout(r,4000));
+      if(!dl.open||!ret||ret.nr!==nr)return;
+      const st=await ask();
+      if(st&&st.paid){ret.st=st;if($("#coF .ok[data-ret]"))renderRet();return}
+    }
+  }
+}
+/* back button from Stripe (bfcache): the page is restored with the "redirecting" notice – show the "payment not completed" view instead */
+addEventListener("pageshow",e=>{
+  const r=e.persisted&&$("#coF .ok.redir");
+  if(r){const nr=r.dataset.nr;ret={nr,flag:"0",st:null};try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr)orderStatus(nr,o.e).then(st=>{ret.st=st;renderRet()}).catch(()=>{})}catch(x){}renderRet()}
+});
+(function(){
+  try{
+    const u=new URLSearchParams(location.search),nr=(u.get("order")||"").toUpperCase(),flag=u.get("paid");
+    if(/^BB-\d{4}-\d{3,}$/.test(nr)&&(flag==="0"||flag==="1")){
+      u.delete("order");u.delete("paid");const q=u.toString();
+      history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);
+      setTimeout(()=>showReturn(nr,flag),400);
+    }
+  }catch(x){}
+})();
 
 /* ---------- withdrawal form "Atsisakyti sutarties" (EU 2023/2673 art. 11a) ----------
    Mounted by index.html (renderInfo) into #wdHost in the info dialog (topics withdraw and terms); the footer link opens it.
