@@ -182,6 +182,7 @@ css.textContent=`
 #co .sum li.tot{border-bottom:0;font-size:18px}#co .sum li.tot span{color:var(--ink)}
 #co .acc{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:14.5px;line-height:1.45;cursor:pointer}
 #co .note{font-size:13.5px;color:var(--ink-3);margin:8px 0 0}
+#co .note.only{margin:4px 0 14px}
 #co .err{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg-2);font-size:14.5px}
 #co .co-foot{padding:14px 24px calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--ink);background:var(--surface)}
 #co .co-foot .btn{width:100%;min-height:50px}
@@ -261,7 +262,7 @@ function renderForm(err){
   </fieldset>
   <fieldset><legend>${esc(t.dlv)}</legend>
     ${opts.map(o=>{const p=shipCents(items,o);return `<label class="opt"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}><span>${esc(nw?h.m[o]:t[o])}</span><b>${p?eur(p):esc(t.free)}</b></label>`}).join("")}
-    ${nw?`<p class="note">${esc(h.onlyLt)}</p>`:""}
+    ${nw?`<p class="note only">${esc(h.onlyLt)}</p>`:""}
     <div id="coAddr"></div>
   </fieldset>
   <label class="f"><span>${esc(t.comment)}</span><textarea name="comment" maxlength="1000">${v("comment")}</textarea></label>
