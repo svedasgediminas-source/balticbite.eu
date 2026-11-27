@@ -119,27 +119,27 @@ lt:{m:{omniva:"Omniva paštomatas",dpd:"DPD Pickup paštomatas",venipak:"Venipak
   country:"Šalis",countryV:"Lietuva",onlyLt:"Pristatome tik Lietuvoje (LT rinka).",
   lqL:"Paieška (miestas arba adresas)",lqP:"pvz. Vilnius arba Ozo g. 25",lHint:"Įvesk bent 2 simbolius, kad parodytume paštomatus.",lWait:"Ieškoma…",lNone:"Paštomatų nerasta. Pabandyk kitą miestą ar adresą.",
   lFail:"Nepavyko gauti paštomatų sąrašo. Įrašyk paštomato adresą ranka.",lChosen:"Pasirinktas paštomatas",lmL:"Paštomato adresas / pavadinimas",lmP:"pvz. Vilnius, Ozo g. 25",
-  e:{locker:"Pasirink paštomatą iš sąrašo.",postcode:"Pašto kodą sudaro 5 skaitmenys (pvz. 01100 arba LT-01100).",price:"Pasikeitė pristatymo kaina. Patikrink krepšelį ir bandyk dar kartą."}},
+  e:{locker:"Pasirink paštomatą iš sąrašo.",postcode:"Pašto kodą sudaro 5 skaitmenys (pvz. 01100 arba LT-01100)."}},
 de:{m:{omniva:"Omniva Paketautomat",dpd:"DPD Pickup Paketautomat",venipak:"Venipak Paketautomat",courier:"Paketdienst nach Hause"},
   country:"Land",countryV:"Litauen",onlyLt:"Wir liefern nur nach Litauen (LT-Markt).",
   lqL:"Suche (Ort oder Adresse)",lqP:"z. B. Vilnius oder Ozo g. 25",lHint:"Geben Sie mindestens 2 Zeichen ein, um Paketautomaten anzuzeigen.",lWait:"Suche…",lNone:"Keine Paketautomaten gefunden. Versuchen Sie einen anderen Ort oder eine andere Adresse.",
   lFail:"Die Liste der Paketautomaten konnte nicht geladen werden. Bitte geben Sie die Adresse des Paketautomaten manuell ein.",lChosen:"Gewählter Paketautomat",lmL:"Adresse / Name des Paketautomaten",lmP:"z. B. Vilnius, Ozo g. 25",
-  e:{locker:"Bitte wählen Sie einen Paketautomaten aus der Liste.",postcode:"Die Postleitzahl hat 5 Ziffern (z. B. 01100 oder LT-01100).",price:"Der Versandpreis hat sich geändert. Bitte prüfen Sie den Warenkorb und versuchen Sie es erneut."}},
+  e:{locker:"Bitte wählen Sie einen Paketautomaten aus der Liste.",postcode:"Die Postleitzahl hat 5 Ziffern (z. B. 01100 oder LT-01100)."}},
 en:{m:{omniva:"Omniva parcel locker",dpd:"DPD Pickup parcel locker",venipak:"Venipak parcel locker",courier:"Courier to your door"},
   country:"Country",countryV:"Lithuania",onlyLt:"We deliver only in Lithuania (LT market).",
   lqL:"Search (city or address)",lqP:"e.g. Vilnius or Ozo g. 25",lHint:"Type at least 2 characters to see parcel lockers.",lWait:"Searching…",lNone:"No parcel lockers found. Try another city or address.",
   lFail:"We couldn't load the parcel locker list. Please enter the locker address manually.",lChosen:"Selected parcel locker",lmL:"Parcel locker address / name",lmP:"e.g. Vilnius, Ozo g. 25",
-  e:{locker:"Please choose a parcel locker from the list.",postcode:"The postcode has 5 digits (e.g. 01100 or LT-01100).",price:"The delivery price has changed. Check your cart and try again."}},
+  e:{locker:"Please choose a parcel locker from the list.",postcode:"The postcode has 5 digits (e.g. 01100 or LT-01100)."}},
 ru:{m:{omniva:"Почтомат Omniva",dpd:"Почтомат DPD Pickup",venipak:"Почтомат Venipak",courier:"Курьером на дом"},
   country:"Страна",countryV:"Литва",onlyLt:"Мы доставляем только по Литве (рынок LT).",
   lqL:"Поиск (город или адрес)",lqP:"напр. Vilnius или Ozo g. 25",lHint:"Введите не менее 2 символов, чтобы показать почтоматы.",lWait:"Идёт поиск…",lNone:"Почтоматы не найдены. Попробуйте другой город или адрес.",
   lFail:"Не удалось загрузить список почтоматов. Введите адрес почтомата вручную.",lChosen:"Выбранный почтомат",lmL:"Адрес / название почтомата",lmP:"напр. Vilnius, Ozo g. 25",
-  e:{locker:"Выберите почтомат из списка.",postcode:"Почтовый индекс состоит из 5 цифр (напр. 01100 или LT-01100).",price:"Стоимость доставки изменилась. Проверьте корзину и повторите попытку."}},
+  e:{locker:"Выберите почтомат из списка.",postcode:"Почтовый индекс состоит из 5 цифр (напр. 01100 или LT-01100)."}},
 pl:{m:{omniva:"Paczkomat Omniva",dpd:"Paczkomat DPD Pickup",venipak:"Paczkomat Venipak",courier:"Kurierem do domu"},
   country:"Kraj",countryV:"Litwa",onlyLt:"Dostarczamy tylko na Litwie (rynek LT).",
   lqL:"Wyszukiwanie (miasto lub adres)",lqP:"np. Vilnius lub Ozo g. 25",lHint:"Wpisz co najmniej 2 znaki, aby zobaczyć paczkomaty.",lWait:"Szukam…",lNone:"Nie znaleziono paczkomatów. Spróbuj inne miasto lub adres.",
   lFail:"Nie udało się pobrać listy paczkomatów. Wpisz adres paczkomatu ręcznie.",lChosen:"Wybrany paczkomat",lmL:"Adres / nazwa paczkomatu",lmP:"np. Vilnius, Ozo g. 25",
-  e:{locker:"Wybierz paczkomat z listy.",postcode:"Kod pocztowy ma 5 cyfr (np. 01100 lub LT-01100).",price:"Cena dostawy się zmieniła. Sprawdź koszyk i spróbuj ponownie."}}
+  e:{locker:"Wybierz paczkomat z listy.",postcode:"Kod pocztowy ma 5 cyfr (np. 01100 lub LT-01100)."}}
 };
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
@@ -402,7 +402,10 @@ $("#coF").addEventListener("submit",async e=>{
   const code=r.status===429?"rate":data.error;
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
   if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm();return}
-  if(code==="price_changed"){loadShip();renderForm(hs().e.price);return}
+  /* error codes of POST /api/public/orders for the shipping choice (admin server: carrier, carrier_off, carrier_country, locker_required, locker_unknown, postcode) */
+  if(code==="carrier"||code==="carrier_off"||code==="carrier_country"){loadShip();renderForm(t.e.delivery);return}
+  if(code==="locker_required"||code==="locker_unknown"){if(code==="locker_unknown"){draft.locker=null;draft.lres=null}renderForm(hs().e.locker);return}
+  if(code==="postcode"){renderForm(hs().e.postcode);return}
   if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
