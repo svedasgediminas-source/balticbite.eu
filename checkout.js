@@ -17,7 +17,7 @@ lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas i
   acc:["Sutinku su ","pirkimo sąlygomis",", ","privatumo politika"," ir ","atsisakymo informacija","."],payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
   send:"Užsakyti ir sumokėti",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
   okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Netrukus el. paštu atsiųsime patvirtinimą su apmokėjimo informacija. Prekes išsiųsime gavę apmokėjimą.",
-  payT:"Mokėjimo duomenys",recv:"Gavėjas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
+  payT:"Mokėjimo duomenys",recv:"Gavėjas",bankL:"Bankas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
   e:{closed:"Šiuo metu užsakymų nepriimame.",unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujink puslapį ir patikrink krepšelį.",
     contact:"Nurodyk el. paštą ir telefoną.",address:"Nurodyk pristatymo adresą arba paštomatą.",terms:"Pažymėk, kad sutinki su pirkimo sąlygomis.",
     rate:"Per daug bandymų. Pabandyk po valandos.",net:"Nepavyko susisiekti su parduotuve. Patikrink ryšį ir bandyk dar kartą.",min:"Nepasiekta mažiausia užsakymo suma. Atnaujink puslapį ir patikrink krepšelį.",email:"Neteisingas el. pašto adresas. Patikrink jį ir bandyk dar kartą.",delivery:"Neteisingas pristatymo būdas. Pasirink pristatymą dar kartą.",any:"Užsakymo pateikti nepavyko."}},
@@ -27,7 +27,7 @@ de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und
   acc:["Ich akzeptiere die ","Kaufbedingungen",", die ","Datenschutzerklärung"," und die ","Informationen zum Widerruf","."],payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
   send:"Zahlungspflichtig bestellen",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
   okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Du erhältst in Kürze eine Bestätigung mit den Zahlungsdaten per E-Mail. Wir versenden nach Zahlungseingang.",
-  payT:"Zahlungsdaten",recv:"Empfänger",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
+  payT:"Zahlungsdaten",recv:"Empfänger",bankL:"Bank",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
   e:{closed:"Derzeit nehmen wir keine Bestellungen an.",unavailable:"Einige Artikel sind nicht mehr verfügbar oder der Preis hat sich geändert. Bitte Seite neu laden und Warenkorb prüfen.",
     contact:"Bitte E-Mail und Telefon angeben.",address:"Bitte Lieferadresse oder Packstation angeben.",terms:"Bitte die Kaufbedingungen akzeptieren.",
     rate:"Zu viele Versuche. Bitte in einer Stunde erneut versuchen.",net:"Keine Verbindung zum Shop. Bitte Verbindung prüfen und erneut versuchen.",min:"Der Mindestbestellwert ist nicht erreicht. Bitte Seite neu laden und Warenkorb prüfen.",email:"Ungültige E-Mail-Adresse. Bitte prüfen und erneut versuchen.",delivery:"Ungültige Versandart. Bitte Versand erneut wählen.",any:"Bestellung konnte nicht gesendet werden."}},
@@ -37,7 +37,7 @@ en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Emai
   acc:["I agree to the ","terms of purchase",", the ","privacy policy"," and the ","withdrawal information","."],payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
   send:"Order and pay",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
   okT:"Thank you! Order received",okNr:"Order number",okP:"We will shortly email you a confirmation with the payment details. Items ship once payment is received.",
-  payT:"Payment details",recv:"Recipient",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
+  payT:"Payment details",recv:"Recipient",bankL:"Bank",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
   e:{closed:"We are not taking orders right now.",unavailable:"Some items are no longer available or their price changed. Reload the page and check your cart.",
     contact:"Enter your email and phone.",address:"Enter a delivery address or parcel locker.",terms:"Please accept the terms of purchase.",
     rate:"Too many attempts. Try again in an hour.",net:"Couldn't reach the shop. Check your connection and try again.",min:"The minimum order value has not been reached. Reload the page and check your cart.",email:"Invalid email address. Check it and try again.",delivery:"Invalid delivery method. Choose a delivery option again.",any:"The order couldn't be placed."}},
@@ -47,7 +47,7 @@ ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты
   acc:["Я согласен с ","условиями покупки",", ","политикой конфиденциальности"," и ","информацией об отказе от договора","."],payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
   send:"Заказать и оплатить",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
   okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Вскоре мы пришлём подтверждение с платёжными данными на эл. почту. Товары отправим после оплаты.",
-  payT:"Платёжные данные",recv:"Получатель",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
+  payT:"Платёжные данные",recv:"Получатель",bankL:"Банк",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
   e:{closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обновите страницу и проверьте корзину.",
     contact:"Укажите эл. почту и телефон.",address:"Укажите адрес доставки или почтомат.",terms:"Отметьте согласие с условиями покупки.",
     rate:"Слишком много попыток. Попробуйте через час.",net:"Не удалось связаться с магазином. Проверьте соединение и попробуйте ещё раз.",min:"Минимальная сумма заказа не достигнута. Обновите страницу и проверьте корзину.",email:"Неверный адрес эл. почты. Проверьте его и попробуйте ещё раз.",delivery:"Неверный способ доставки. Выберите доставку ещё раз.",any:"Не удалось оформить заказ."}},
@@ -57,7 +57,7 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
   acc:["Akceptuję ","warunki zakupu",", ","politykę prywatności"," i ","informację o odstąpieniu od umowy","."],payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
   send:"Zamawiam i płacę",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
   okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Wkrótce wyślemy e-mailem potwierdzenie z danymi do płatności. Wysyłka po zaksięgowaniu wpłaty.",
-  payT:"Dane do płatności",recv:"Odbiorca",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
+  payT:"Dane do płatności",recv:"Odbiorca",bankL:"Bank",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
   e:{closed:"Obecnie nie przyjmujemy zamówień.",unavailable:"Niektóre produkty są niedostępne lub zmieniła się cena. Odśwież stronę i sprawdź koszyk.",
     contact:"Podaj e-mail i telefon.",address:"Podaj adres dostawy lub paczkomat.",terms:"Zaakceptuj warunki zakupu.",
     rate:"Zbyt wiele prób. Spróbuj za godzinę.",net:"Brak połączenia ze sklepem. Sprawdź połączenie i spróbuj ponownie.",min:"Nie osiągnięto minimalnej wartości zamówienia. Odśwież stronę i sprawdź koszyk.",email:"Nieprawidłowy adres e-mail. Sprawdź go i spróbuj ponownie.",delivery:"Nieprawidłowy sposób dostawy. Wybierz dostawę ponownie.",any:"Nie udało się złożyć zamówienia."}}
@@ -176,7 +176,7 @@ function renderOk(r,email){
   $("#coF").innerHTML=`<div class="ok" role="status">
     <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     <p>${esc(t.okP)}</p>
-    ${pay.iban?`<h3>${esc(t.payT)}</h3><dl class="pay"><dt>${esc(t.recv)}</dt><dd>${esc(pay.receiver||"")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>Bank</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>${esc(t.purpose)}</dt><dd>${esc(pay.purpose)}</dd><dt>${esc(t.amount)}</dt><dd>${eur(r.total_cents)}</dd></dl>`:""}
+    ${pay.iban?`<h3>${esc(t.payT)}</h3><dl class="pay"><dt>${esc(t.recv)}</dt><dd>${esc(pay.receiver||"")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>${esc(t.bankL||"Bank")}</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>${esc(t.purpose)}</dt><dd>${esc(pay.purpose)}</dd><dt>${esc(t.amount)}</dt><dd>${eur(r.total_cents)}</dd></dl>`:""}
   </div>`;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
