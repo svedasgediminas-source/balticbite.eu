@@ -14,9 +14,9 @@ const S={
 lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas ir pavardė",email:"El. paštas",phone:"Telefonas",
   dlv:"Pristatymas",pastomatas:"Į paštomatą",kurjeris:"Kurjeriu į namus",lockerL:"Paštomatas (tinklas, miestas, adresas)",lockerP:"pvz. LP Express, Vilnius, Ozo g. 25",
   addr:"Adresas",city:"Miestas",zip:"Pašto kodas",comment:"Pastaba (nebūtina)",items:"Prekės",ship:"Pristatymas",free:"nemokamai",total:"Iš viso",
-  acc:["Sutinku su ","pirkimo sąlygomis",", ","privatumo politika"," ir ","atsisakymo informacija","."],payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu ir atsiųsime mokėjimo duomenis.",
+  acc:["Sutinku su ","pirkimo sąlygomis",", ","privatumo politika"," ir ","atsisakymo informacija","."],payNote:"Apmokėjimas bankiniu pavedimu. Užsakymą patvirtinsime el. paštu – tada sudaroma sutartis – ir atsiųsime mokėjimo duomenis.",
   send:"Užsakyti ir sumokėti",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
-  okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Netrukus el. paštu atsiųsime patvirtinimą su apmokėjimo informacija. Prekes išsiųsime gavę apmokėjimą.",
+  okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Užsakymą gavome. Sutartis sudaroma, kai el. paštu jį patvirtinsime; tame laiške bus ir mokėjimo duomenys. Prekes išsiųsime gavę apmokėjimą.",
   payT:"Mokėjimo duomenys",recv:"Gavėjas",bankL:"Bankas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
   e:{closed:"Šiuo metu užsakymų nepriimame.",unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujink puslapį ir patikrink krepšelį.",
     contact:"Nurodyk el. paštą ir telefoną.",address:"Nurodyk pristatymo adresą arba paštomatą.",terms:"Pažymėk, kad sutinki su pirkimo sąlygomis.",
@@ -24,9 +24,9 @@ lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas i
 de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und Nachname",email:"E-Mail",phone:"Telefon",
   dlv:"Versand",pastomatas:"An Packstation",kurjeris:"Paketdienst nach Hause",lockerL:"Packstation (Anbieter, Ort, Adresse)",lockerP:"z. B. DHL Packstation 123, Berlin",
   addr:"Straße und Hausnummer",city:"Ort",zip:"PLZ",comment:"Anmerkung (optional)",items:"Artikel",ship:"Versand",free:"kostenlos",total:"Gesamt",
-  acc:["Ich akzeptiere die ","Kaufbedingungen",", die ","Datenschutzerklärung"," und die ","Informationen zum Widerruf","."],payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail und senden die Zahlungsdaten.",
+  acc:["Ich akzeptiere die ","Kaufbedingungen",", die ","Datenschutzerklärung"," und die ","Informationen zum Widerruf","."],payNote:"Zahlung per Banküberweisung. Wir bestätigen die Bestellung per E-Mail – damit kommt der Vertrag zustande – und senden die Zahlungsdaten.",
   send:"Zahlungspflichtig bestellen",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
-  okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Du erhältst in Kürze eine Bestätigung mit den Zahlungsdaten per E-Mail. Wir versenden nach Zahlungseingang.",
+  okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Wir haben deine Bestellung erhalten. Der Vertrag kommt zustande, wenn wir sie per E-Mail bestätigen; diese E-Mail enthält auch die Zahlungsdaten. Wir versenden nach Zahlungseingang.",
   payT:"Zahlungsdaten",recv:"Empfänger",bankL:"Bank",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
   e:{closed:"Derzeit nehmen wir keine Bestellungen an.",unavailable:"Einige Artikel sind nicht mehr verfügbar oder der Preis hat sich geändert. Bitte Seite neu laden und Warenkorb prüfen.",
     contact:"Bitte E-Mail und Telefon angeben.",address:"Bitte Lieferadresse oder Packstation angeben.",terms:"Bitte die Kaufbedingungen akzeptieren.",
@@ -34,9 +34,9 @@ de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und
 en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Email",phone:"Phone",
   dlv:"Delivery",pastomatas:"To a parcel locker",kurjeris:"Courier to your door",lockerL:"Parcel locker (network, city, address)",lockerP:"e.g. LP Express, Vilnius, Ozo g. 25",
   addr:"Address",city:"City",zip:"Postcode",comment:"Note (optional)",items:"Items",ship:"Delivery",free:"free",total:"Total",
-  acc:["I agree to the ","terms of purchase",", the ","privacy policy"," and the ","withdrawal information","."],payNote:"Payment by bank transfer. We will confirm the order by email and send the payment details.",
+  acc:["I agree to the ","terms of purchase",", the ","privacy policy"," and the ","withdrawal information","."],payNote:"Payment by bank transfer. We will confirm the order by email – the contract is concluded then – and send the payment details.",
   send:"Order and pay",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
-  okT:"Thank you! Order received",okNr:"Order number",okP:"We will shortly email you a confirmation with the payment details. Items ship once payment is received.",
+  okT:"Thank you! Order received",okNr:"Order number",okP:"We have received your order. The contract is concluded when we confirm it by email; that email will also contain the payment details. Items ship once payment is received.",
   payT:"Payment details",recv:"Recipient",bankL:"Bank",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
   e:{closed:"We are not taking orders right now.",unavailable:"Some items are no longer available or their price changed. Reload the page and check your cart.",
     contact:"Enter your email and phone.",address:"Enter a delivery address or parcel locker.",terms:"Please accept the terms of purchase.",
@@ -44,9 +44,9 @@ en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Emai
 ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты",name:"Имя и фамилия",email:"Эл. почта",phone:"Телефон",
   dlv:"Доставка",pastomatas:"В почтомат",kurjeris:"Курьером на дом",lockerL:"Почтомат (сеть, город, адрес)",lockerP:"напр. LP Express, Vilnius, Ozo g. 25",
   addr:"Адрес",city:"Город",zip:"Почтовый индекс",comment:"Примечание (необязательно)",items:"Товары",ship:"Доставка",free:"бесплатно",total:"Итого",
-  acc:["Я согласен с ","условиями покупки",", ","политикой конфиденциальности"," и ","информацией об отказе от договора","."],payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте и пришлём платёжные данные.",
+  acc:["Я согласен с ","условиями покупки",", ","политикой конфиденциальности"," и ","информацией об отказе от договора","."],payNote:"Оплата банковским переводом. Мы подтвердим заказ по эл. почте – в этот момент заключается договор – и пришлём платёжные данные.",
   send:"Заказать и оплатить",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
-  okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Вскоре мы пришлём подтверждение с платёжными данными на эл. почту. Товары отправим после оплаты.",
+  okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Мы получили ваш заказ. Договор заключается, когда мы подтвердим его по эл. почте; в том же письме будут платёжные данные. Товары отправим после оплаты.",
   payT:"Платёжные данные",recv:"Получатель",bankL:"Банк",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
   e:{closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обновите страницу и проверьте корзину.",
     contact:"Укажите эл. почту и телефон.",address:"Укажите адрес доставки или почтомат.",terms:"Отметьте согласие с условиями покупки.",
@@ -54,9 +54,9 @@ ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты
 pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i nazwisko",email:"E-mail",phone:"Telefon",
   dlv:"Dostawa",pastomatas:"Do paczkomatu",kurjeris:"Kurierem do domu",lockerL:"Paczkomat (sieć, miasto, adres)",lockerP:"np. LP Express, Vilnius, Ozo g. 25",
   addr:"Adres",city:"Miasto",zip:"Kod pocztowy",comment:"Uwagi (opcjonalnie)",items:"Produkty",ship:"Dostawa",free:"gratis",total:"Razem",
-  acc:["Akceptuję ","warunki zakupu",", ","politykę prywatności"," i ","informację o odstąpieniu od umowy","."],payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem i prześlemy dane do płatności.",
+  acc:["Akceptuję ","warunki zakupu",", ","politykę prywatności"," i ","informację o odstąpieniu od umowy","."],payNote:"Płatność przelewem bankowym. Potwierdzimy zamówienie e-mailem – wtedy zostaje zawarta umowa – i prześlemy dane do płatności.",
   send:"Zamawiam i płacę",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
-  okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Wkrótce wyślemy e-mailem potwierdzenie z danymi do płatności. Wysyłka po zaksięgowaniu wpłaty.",
+  okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Otrzymaliśmy zamówienie. Umowa zostaje zawarta, gdy potwierdzimy je e-mailem; w tej wiadomości będą też dane do płatności. Wysyłka po zaksięgowaniu wpłaty.",
   payT:"Dane do płatności",recv:"Odbiorca",bankL:"Bank",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
   e:{closed:"Obecnie nie przyjmujemy zamówień.",unavailable:"Niektóre produkty są niedostępne lub zmieniła się cena. Odśwież stronę i sprawdź koszyk.",
     contact:"Podaj e-mail i telefon.",address:"Podaj adres dostawy lub paczkomat.",terms:"Zaakceptuj warunki zakupu.",
@@ -66,50 +66,59 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
    stripe:true in /api/public/config; otherwise the form is exactly the bank-transfer form. Texts here; terms/privacy texts are not touched. */
 const X={
 lt:{sendB:"Užsakyti",pendT:"Užsakymas gautas",legend:"Apmokėjimo būdas",online:"Mokėti internetu (kortelė, Apple Pay, Google Pay, PayPal)",bank:"Bankinis pavedimas",
-  noteOnline:"Būsite nukreipti į saugų Stripe mokėjimo puslapį. Apmokėjimą patvirtinsime el. paštu.",redir:"Nukreipiame į mokėjimo puslapį…",
+  noteOnline:"Būsite nukreipti į saugų Stripe mokėjimo puslapį. Sutartis sudaroma po sėkmingo mokėjimo; jį patvirtinsime el. paštu.",redir:"Nukreipiame į mokėjimo puslapį…",
   failed:"Nepavyko pereiti prie mokėjimo internetu. Užsakymas išsaugotas – galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
   off:"Mokėjimas internetu šiuo metu neprieinamas. Pasirink bankinį pavedimą.",
-  paidT:"Ačiū!",paidP:"Mokėjimą gavome, patvirtinimą atsiųsime el. paštu.",
+  paidT:"Ačiū!",paidP:"Mokėjimą gavome – sutartis sudaryta. Patvirtinimą atsiųsime el. paštu.",
   pendP:"Mokėjimo patvirtinimo dar nesulaukėme (paprastai užtrunka kelias minutes). Jei mokėjimas pavyko, patvirtinimą atsiųsime el. paštu.",
-  cancT:"Mokėjimas nebaigtas",cancP:"Užsakymas išsaugotas, bet mokėjimas internetu nebaigtas. Galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis.",
-  cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį."},
+  cancT:"Mokėjimas nebaigtas",cancP:"Užsakymas išsaugotas, bet mokėjimas internetu nebaigtas. Galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis; sutartis sudaroma, kai užsakymą patvirtinsime el. paštu.",
+  cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį.",
+  cancPend:"Mokėjimo puslapio dar nepavyko uždaryti – galbūt mokėjimas vis dar vyksta. Kol nežinome, kuo tai baigėsi, bankiniu pavedimu nemokėkite. Jei mokėjimas pavyko, atsiųsime patvirtinimą el. paštu; jei abejojate, rašykite info@balticbite.eu nurodydami užsakymo numerį.",cancDone:"Šis užsakymas atšauktas, nes mokėjimas nebuvo atliktas. Jei vis dar norite pirkti, pateikite naują užsakymą.",deClosed:"Užsakymai į Vokietiją laikinai nepriimami. Prekes ir kainas matyti galima."},
 de:{sendB:"Zahlungspflichtig bestellen",pendT:"Bestellung erhalten",legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, PayPal)",bank:"Banküberweisung",
-  noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Die Zahlung bestätigen wir per E-Mail.",redir:"Weiterleitung zur Zahlungsseite…",
+  noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Der Vertrag kommt nach erfolgreicher Zahlung zustande; die Zahlung bestätigen wir per E-Mail.",redir:"Weiterleitung zur Zahlungsseite…",
   failed:"Die Weiterleitung zur Online-Zahlung ist fehlgeschlagen. Ihre Bestellung ist gespeichert – Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
   off:"Die Online-Zahlung ist derzeit nicht verfügbar. Bitte Banküberweisung wählen.",
-  paidT:"Danke!",paidP:"Wir haben Ihre Zahlung erhalten und senden die Bestätigung per E-Mail.",
+  paidT:"Danke!",paidP:"Wir haben Ihre Zahlung erhalten – der Vertrag ist zustande gekommen. Die Bestätigung senden wir per E-Mail.",
   pendP:"Die Zahlungsbestätigung steht noch aus (dauert meist wenige Minuten). Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail.",
-  cancT:"Zahlung nicht abgeschlossen",cancP:"Ihre Bestellung ist gespeichert, aber die Online-Zahlung wurde nicht abgeschlossen. Sie können per Banküberweisung mit den unten stehenden Daten zahlen.",
-  cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer."},
+  cancT:"Zahlung nicht abgeschlossen",cancP:"Ihre Bestellung ist gespeichert, aber die Online-Zahlung wurde nicht abgeschlossen. Sie können per Banküberweisung mit den unten stehenden Daten zahlen; der Vertrag kommt zustande, wenn wir die Bestellung per E-Mail bestätigen.",
+  cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer.",
+  cancPend:"Die Zahlungsseite konnte noch nicht geschlossen werden – möglicherweise läuft die Zahlung noch. Bitte zahlen Sie in der Zwischenzeit nicht per Banküberweisung. Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail; bei Zweifeln schreiben Sie an info@balticbite.eu mit der Bestellnummer.",cancDone:"Diese Bestellung wurde storniert, weil keine Zahlung erfolgt ist. Wenn Sie weiterhin kaufen möchten, geben Sie bitte eine neue Bestellung auf.",deClosed:"Bestellungen nach Deutschland nehmen wir vorübergehend nicht an. Artikel und Preise können Sie weiterhin ansehen."},
 en:{sendB:"Place order",pendT:"Order received",legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, PayPal)",bank:"Bank transfer",
-  noteOnline:"You will be redirected to Stripe's secure payment page. We will confirm the payment by email.",redir:"Redirecting to the payment page…",
+  noteOnline:"You will be redirected to Stripe's secure payment page. The contract is concluded after the payment succeeds; we will confirm the payment by email.",redir:"Redirecting to the payment page…",
   failed:"We couldn't open the online payment. Your order is saved – you can pay by bank transfer using the details below.",
   off:"Online payment is not available right now. Please choose bank transfer.",
-  paidT:"Thank you!",paidP:"We have received your payment and will send a confirmation by email.",
+  paidT:"Thank you!",paidP:"We have received your payment – the contract is concluded. We will send a confirmation by email.",
   pendP:"We are still waiting for the payment confirmation (usually a few minutes). If the payment went through, we will send a confirmation by email.",
-  cancT:"Payment not completed",cancP:"Your order is saved, but the online payment was not completed. You can pay by bank transfer using the details below.",
-  cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number."},
+  cancT:"Payment not completed",cancP:"Your order is saved, but the online payment was not completed. You can pay by bank transfer using the details below; the contract is concluded when we confirm the order by email.",
+  cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number.",
+  cancPend:"We couldn't close the payment page yet – the payment may still be in progress. Please don't pay by bank transfer for now. If the payment went through, we will send a confirmation by email; if in doubt, write to info@balticbite.eu with your order number.",cancDone:"This order was cancelled because no payment was made. If you still want to buy, please place a new order.",deClosed:"Orders to Germany are temporarily not accepted. You can still browse products and prices."},
 ru:{sendB:"Оформить заказ",pendT:"Заказ получен",legend:"Способ оплаты",online:"Оплатить онлайн (карта, Apple Pay, Google Pay, PayPal)",bank:"Банковский перевод",
-  noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. Оплату подтвердим по эл. почте.",redir:"Переходим на страницу оплаты…",
+  noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. Договор заключается после успешной оплаты; оплату подтвердим по эл. почте.",redir:"Переходим на страницу оплаты…",
   failed:"Не удалось перейти к онлайн-оплате. Заказ сохранён – вы можете оплатить банковским переводом по указанным ниже данным.",
   off:"Онлайн-оплата сейчас недоступна. Выберите банковский перевод.",
-  paidT:"Спасибо!",paidP:"Мы получили вашу оплату и пришлём подтверждение по эл. почте.",
+  paidT:"Спасибо!",paidP:"Мы получили вашу оплату – договор заключён. Подтверждение пришлём по эл. почте.",
   pendP:"Подтверждения оплаты пока нет (обычно это занимает несколько минут). Если оплата прошла, мы пришлём подтверждение по эл. почте.",
-  cancT:"Оплата не завершена",cancP:"Заказ сохранён, но онлайн-оплата не завершена. Вы можете оплатить банковским переводом по данным ниже.",
-  cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа."},
+  cancT:"Оплата не завершена",cancP:"Заказ сохранён, но онлайн-оплата не завершена. Вы можете оплатить банковским переводом по данным ниже; договор заключается, когда мы подтвердим заказ по эл. почте.",
+  cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа.",
+  cancPend:"Не удалось закрыть страницу оплаты – возможно, платёж ещё обрабатывается. Пока не оплачивайте банковским переводом. Если оплата прошла, мы пришлём подтверждение по эл. почте; при сомнениях напишите на info@balticbite.eu, указав номер заказа.",cancDone:"Этот заказ отменён, так как оплата не была произведена. Если вы всё ещё хотите купить, оформите новый заказ.",deClosed:"Заказы в Германию временно не принимаются. Товары и цены можно смотреть."},
 pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Google Pay, PayPal)",bank:"Przelew bankowy",
-  noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Płatność potwierdzimy e-mailem.",redir:"Przekierowanie do strony płatności…",
+  noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Umowa zostaje zawarta po udanej płatności; płatność potwierdzimy e-mailem.",redir:"Przekierowanie do strony płatności…",
   failed:"Nie udało się przejść do płatności online. Zamówienie zostało zapisane – możesz zapłacić przelewem bankowym według danych poniżej.",
   off:"Płatność online jest obecnie niedostępna. Wybierz przelew bankowy.",
-  paidT:"Dziękujemy!",paidP:"Otrzymaliśmy płatność i wyślemy potwierdzenie e-mailem.",
+  paidT:"Dziękujemy!",paidP:"Otrzymaliśmy płatność – umowa została zawarta. Potwierdzenie wyślemy e-mailem.",
   pendP:"Wciąż czekamy na potwierdzenie płatności (zwykle kilka minut). Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem.",
-  cancT:"Płatność niezakończona",cancP:"Zamówienie zostało zapisane, ale płatność online nie została zakończona. Możesz zapłacić przelewem bankowym według danych poniżej.",
-  cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia."}
+  cancT:"Płatność niezakończona",cancP:"Zamówienie zostało zapisane, ale płatność online nie została zakończona. Możesz zapłacić przelewem bankowym według danych poniżej; umowa zostaje zawarta, gdy potwierdzimy zamówienie e-mailem.",
+  cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia.",
+  cancPend:"Nie udało się jeszcze zamknąć strony płatności – płatność może być w toku. Na razie nie płać przelewem. Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem; w razie wątpliwości napisz na info@balticbite.eu, podając numer zamówienia.",cancDone:"To zamówienie zostało anulowane, ponieważ nie dokonano płatności. Jeśli nadal chcesz kupić, złóż nowe zamówienie.",deClosed:"Zamówienia do Niemiec są tymczasowo wstrzymane. Produkty i ceny można nadal przeglądać."}
 };
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
 const sendTxt=()=>online()?s().send:xs().sendB;
 const MK=()=>BB.market()==="de"?"DE":"LT";
+/* DE užsakymus savininkas įjungia admin nustatymuose (orders_de_open) – iki LUCID registracijos jie sustabdyti: DE rinkoje prekes ir kainas matyti galima, užsakyti – ne.
+   Senas admin be cfg.DE.open laukelio = neblokuojama. */
+const deOff=()=>!!(cfg&&MK()==="DE"&&cfg.DE&&cfg.DE.open===false);
+const isOpen=()=>!!(cfg&&cfg.open&&!deOff());
 
 /* ---------- styles (site tokens) ---------- */
 const css=document.createElement("style");
@@ -177,6 +186,7 @@ function accHTML(a){
   return esc(a[0])+L.map((k,i)=>`<button type="button" class="lnk" data-info="${k}">${esc(a[1+2*i])}</button>${esc(a[2+2*i])}`).join("");
 }
 function renderForm(err){
+  if(deOff())err=xs().deClosed;
   const t=s(),mk=MK(),ls=lines(),items=ls.reduce((a,l)=>a+l.cents*l.qty,0);
   const opts=mk==="DE"?["kurjeris"]:["pastomatas","kurjeris"];
   let dlv=opts.indexOf(draft.delivery)>=0?draft.delivery:opts[0];
@@ -209,7 +219,7 @@ function renderForm(err){
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
   renderAddr(dlv);
-  const go=$("#coGo");go.textContent=sendTxt();go.disabled=!ls.length||!!short;
+  const go=$("#coGo");go.textContent=sendTxt();go.disabled=!ls.length||!!short||deOff();
   $("#coFoot").hidden=false;
 }
 function renderAddr(dlv){
@@ -245,6 +255,7 @@ $("#coF").addEventListener("submit",async e=>{
   e.preventDefault();
   if($("#coF .ok")){BB.closeDlg(dl);return}
   if(busy)return;
+  if(deOff()){renderForm();return}
   const f=e.target,t=s(),el=f.elements;keep();
   const bad=Array.from(f.querySelectorAll("input[required],textarea[required]")).find(i=>i.type==="checkbox"?!i.checked:!i.value.trim()||(i.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())));
   if(bad){const k=bad.name==="accept"?"terms":(bad.name==="address"||bad.name==="city"||bad.name==="postcode")?"address":"contact";
@@ -277,6 +288,7 @@ $("#coF").addEventListener("submit",async e=>{
     draft={};renderOk(data,xs().failed);return}
   const code=r.status===429?"rate":data.error;
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
+  if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm();return}
   if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
@@ -285,12 +297,13 @@ $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCa
 /* ---------- cart button ---------- */
 function setButton(){
   const b=document.getElementById("checkout"),n=document.getElementById("cNote");if(!b)return;
-  if(cfg&&cfg.open){b.removeAttribute("aria-disabled");if(n)n.hidden=true}
-  else{b.setAttribute("aria-disabled","true");if(n)n.hidden=false}
+  if(isOpen()){b.removeAttribute("aria-disabled");if(n){n.hidden=true;const sp=n.querySelector("span");if(sp&&!sp.hasAttribute("data-t")){sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}
+  else{b.setAttribute("aria-disabled","true");if(n){n.hidden=false;const sp=n.querySelector("span");
+    if(sp){if(deOff()){sp.removeAttribute("data-t");sp.textContent=xs().deClosed}else{sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}}
 }
 BB.checkout=function(opener){
   const t=BB.D();
-  if(!cfg||!cfg.open){BB.toast(t.checkout,t.checkoutNote,null,"info");return}
+  if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
@@ -301,7 +314,7 @@ function load(){
 }
 load();
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
-BB.on("lang",rerender);BB.on("market",rerender);BB.on("cart",rerender);
+BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setButton()});BB.on("cart",rerender);
 
 /* ---------- return from Stripe Checkout (?order=BB-…&paid=1|0) ----------
    The page never claims "paid" on its own: the shop's order app is asked (POST /api/public/orders/status, order no. + e-mail) and answers paid=true
@@ -316,12 +329,18 @@ function renderRet(){
     h=`<h3>${esc(confirmed?xt.paidT:xt.pendT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>`;
   }else{
     const bank=st&&st.found&&st.pay&&st.pay.iban?bankHTML(st.pay,st.total_cents):"";
-    h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(bank?xt.cancP:xt.cancNo)}</p>${bank}`;
+    const msg=bank?xt.cancP:st&&st.found&&st.cancelled?xt.cancDone:st&&st.found&&st.pending?xt.cancPend:xt.cancNo;
+    h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(msg)}</p>${bank}`;
   }
   $("#coT").textContent=t.t;
   $("#coF").innerHTML=`<div class="ok" role="status" data-ret="${esc(ret.nr)}">${h}</div>`;
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
+}
+/* paid=0 (cancel_url): the order app first closes the still open Stripe session (no double payment) and only then returns the bank details */
+async function payCancel(nr,email){
+  const r=await fetch(API+"/api/public/orders/pay-cancel",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({number:nr,email})});
+  return r.ok?r.json():null;
 }
 async function orderStatus(nr,email){
   const r=await fetch(API+"/api/public/orders/status",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({number:nr,email})});
@@ -330,7 +349,7 @@ async function orderStatus(nr,email){
 async function showReturn(nr,flag){
   let email="";
   try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string")email=o.e}catch(x){}
-  const ask=async()=>{if(!email)return null;try{return await orderStatus(nr,email)}catch(x){return null}};
+  const ask=async()=>{if(!email)return null;try{return await (flag==="0"?payCancel:orderStatus)(nr,email)}catch(x){return null}};
   ret={nr,flag,st:await ask()};
   renderRet();
   if(!dl.open)BB.openDlg(dl);
@@ -346,7 +365,7 @@ async function showReturn(nr,flag){
 /* back button from Stripe (bfcache): the page is restored with the "redirecting" notice – show the "payment not completed" view instead */
 addEventListener("pageshow",e=>{
   const r=e.persisted&&$("#coF .ok.redir");
-  if(r){const nr=r.dataset.nr;ret={nr,flag:"0",st:null};try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr)orderStatus(nr,o.e).then(st=>{ret.st=st;renderRet()}).catch(()=>{})}catch(x){}renderRet()}
+  if(r){const nr=r.dataset.nr;ret={nr,flag:"0",st:null};try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr)payCancel(nr,o.e).then(st=>{ret.st=st;renderRet()}).catch(()=>{})}catch(x){}renderRet()}
 });
 (function(){
   try{
