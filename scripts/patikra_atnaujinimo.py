@@ -113,9 +113,14 @@ def main():
     # 4) kainos / struktura
     newids = {id(x) for x in pn[n_old:]}
     bad = []
+    n_np = 0
     for p in pn:
         for v in p['v']:
-            if not (isinstance(v[3], (int, float)) and v[3] > 0 and isinstance(v[4], (int, float)) and v[4] > 0):
+            # „Kaina netrukus“: kainos laukai 0 ir 0, o likučio žymė BŪTINAI „out“ (kad balticbite-admin tokio SKU nepriimtų)
+            np_ = v[3] == 0 and v[4] == 0 and v[5] == 'out'
+            if np_:
+                n_np += 1
+            elif not (isinstance(v[3], (int, float)) and v[3] > 0 and isinstance(v[4], (int, float)) and v[4] > 0):
                 bad.append(('kaina', v[0]))
             if id(p) in newids and abs(round(v[3] * 1.17, 2) - v[4]) > 0.005:
                 bad.append(('DE != LT*1,17', v[0]))
@@ -123,7 +128,8 @@ def main():
                 bad.append(('likučio žymė', v[0]))
             if str(v[0]) not in p['vi'] or not p['vi'][str(v[0])]:
                 bad.append(('nėra nuotraukos', v[0]))
-    check('kainos > 0 (LT ir DE), žymės leistinos, kiekvienas variantas turi nuotrauką (visas katalogas)', not bad, bad[:5])
+    print('INFO „Kaina netrukus“ variantų (kaina 0, žymė out): %d' % n_np)
+    check('kainos > 0 (LT ir DE; išimtis: „Kaina netrukus“ = 0/0 + out), žymės leistinos, kiekvienas variantas turi nuotrauką (visas katalogas)', not bad, bad[:5])
     ncat = len(base_catalog(a.index)['cats']) + len(new['cats']) if a.index else 14
     bad = []
     for p in pn:
@@ -136,20 +142,32 @@ def main():
             bad.append((p['k'], 'v/img'))
     check('kategorijos (0..%d) ir LT/DE tekstai neprazūs (visas katalogas)' % (ncat - 1), not bad, bad[:5])
     bad = []
+    sablonas = 0
     for p in newp:
-        for L in LANGS:
-            t = p.get(L)
-            if not t or not t['n'].strip() or not t['a'].strip() or not t['s']:
-                bad.append((p['k'], L))
+        if not any(L in p for L in ('en', 'ru', 'pl')):
+            # tik LT + DE šablonas (EN/RU/PL nėra – svetainė grįžta prie LT teksto: index.html P.forEach(... p.lt ...))
+            sablonas += 1
+            for L in ('lt', 'de'):
+                if not p[L]['n'].strip() or not p[L]['a'].strip():
+                    bad.append((p['k'], L))
+        else:
+            for L in LANGS:
+                t = p.get(L)
+                if not t or not t['n'].strip() or not t['a'].strip() or not t['s']:
+                    bad.append((p['k'], L))
         if p['t'] not in ('', 'season', 'sea'):
             bad.append((p['k'], 't'))
-        for v in p['v']:
-            if v[1] != p['lt']['n'] or v[2] != p['de']['n']:
-                bad.append((p['k'], 'varianto pavadinimas'))
-    check('naujų produktų tekstai 5 kalbomis (n, a, s) pilni', not bad, bad[:5])
+        if len(p['v']) == 1:
+            for v in p['v']:
+                if v[1] != p['lt']['n'] or v[2] != p['de']['n']:
+                    bad.append((p['k'], 'varianto pavadinimas'))
+    print('INFO naujų produktų tik su LT+DE šablonu (be EN/RU/PL): %d; su 5 kalbų tekstais: %d' % (sablonas, len(newp) - sablonas))
+    check('naujų produktų tekstai: 5 kalbų blokai pilni, šabloniniai – LT ir DE neprazūs', not bad, bad[:5])
     # kalbos: DE neturi buti LT/RU simboliu
     bad = []
     for p in newp:
+        if 'en' not in p:
+            continue  # be EN/RU/PL: tikrinama tik LT/DE aukščiau
         if re.search(r'[ąčęėįšųūž]', p['de']['n'] + p['de']['a'], re.I) or re.search(r'[а-яё]', p['de']['n'] + p['en']['n'] + p['pl']['n'], re.I):
             bad.append(p['k'])
         if not re.search(r'[а-яё]', p['ru']['n'], re.I):

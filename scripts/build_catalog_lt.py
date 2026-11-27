@@ -208,7 +208,7 @@ def merge(base, rows, maps, atnaujinti_kainas, imti_neaisku=False, tik_nauji=Non
                 v[5] = 'out'
                 st['esama prekė pažymėta „out“ (nebeatitinka atrankos / nėra sraute)'] += 1
             continue
-        if v[5] == 'out':
+        if v[5] == 'out' and v[3] > 0:  # kaina 0 = „Kaina netrukus“ (scripts/ikelti_visas.py): „out“ nenuimama
             v[5] = 'lt' if (4 in p['c'] and v[3] < KABLIUKU_RIBA) else ''
             st['esama prekė vėl parduodama (grąžinta iš „out“)'] += 1
         if atnaujinti_kainas:

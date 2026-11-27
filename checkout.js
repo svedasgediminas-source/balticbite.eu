@@ -119,7 +119,7 @@ document.body.appendChild(dl);
 let cfg=null,busy=false,draft={};
 function lines(){
   return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r)return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
-    const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(Boolean);
+    const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
 }
 function shipCents(items,dlv){const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
 function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value}
