@@ -3347,18 +3347,29 @@ const oldHTML=v=>`<s class="oldp" data-old${oldPrice(v)?"":" hidden"}>${oldInner
    time-limited here and in the order app's setting (admin: free_lt_cents 4900 until 2026-12-20, then back to 7900) */
 const AKCN={kostiumai:[13,{lt:"Žieminiai kostiumai",de:"Winteranzüge",en:"Winter suits",ru:"Зимние костюмы",pl:"Kombinezony zimowe"}],
   poledine:[8,{lt:"Poledinė žūklė",de:"Eisangeln",en:"Ice fishing",ru:"Подлёдный лов",pl:"Wędkarstwo podlodowe"}],
-  upetakiams:[12,{lt:"Upėtakiams (Area Trout)",de:"Forellenangeln (Area Trout)",en:"Trout (Area Trout)",ru:"Для форели (Area Trout)",pl:"Pstrąg (Area Trout)"}]};
+  upetakiams:[12,{lt:"Upėtakiams (Area Trout)",de:"Forellenangeln (Area Trout)",en:"Trout (Area Trout)",ru:"Для форели (Area Trout)",pl:"Pstrąg (Area Trout)"}],
+  /* -1: spread over several categories – opens the all-promotions view narrowed to this promotion */
+  smulkmenos50:[-1,{lt:"Svareliai, čeburaškos ir valai",de:"Bleie, Tungsten-Köpfe und Schnüre",en:"Weights, tungsten heads and lines",ru:"Грузила, чебурашки и лески",pl:"Ciężarki, czeburaszki i żyłki"}]};
+/* "Visos akcijos": every product with a variant on promotion now, biggest discount first (strip button, ?akcijos, #akcijos) */
+const AKCA={lt:["Visos akcijos","Akcijos","iki"],de:["Alle Aktionen","Aktionen","bis zu"],en:["All deals","Deals","up to"],ru:["Все акции","Акции","до"],pl:["Wszystkie promocje","Promocje","do"]};
+function akcIds(id){const L=akcList().filter(a=>!id||a.id===id),ord=new Map();
+  P.forEach((p,i)=>{let b=-1;p.v.forEach(v=>{const k=String(v[0]);for(const a of L)if(a.sku[k]&&oldPrice(v)&&a.pct>b)b=a.pct});if(b>=0)ord.set(i,100-b)});
+  return ord}
+function openAkc(id,go){const o=akcIds(id||null);if(!o.size)return false;const t=AKCA[lang]||AKCA.en,n=id&&AKCN[id];
+  setScope({id:"akcijos"+(id?":"+id:""),label:n?n[1][lang]||n[1].en:t[1],title:n?n[1][lang]||n[1].en:t[0],ids:new Set(o.keys()),order:o},go);return true}
 const AKCU={lt:"iki",de:"bis",en:"until",ru:"до",pl:"do"},AKCL={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
 const XMAS={iki:"2026-12-20",/* keep equal to xmasOn() */t:{lt:"Kalėdoms – nemokamas pristatymas nuo 49 € iki gruodžio 20 d.",de:"Weihnachten: kostenloser Versand in Litauen ab 49 € bis 20. Dezember",en:"Christmas: free delivery in Lithuania from €49 until 20 December",ru:"К Рождеству: бесплатная доставка по Литве от 49 € до 20 декабря",pl:"Na Święta: darmowa dostawa na Litwie od 49 € do 20 grudnia"}};
 function akcDate(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString(AKCL[lang]||"en-GB",{month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return d}}
 function renderAkcBar(){const box=$("#akcBar");if(!box)return;let h="";
   const xm=xmasOn();
   if(xm)h+=`<button type="button" data-info="ship" aria-haspopup="dialog"><span>${esc(XMAS.t[lang]||XMAS.t.en)}</span></button>`;
-  for(const a of akcList()){const n=AKCN[a.id];if(!n)continue;h+=`<button type="button" data-akccat="${n[0]}"><b>−${a.pct} %</b><span>${esc(n[1][lang]||n[1].en)} ${esc(AKCU[lang]||AKCU.en)} ${esc(akcDate(a.iki))}</span></button>`}
+  const al=akcList();if(al.length){const mx=Math.max(...al.map(a=>+a.pct||0)),t=AKCA[lang]||AKCA.en;h+=`<button type="button" data-akcall><b>${esc(t[2])} −${mx} %</b><span>${esc(t[0])}</span></button>`}
+  for(const a of al){const n=AKCN[a.id];if(!n)continue;h+=`<button type="button" ${n[0]<0?`data-akcid="${esc(a.id)}"`:`data-akccat="${n[0]}"`}><b>−${a.pct} %</b><span>${esc(n[1][lang]||n[1].en)} ${esc(AKCU[lang]||AKCU.en)} ${esc(akcDate(a.iki))}</span></button>`}
   /* gift vouchers: always in the strip (checkout.js, BB.giftcard), so the strip is shown even without promotions */
   const gl=(D().links.find(l=>l[0]==="gift")||[])[1];if(gl)h+=`<button type="button" data-gift aria-haspopup="dialog"><b aria-hidden="true">🎁</b><span>${esc(gl)}</span></button>`;
   box.innerHTML=h?`<div class="wrap">${h}</div>`:"";box.hidden=!h}
-document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-akccat]");if(b)setCat(+b.dataset.akccat,true)});
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-akccat],[data-akcid],[data-akcall]");if(!b)return;
+  if(b.hasAttribute("data-akccat")){const sc=!!st.scope;scopeOff(true);st.q="";st.tok=[];$("#q").value="";setCat(+b.dataset.akccat,true,null,sc)}else openAkc(b.dataset.akcid||null)});
 const akcTag=v=>{const a=akcOf(v);return (AKCT[lang]||AKCT.en)+(a&&a.pct?" −"+a.pct+" %":"")};
 const moneyP=n=>n>0?money(n):D().np;/* variant price, or "Kaina netrukus" when it has none */
 function stockOf(v,m){if(v&&!(+v[3]>0||+v[4]>0))return{k:"np",ok:false};/* no price yet ("Kaina netrukus"): never sold */const s=String((v&&v[5])||"");if(s==="lt")return (m||market)==="lt"?{k:"",ok:true}:{k:"out",ok:false};/* sold in the LT shop only */if(s==="out")return{k:"out",ok:false};if(s.indexOf("soon:")===0)return{k:"soon",ok:false,d:s.slice(5)};if(s==="new")return{k:"new",ok:true};return{k:"",ok:true}}
@@ -4620,7 +4631,7 @@ window.BB={version:2,
   /* module searches are global (a visitor's typing stays inside the open category) */
   search:(q,go)=>{$("#q").value=q;st.cat=-1;setQuery(q);if(go!==false)goCatalog()},
   spec:i=>specOf(i),specFilters:()=>JSON.parse(JSON.stringify(st.sf)),facets:()=>facetData().map(f=>({id:f.id,has:f.has,opts:f.opts?f.opts.map(o=>({k:o.k,label:sfOptTxt(f.id,o.k),n:o.n,all:o.all})):null})),
-  scope:(o,go)=>setScope(o,go),scopeId:()=>st.scope?st.scope.id:null,unscope:()=>scopeOff(),
+  scope:(o,go)=>setScope(o,go),openAkc:(id,go)=>openAkc(id,go),scopeId:()=>st.scope?st.scope.id:null,unscope:()=>scopeOff(),
   listOrder:()=>st.res.list.map(o=>o.i),pdList:()=>seqIds(),safety:i=>safetyOf(i),variantCols:i=>vcols(i),
   goCatalog,refresh:()=>renderAll(),refreshProduct,renderCart,
   on:(ev,fn)=>{(HANDLERS[ev]=HANDLERS[ev]||[]).push(fn)},
@@ -8401,7 +8412,10 @@ requestAnimationFrame(()=>{renderRec();readHash();renderDock()});
     const BB=window.BB;if(!k||!BB)return null;const i=BB.indexOfKey(k);if(i==null)return null;
     const j=v?BB.P[i].v.findIndex(x=>String(x[0])===v):-1;return{i,j:j>=0?j:null};
   }
-  function go(){const w=want();if(w)window.BB.openPD(w.i,null,w.j)}
+  function go(){
+    const s=new URLSearchParams(location.search),BB=window.BB;
+    if(BB&&BB.openAkc&&(s.has("akcijos")||/^#akcijos/i.test(location.hash))){const a=s.get("akcijos");BB.openAkc(a&&a!=="1"?a:null);return}
+    const w=want();if(w)window.BB.openPD(w.i,null,w.j)}
   addEventListener("hashchange",go);
   /* after the page and its modules have finished their first render (they may reset dialogs) */
   if(document.readyState==="complete")setTimeout(go,400);else addEventListener("load",()=>setTimeout(go,400));
