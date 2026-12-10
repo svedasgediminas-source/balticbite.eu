@@ -110,6 +110,55 @@ def page(title, desc, canon, body, ld, img=''):
             f'<header><div class="w"><a class="logo" href="/">BALTICBITE</a><a href="/">Visa parduotuvė →</a></div></header>'
             f'<main class="w">{body}</main><footer><div class="w">BalticBite – žvejybos reikmenys internetu. Kainos su PVM, pristatymas Lietuvoje.<br>{esc(LEGAL)}</div></footer></body></html>')
 
+def lt_section(html, key, title):
+    """LT taisyklių skyrius iš index.html (info.<key>.sec) – kad statinis puslapis sutaptų su svetaine."""
+    i = html.find(f'{key}:{{lab:"BalticBite",t:"{title}",sec:')
+    if i < 0:
+        raise SystemExit(f'nerastas skyrius {key}')
+    i = html.find('[', i)
+    depth, j, q = 0, i, False
+    while True:
+        ch = html[j]
+        if q:
+            if ch == chr(92): j += 1
+            elif ch == '"': q = False
+        elif ch == '"': q = True
+        elif ch == '[': depth += 1
+        elif ch == ']':
+            depth -= 1
+            if depth == 0: break
+        j += 1
+    return json.loads(html[i:j + 1])
+
+
+def policy_pages():
+    """/grazinimas/ ir /pirkimo-salygos/ – Google Merchant Center reikalauja grąžinimo politikos URL."""
+    html = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    out = []
+    for key, title, path, h1, desc in [
+            ('withdraw', 'Atsisakymo informacija', 'grazinimas', 'Grąžinimas ir atsisakymas (14 dienų)',
+             'BalticBite grąžinimo sąlygos: 14 dienų atsisakymo teisė, kaip grąžinti prekę, pinigų grąžinimas.'),
+            ('terms', 'Pirkimo sąlygos', 'pirkimo-salygos', 'Pirkimo sąlygos',
+             'BalticBite pirkimo sąlygos: pardavėjas MB „Baltgate“, kainos, apmokėjimas, pristatymas, garantija.')]:
+        secs = lt_section(html, key, title)
+        body = [f'<nav class="bc"><a href="/">BalticBite</a> › {esc(h1)}</nav><div class="card"><h1>{esc(h1)}</h1>']
+        for head, kind, items in secs:
+            body.append(f'<h2>{esc(head)}</h2>')
+            if kind in ('li', 'lp'):
+                body.append('<ul>' + ''.join(f'<li>{esc(t)}</li>' for t in items) + '</ul>')
+            else:
+                body.append(''.join(f'<p>{esc(t)}</p>' for t in items))
+        other = 'pirkimo-salygos' if path == 'grazinimas' else 'grazinimas'
+        body.append(f'<p><a href="/{other}/">{"Pirkimo sąlygos" if other == "pirkimo-salygos" else "Grąžinimas ir atsisakymas"}</a> · '
+                    f'<a href="/">Grįžti į parduotuvę</a></p></div>')
+        url = f'{SITE}/{path}/'
+        d = os.path.join(ROOT, path)
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline=chr(10)).write(
+            page(f'{h1} | BalticBite', desc, url, ''.join(body), []))
+        out.append(url)
+    return out
+
 
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
@@ -217,6 +266,7 @@ def main():
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f'  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
     sm += [f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>' for u in curls]
+    sm += [f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>' for u in policy_pages()]
     sm += [f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>' for u in urls]
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
