@@ -70,7 +70,9 @@
 
   window.BBLook = { key: KEY, DEF: DEF, OPT: OPT, THEMES: THEMES, norm: norm, read: read, write: write, apply: apply, isDefault: isDefault, osReduce: osReduce, osMql: (function () { try { return mm ? mm.call(window, "(prefers-reduced-motion: reduce)") : null; } catch (e) { return null; } })(), get: function () { return norm(cur); } };
 
-  var s = read();
+  /* lankytojams išvaizdos (spalvų) keisti nebeleidžiama: anksčiau išsaugotas pasirinkimas pašalinamas */
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  var s = norm(null);
   if (isDefault(s)) { cur = s; return; } /* nothing stored: leave the page exactly as it is */
   apply(s);
   /* the <meta> tags come after this script: fix them as soon as the parser has inserted them */
@@ -4630,6 +4632,7 @@ emit("ready");
   "use strict";
   var BB = window.BB;
   if (!BB || window.__bbLookPanel) return;
+  return; /* išvaizdos (spalvų) keitimo mygtukas ir langas išjungti 2026-12-10 savininko sprendimu */
   window.__bbLookPanel = true;
   var root = document.documentElement;
   var $ = function (s, r) { return (r || document).querySelector(s); };
