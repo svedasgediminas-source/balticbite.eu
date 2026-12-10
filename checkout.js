@@ -236,6 +236,23 @@ pl:{have:"Masz bon podarunkowy?",codeL:"Kod bonu podarunkowego",apply:"Zastosuj"
     amount:"Wybierz wartość bonu od 10 do 500 € (pełne euro).",qty:"Ilość: od 1 do 10.",contact:"Podaj imię i e-mail.",long:"Imię do 80, życzenia do 200 znaków."}}
 };
 const gt=()=>G[BB.lang()]||G.en;
+/* Discount codes (e.g. KALEDOS) share the voucher field: a BB-XXXX-XXXX code is a gift voucher, anything else is checked as a discount code
+   (POST /api/public/promo/check {code, items, email, market} -> {valid, code, discount_cents, skipped} | {valid:false, reason, min_cents}). */
+const P={
+lt:{haveP:"Turi nuolaidos kodą?",codeP:"Nuolaidos kodas",have:"Turi nuolaidos kodą ar dovanų kuponą?",codeL:"Nuolaidos kodas arba dovanų kupono kodas",ph:"pvz. KALEDOS",line:"Nuolaida ({c})",applied:"Pritaikytas nuolaidos kodas {c}",skip:"Akcijos prekėms nuolaida netaikoma.",part:"Pritaikyta nuolaida {x}.",
+  e:{unknown:"Tokio nuolaidos ar dovanų kupono kodo nėra. Patikrink kodą.",inactive:"Šis nuolaidos kodas nebegalioja.",not_started:"Šis nuolaidos kodas dar negalioja.",expired:"Šio nuolaidos kodo galiojimas baigėsi.",used_up:"Šis nuolaidos kodas jau išnaudotas.",used_by_you:"Šį nuolaidos kodą jau panaudojai.",min:"Nuolaidos kodas taikomas, kai prekių suma ne mažesnė nei {m}.",none:"Šioms prekėms nuolaidos kodas netaikomas (akcijos prekės jau su nuolaida)."}},
+de:{haveP:"Rabattcode?",codeP:"Rabattcode",have:"Rabattcode oder Gutschein?",codeL:"Rabattcode oder Gutscheincode",ph:"z. B. KALEDOS",line:"Rabatt ({c})",applied:"Rabattcode {c} angewendet",skip:"Auf Aktionsartikel gilt der Rabatt nicht.",part:"Rabatt angewendet: {x}.",
+  e:{unknown:"Diesen Rabatt- oder Gutscheincode gibt es nicht. Bitte prüfen.",inactive:"Dieser Rabattcode gilt nicht mehr.",not_started:"Dieser Rabattcode gilt noch nicht.",expired:"Dieser Rabattcode ist abgelaufen.",used_up:"Dieser Rabattcode ist aufgebraucht.",used_by_you:"Sie haben diesen Rabattcode bereits verwendet.",min:"Der Rabattcode gilt ab einem Warenwert von {m}.",none:"Für diese Artikel gilt der Rabattcode nicht (Aktionsartikel sind bereits reduziert)."}},
+en:{haveP:"Have a discount code?",codeP:"Discount code",have:"Have a discount code or gift voucher?",codeL:"Discount code or gift voucher code",ph:"e.g. KALEDOS",line:"Discount ({c})",applied:"Discount code {c} applied",skip:"The discount does not apply to items already on sale.",part:"Discount applied: {x}.",
+  e:{unknown:"This discount or gift voucher code doesn't exist. Please check it.",inactive:"This discount code is no longer valid.",not_started:"This discount code is not valid yet.",expired:"This discount code has expired.",used_up:"This discount code has been used up.",used_by_you:"You have already used this discount code.",min:"The discount code applies from an items total of {m}.",none:"The discount code does not apply to these items (sale items are already reduced)."}},
+ru:{haveP:"Есть промокод?",codeP:"Промокод",have:"Есть промокод или подарочный сертификат?",codeL:"Промокод или код сертификата",ph:"напр. KALEDOS",line:"Скидка ({c})",applied:"Промокод {c} применён",skip:"На акционные товары скидка не распространяется.",part:"Применена скидка {x}.",
+  e:{unknown:"Такого промокода или сертификата нет. Проверьте код.",inactive:"Этот промокод больше не действует.",not_started:"Этот промокод ещё не действует.",expired:"Срок действия промокода истёк.",used_up:"Этот промокод уже исчерпан.",used_by_you:"Вы уже использовали этот промокод.",min:"Промокод действует при сумме товаров от {m}.",none:"На эти товары промокод не распространяется (акционные товары уже со скидкой)."}},
+pl:{haveP:"Masz kod rabatowy?",codeP:"Kod rabatowy",have:"Masz kod rabatowy lub bon?",codeL:"Kod rabatowy lub kod bonu",ph:"np. KALEDOS",line:"Rabat ({c})",applied:"Zastosowano kod rabatowy {c}",skip:"Rabat nie obejmuje produktów w promocji.",part:"Zastosowano rabat {x}.",
+  e:{unknown:"Taki kod rabatowy lub bon nie istnieje. Sprawdź kod.",inactive:"Ten kod rabatowy już nie obowiązuje.",not_started:"Ten kod rabatowy jeszcze nie obowiązuje.",expired:"Ten kod rabatowy wygasł.",used_up:"Ten kod rabatowy został wykorzystany.",used_by_you:"Ten kod rabatowy został już przez Ciebie użyty.",min:"Kod rabatowy obowiązuje od wartości produktów {m}.",none:"Kod rabatowy nie obejmuje tych produktów (produkty w promocji są już przecenione)."}}
+};
+const pt=()=>P[BB.lang()]||P.en;
+const cartSig=ls=>ls.map(l=>l.sku+"*"+l.qty).join(",");
+const promoPartHTML=c=>Number.isInteger(c)&&c>0?`<p class="note">${esc(pt().part.replace("{x}",eur(c)))}</p>`:"";
 const bx=()=>B[BB.lang()]||B.en;
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
@@ -387,7 +404,9 @@ function renderForm(err){
   let dlv=opts.indexOf(draft.delivery)>=0&&ok(draft.delivery)?draft.delivery:(opts.find(ok)||opts[0]);draft.delivery=dlv;
   const sh=shipCents(items,dlv,bulky)||0,min=(cfg&&cfg[mk]&&cfg[mk].min_cents)||0,short=min&&items<min?min-items:0;
   /* gift voucher: the free-delivery limit above is on the items BEFORE the voucher; the voucher covers items + delivery up to its balance */
-  const g=gt(),gf=draft.gift||null,gcut=gf?Math.min(gf.balance,items+sh):0,due=items+sh-gcut,cov=!!gf&&due<=0;formCov=cov;
+  if(draft.promo&&draft.promo.sig!==cartSig(ls))draft.promo=null;/* the cart changed since the code was checked: apply it again */
+  const pr=draft.promo||null,pcut=pr?Math.min(pr.cents,items):0;
+  const g=gt(),gf=draft.gift||null,gcut=gf?Math.min(gf.balance,items+sh-pcut):0,due=items+sh-pcut-gcut,cov=!!gf&&due<=0;formCov=cov;
   const v=k=>esc(draft[k]||"");
   $("#coT").textContent=t.t;$("#coBack").setAttribute("aria-label",t.back);$("#coBack").hidden=false;
   dl.querySelector(".x").setAttribute("aria-label",(BB.D().close)||"×");
@@ -411,9 +430,10 @@ function renderForm(err){
   <h3>${esc(t.items)}</h3>
   <ul class="sum">${ls.map(l=>`<li><span>${esc(l.name)} × ${l.qty}</span><b>${eur(l.cents*l.qty)}</b></li>`).join("")}
     <li><span>${esc(t.ship)}</span><b>${sh?eur(sh):esc(t.free)}</b></li>
+    ${pr?`<li class="gift"><span>${esc(pt().line.replace("{c}",pr.code))}</span><b>−${eur(pcut)}</b></li>`:""}
     ${gf?`<li class="gift"><span>${esc(g.line.replace("{c}",gf.code))}</span><b>−${eur(gcut)}</b></li>`:""}
-    <li class="tot"><span>${esc(gf?g.due:t.total)}</span><b>${eur(due)}</b></li></ul>
-  ${giftBoxHTML(items+sh)}
+    <li class="tot"><span>${esc(gf||pr?g.due:t.total)}</span><b>${eur(due)}</b></li></ul>
+  ${giftBoxHTML(items+sh-pcut)}
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
   <label class="acc"><input type="checkbox" name="accept" required${draft.accept?" checked":""}><span>${accHTML(t.acc)}</span></label>
   <p class="note" id="coPayNote">${esc(cov?g.noteGift:online()?xs().noteOnline:t.payNote)}</p>
@@ -424,17 +444,19 @@ function renderForm(err){
   $("#coFoot").hidden=false;
 }
 /* ---------- gift voucher in the order form ---------- */
-const GC_RE=/^[A-Z0-9][A-Z0-9-]{3,39}$/;
+const GC_RE=/^[A-Z0-9][A-Z0-9-]{2,39}$/,GIFT_RE=/^BB-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
 /* "bb-7k3p q9xm" / "BB7K3PQ9XM" -> "BB-7K3P-Q9XM" */
 function normCode(x){let c=String(x||"").toUpperCase().replace(/\s+/g,"");if(/^BB[A-Z0-9]{8}$/.test(c))c="BB-"+c.slice(2,6)+"-"+c.slice(6);return c}
 const GLOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
 function gDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return d||"";try{return new Date(d+"T12:00:00Z").toLocaleDateString(GLOC[BB.lang()]||"en-GB",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return d}}
 function giftBoxHTML(base){
-  const g=gt(),gf=draft.gift;
+  const g=gt(),p=pt(),gf=draft.gift,pr=draft.promo;let h="";
+  if(pr)h+=`<div class="gc-on"><p><b>${esc(p.applied.replace("{c}",pr.code))}: −${eur(pr.cents)}</b>${pr.skip?`<br><small>${esc(p.skip)}</small>`:""}</p><button type="button" class="lnk" data-pcoff aria-label="${esc(g.remove)} ${esc(pr.code)}">${esc(g.remove)}</button></div>`;
   if(gf){const rest=Math.max(0,gf.balance-base);
-    return `<div class="gc-on"><p><b>${esc(g.applied.replace("{c}",gf.code))}</b><br><small>${esc(g.bal.replace("{b}",eur(gf.balance)).replace("{d}",gDate(gf.exp)))}${rest?" · "+esc(g.rest.replace("{r}",eur(rest))):""}</small></p><button type="button" class="lnk" data-gcoff aria-label="${esc(g.removeL)}">${esc(g.remove)}</button></div>`}
-  return `<details class="gc"${draft.gcOpen?" open":""}><summary>${esc(g.have)}</summary>
-    <div class="gc-row"><label class="f"><span>${esc(g.codeL)}</span><input type="text" name="gcode" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BB-XXXX-XXXX" value="${esc(draft.gcode||"")}"${draft.gcErr?' aria-invalid="true" aria-describedby="coGcErr"':""}></label>
+    h+=`<div class="gc-on"><p><b>${esc(g.applied.replace("{c}",gf.code))}</b><br><small>${esc(g.bal.replace("{b}",eur(gf.balance)).replace("{d}",gDate(gf.exp)))}${rest?" · "+esc(g.rest.replace("{r}",eur(rest))):""}</small></p><button type="button" class="lnk" data-gcoff aria-label="${esc(g.removeL)}">${esc(g.remove)}</button></div>`}
+  if(gf&&pr)return h;
+  return h+`<details class="gc"${draft.gcOpen?" open":""}><summary>${esc(gf?p.haveP:pr?g.have:p.have)}</summary>
+    <div class="gc-row"><label class="f"><span>${esc(gf?p.codeP:pr?g.codeL:p.codeL)}</span><input type="text" name="gcode" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${esc(gf?p.ph:pr?"BB-XXXX-XXXX":p.ph)}" value="${esc(draft.gcode||"")}"${draft.gcErr?' aria-invalid="true" aria-describedby="coGcErr"':""}></label>
     <button type="button" class="btn btn-g" data-gcapply>${esc(gcBusy?g.checking:g.apply)}</button></div>
     <div id="coGcErr" aria-live="polite">${draft.gcErr?`<p class="err" role="alert">${esc(draft.gcErr)}</p>`:""}</div></details>`;
 }
@@ -444,6 +466,7 @@ async function gcApply(){
   const f=$("#coF");if(gcBusy||mode!=="order"||!f||!f.elements.gcode)return;
   keep();const g=gt(),code=normCode(draft.gcode);draft.gcode=code;draft.gcOpen=true;
   if(!GC_RE.test(code)){draft.gcErr=g.e.format;renderForm();gcFocus();return}
+  if(!GIFT_RE.test(code)){promoApply(code);return}
   gcBusy=true;const seq=++gcSeq,b=f.querySelector("[data-gcapply]");if(b){b.disabled=true;b.textContent=g.checking}
   let r=null,d={};
   try{r=await fetch(API+"/api/public/giftcards/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});d=await r.json().catch(()=>({}))}catch(x){r=null}
@@ -463,6 +486,27 @@ async function gcApply(){
   renderForm();
   if(err)gcFocus();else{const x=$("#coF [data-gcoff]");if(x)x.focus({preventScroll:true})}
 }
+async function promoApply(code){
+  const f=$("#coF"),p=pt(),g=gt();
+  if(draft.promo){draft.gcErr=p.e.unknown;renderForm();gcFocus();return}
+  gcBusy=true;const seq=++gcSeq,b=f.querySelector("[data-gcapply]");if(b){b.disabled=true;b.textContent=g.checking}
+  const ls=lines();let r=null,d={};
+  try{r=await fetch(API+"/api/public/promo/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code,items:ls.map(l=>({sku:l.sku,qty:l.qty})),email:(draft.email||"").trim(),market:MK()})});d=await r.json().catch(()=>({}))}catch(x){r=null}
+  gcBusy=false;
+  if(seq!==gcSeq||!dl.open||mode!=="order"||$("#coF .ok"))return;
+  keep();
+  let err="";
+  if(!r)err=s().e.net;
+  else if(r.status===429)err=s().e.rate;
+  else if(r.ok&&d&&d.valid===true&&Number.isInteger(d.discount_cents)&&d.discount_cents>0){
+    draft.promo={code:typeof d.code==="string"&&d.code?d.code.toUpperCase():code,cents:d.discount_cents,skip:Array.isArray(d.skipped)&&d.skipped.length>0,sig:cartSig(ls)};draft.gcErr="";draft.gcode=""}
+  else if(r.ok&&d&&d.valid===false)err=(p.e[d.reason]||p.e.unknown).replace("{m}",Number.isInteger(d.min_cents)?eur(d.min_cents):"");
+  else err=g.e.fail;
+  if(err){draft.gcErr=err}
+  renderForm();
+  if(err)gcFocus();else{const x=$("#coF [data-pcoff]");if(x)x.focus({preventScroll:true})}
+}
+function pcRemove(){keep();draft.promo=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
 function gcRemove(){keep();draft.gift=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
 const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
 function lockerListHTML(){
@@ -506,7 +550,7 @@ function renderOk(r,warn){
     <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     ${warn?`<p class="err" role="alert">${esc(warn)}</p>`:""}
     <p>${esc(t.okP)}</p>
-    ${giftPartHTML(r.gift_cents)}
+    ${promoPartHTML(r.promo_cents)}${giftPartHTML(r.gift_cents)}
     ${bankHTML(pay,r.total_cents)}
   </div>`;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
@@ -580,6 +624,7 @@ $("#coF").addEventListener("submit",async e=>{
   }
   /* gift voucher: only the code is sent; the order app deducts min(balance, items + delivery). Covered in full -> no online payment */
   if(draft.gift)body.gift_code=draft.gift.code;
+  if(draft.promo)body.promo_code=draft.promo.code;
   const cov=!!draft.gift&&formCov;
   const wantOnline=!cov&&online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
   if(cfg&&cfg.stripe){body.pay=wantOnline?"stripe":"transfer";body.lang=BB.lang()}
@@ -610,6 +655,11 @@ $("#coF").addEventListener("submit",async e=>{
     draft.gcode=body.gift_code||draft.gcode||"";draft.gift=null;draft.gcOpen=true;
     draft.gcErr=(BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||g.e[k]||g.e.unknown;
     renderForm();gcFocus();return}
+  if(typeof code==="string"&&code.indexOf("promo_")===0){
+    const p=pt(),k={promo_invalid:"unknown",promo_expired:"expired",promo_used:"used_by_you",promo_min:"min",promo_none:"none",promo_not_started:"not_started"}[code]||"unknown";
+    draft.gcode=body.promo_code||"";draft.promo=null;draft.gcOpen=true;
+    draft.gcErr=(BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||p.e[k].replace("{m}","");
+    renderForm();gcFocus();return}
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
   if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm();return}
   /* error codes of POST /api/public/orders for the shipping choice (admin server: carrier, carrier_off, carrier_country, locker_required, locker_unknown, postcode) */
@@ -622,8 +672,9 @@ $("#coF").addEventListener("submit",async e=>{
 });
 $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCart()});
 $("#coF").addEventListener("click",e=>{
-  const b=e.target.closest&&e.target.closest("[data-gcapply],[data-gcoff],[data-gccopy]");if(!b)return;
+  const b=e.target.closest&&e.target.closest("[data-gcapply],[data-gcoff],[data-pcoff],[data-gccopy]");if(!b)return;
   if(b.hasAttribute("data-gcapply"))gcApply();
+  else if(b.hasAttribute("data-pcoff"))pcRemove();
   else if(b.hasAttribute("data-gcoff"))gcRemove();
   else gcCopy(b);
 });
@@ -838,7 +889,7 @@ function renderRet(){
   if(!ret)return;
   const t=s(),xt=xs(),g=gt(),st=ret.st,confirmed=!!(st&&st.found&&st.paid);
   /* a gift voucher purchase: its codes (gift_cards) once the payment is confirmed; a normal order paid partly by a voucher: gift_cents */
-  const cards=st?cleanCards(st.gift_cards):[],isG=!!ret.g||cards.length>0,part=st?giftPartHTML(st.gift_cents):"";
+  const cards=st?cleanCards(st.gift_cards):[],isG=!!ret.g||cards.length>0,part=st?promoPartHTML(st.promo_cents)+giftPartHTML(st.gift_cents):"";
   let h;
   if(confirmed||ret.flag==="1"){
     h=`<h3>${esc(confirmed?xt.paidT:xt.pendT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>${part}`+
