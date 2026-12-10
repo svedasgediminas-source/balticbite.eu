@@ -6,6 +6,7 @@ BalticBite - zvejybos reikmenys (balticbite.eu)
 Kainų akcijos aprašytos `scripts/akcijos.json`. Jas tvarko `scripts/akcijos.py` (aprašymas – failo pradžioje). Vienu metu gali veikti kelios akcijos, kiekviena su savo procentu ir datomis.
 
 - Nauja akcija: `python -I -X utf8 scripts/akcijos.py naujas ...`. Įtraukiamos tik prekės, kurioms po nuolaidos lieka bent 20 % maržos ir kurių kaina per 30 d. nesikeitė.
+- Kainų palyginimo srautai: `google-merchant.xml` – pilnas (Google). `kaina24.xml` (Kaina24.lt) ir `kainos.xml` (Kainos.lt) – tik prekės nuo 25 € (už paspaudimą mokama, pigios neapsimoka); juos perkuria `python -I -X utf8 scripts/kanalai_riba.py [--riba 25]` iš `google-merchant.xml`. Paleisk po kiekvieno `google-merchant.xml` pakeitimo (`akcijos.py taikyti` tai daro pats).
 - `python -I -X utf8 scripts/akcijos.py taikyti` paleisk akcijos pradžios dieną ir kitą dieną po jos pabaigos. Pasibaigus akcijai, ji grąžina ankstesnes kainas. Ji taip pat atnaujina `kainos.xml` ir `google-merchant.xml`.
 - Perkūrus katalogą (`build_catalog_lt.py`), vėl paleisk `taikyti`, kitaip akcijų kainos dings.
 - Akcijų juostą virš antraštės ir jos pavadinimus 5 kalbomis rasi `index.html`: `AKCN`, `XMAS`.

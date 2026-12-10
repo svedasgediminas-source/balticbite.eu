@@ -103,6 +103,9 @@ def taikyti(data):
     save_cat(c)
     save_cfg(cfg)
     kanalai(vm, kainos_pakito)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import kanalai_riba  # kaina24.xml ir kainos.xml - tik prekes nuo 25 EUR, is google-merchant.xml
+    print('kanalai: %d -> %d prekių nuo riba' % kanalai_riba.generuoti())
     for a in likusios:
         print('%s: −%d %%, %s–%s, %d prekių%s' % (a['id'], a['pct'], a['nuo'], a['iki'], len(a['sku']), '' if data >= a['nuo'] else ' (dar neprasidėjo)'))
     for b in cfg.get('baigtos', []):
