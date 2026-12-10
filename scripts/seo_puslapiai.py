@@ -85,7 +85,7 @@ def akc_old(akc, sku):
 CSS = ('*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;color:#162A26;background:#F5F6F4}'
        'a{color:#A93E0A}header,footer{background:#162A26;color:#EAE4D7}header a,footer a{color:#EAE4D7}'
        '.w{max-width:1100px;margin:0 auto;padding:14px 18px}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px}'
-       '.logo{font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-decoration:none}'
+       '.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:.08em;text-decoration:none}'
        'nav.bc{font-size:14px;margin:6px 0 14px}main .card{background:#fff;border:1px solid #E2E5E1;border-radius:4px;padding:18px}'
        '.pg{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:26px}@media(max-width:760px){.pg{grid-template-columns:1fr}}'
        '.pg img{width:100%;height:auto;background:#fff;border:1px solid #E2E5E1;border-radius:4px}'
@@ -102,12 +102,12 @@ CSS = ('*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-u
 def page(title, desc, canon, body, ld, img=''):
     og = (f'<meta property="og:type" content="website"><meta property="og:site_name" content="BalticBite">'
           f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">'
-          f'<meta property="og:url" content="{esc(canon)}">' + (f'<meta property="og:image" content="{esc(img)}">' if img else ''))
+          f'<meta property="og:url" content="{esc(canon)}">' + f'<meta property="og:image" content="{esc(img or SITE + "/img/og.png")}">')
     lds = ''.join('<script type="application/ld+json">' + json.dumps(x, ensure_ascii=False).replace('</', '<\\/') + '</script>' for x in ld)
     return (f'<!doctype html><html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{esc(title)}</title><meta name="description" content="{esc(desc)}"><link rel="canonical" href="{esc(canon)}">'
-            f'<link rel="icon" href="/favicon.svg" type="image/svg+xml">{og}{lds}<style>{CSS}</style></head><body>'
-            f'<header><div class="w"><a class="logo" href="/">BALTICBITE</a><a href="/">Visa parduotuvė →</a></div></header>'
+            f'<link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/apple-touch-icon.png">{og}{lds}<style>{CSS}</style></head><body>'
+            f'<header><div class="w"><a class="logo" href="/"><img src="/favicon.svg" alt="" width="30" height="30">BALTICBITE</a><a href="/">Visa parduotuvė →</a></div></header>'
             f'<main class="w">{body}</main><footer><div class="w">BalticBite – žvejybos reikmenys internetu. Kainos su PVM, pristatymas Lietuvoje.<br>{esc(LEGAL)}</div></footer></body></html>')
 
 def lt_section(html, key, title):
