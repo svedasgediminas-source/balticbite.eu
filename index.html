@@ -3950,14 +3950,15 @@ function renderPicks(){
   sec.hidden=sel.length<2;
   $("#picksGrid").innerHTML=sel.length<2?"":sel.map(cardHTML).join("");emit("cards");
 }
-/* home "Akcijos" section above the season picks: 8 promoted products, taken in turn from each running promotion (biggest discount
-   first), one card per product family; its button opens "Visos akcijos" */
-function renderAkcSec(){const sec=$("#akcsk");if(!sec)return;const al=akcList().slice().sort((a,b)=>(+b.pct||0)-(+a.pct||0)),R=ix(lang);
-  const lists=al.map(a=>[...akcIds(a.id).keys()].filter(i=>R[i].any).sort((x,y)=>R[x].rank-R[y].rank||x-y));
-  /* first one card per category from each promotion in turn, then fill up to 8 the same way without that limit */
-  const sel=[],fam=new Set();
-  for(const uniq of [true,false]){const L=lists.map(l=>l.slice());let more=true;
-    while(sel.length<8&&more){more=false;for(const l of L){while(l.length){const i=l.shift();if(sel.indexOf(i)>=0||(uniq&&fam.has(P[i].i)))continue;fam.add(P[i].i);sel.push(i);more=true;break}if(sel.length>=8)break}}}
+/* home "Akcijos" section above the season picks; its button opens "Visos akcijos" */
+function renderAkcSec(){const sec=$("#akcsk");if(!sec)return;const al=akcList(),R=ix(lang);
+  /* the dearest promoted products from 30 € (by their dearest variant on promotion), at most 3 from one category and one per
+     model (sizes are separate products: the name without its last word) */
+  const top=i=>Math.max(0,...P[i].v.filter(v=>oldPrice(v)).map(v=>vprice(v)));
+  const ids=[...akcIds(null).keys()].filter(i=>R[i].any).sort((a,b)=>top(b)-top(a)||a-b);
+  const sel=[],fam=new Map(),mod=new Set();
+  ids.forEach(i=>{if(sel.length>=8||top(i)<30)return;const k=P[i].i,c=fam.get(k)||0,m=String((P[i].lt||{}).n||i).replace(/\s+\S+$/,"");
+    if(c<3&&!mod.has(m)){fam.set(k,c+1);mod.add(m);sel.push(i)}});
   sec.hidden=sel.length<2;if(sec.hidden){$("#akcGrid").innerHTML="";return}
   const t=AKCA[lang]||AKCA.en,mx=Math.max(...al.map(a=>+a.pct||0)),n=akcIds(null).size;
   $("#akcSecL").textContent=t[1];$("#akcSecT").textContent=`${t[1]} ${t[2]} −${mx} %`;$("#akcSecB").textContent=`${t[0]} (${n})`;
