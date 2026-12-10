@@ -160,6 +160,82 @@ pl:{noFit:"nie mieści się",note:"W koszyku jest duży produkt (wędka, namiot 
   pd:"Dostawa: paczkomat od {l}, kurier {c}",pdBig:"Duży produkt – dostawa tylko kurierem: {c}",free:"za darmo od {f}",
   cart:"Dostawa: paczkomat od {l}, kurier {c}",cartBig:"W koszyku jest duży produkt – dostawa tylko kurierem: {c}"}
 };
+/* Gift vouchers ("dovanų kuponai"): the code field in the order form (POST /api/public/giftcards/check, gift_code in the order), the voucher
+   purchase in this same dialog (POST /api/public/giftcards/buy; opened from the promotions strip, the footer link and ?kuponas=1) and the codes
+   on the return screen (gift_cards in POST /api/public/orders/status). The order app decides the amounts; the page only shows them. */
+const G={
+lt:{have:"Turi dovanų kuponą?",codeL:"Dovanų kupono kodas",apply:"Pritaikyti",checking:"Tikrinama…",line:"Dovanų kuponas {c}",applied:"Pritaikytas dovanų kuponas {c}",
+  bal:"Likutis {b}, galioja iki {d}",rest:"po užsakymo liks {r}",remove:"Pašalinti",removeL:"Pašalinti dovanų kuponą",due:"Mokėti",
+  sendGift:"Užsakyti (apmokėta kuponu)",noteGift:"Visa suma apmokama dovanų kuponu – papildomai mokėti nereikės. Sutartis sudaroma pateikus užsakymą; patvirtinimą atsiųsime el. paštu.",
+  paidGiftP:"Užsakymas apmokėtas dovanų kuponu – sutartis sudaryta. Patvirtinimą atsiųsime el. paštu.",giftPart:"Dovanų kuponu apmokėta {x}.",
+  t:"Dovanų kuponas",intro:["Elektroninis kuponas: kodą atsiųsime el. paštu ir parodysime po apmokėjimo.","Galioja 12 mėnesių, tinka bet kurioms balticbite.eu prekėms ir jų pristatymui.","Galima naudoti dalimis – nepanaudotas likutis lieka kupono kode iki galiojimo pabaigos.","Į grynuosius pinigus nekeičiamas."],
+  amountL:"Kupono vertė",other:"Kita suma",customL:"Suma eurais (nuo 10 iki 500)",qtyL:"Kiekis",buyer:"Pirkėjas",phoneO:"Telefonas (nebūtina)",rcpt:"Gavėjas (nebūtina)",toL:"Kam dovanojama (vardas)",msgL:"Sveikinimas (iki 200 simbolių)",
+  send:"Pirkti ir sumokėti",sendB:"Pirkti kuponą",payNote:"Apmokėjimas bankiniu pavedimu. Mokėjimo duomenis parodysime iškart ir atsiųsime el. paštu. Kuponą išsiųsime, kai gausime apmokėjimą.",
+  noteOnline:"Būsite nukreipti į saugų Stripe mokėjimo puslapį. Po sėkmingo mokėjimo kuponą parodysime ir atsiųsime el. paštu.",
+  okP:"Užsakymą gavome. Kuponą atsiųsime el. paštu, kai gausime apmokėjimą. Mokėjimo duomenys pateikti žemiau ir bus patvirtinimo laiške.",
+  cardsT:"Tavo dovanų kuponai",copy:"Kopijuoti kodą",copied:"Nukopijuota",valid:"galioja iki {d}",print:"Atsispausdinti kuponą",cardsMail:"Kuponus taip pat siunčiame el. paštu.",
+  cardsWait:"Kupono kodą atsiųsime el. paštu ir parodysime čia, kai tik gausime apmokėjimą.",
+  e:{unknown:"Tokio dovanų kupono nėra. Patikrink kodą.",expired:"Šio dovanų kupono galiojimas baigėsi.",used:"Šis dovanų kuponas jau panaudotas – likutis 0 €.",inactive:"Šis dovanų kuponas dar neaktyvus – jis įsigalioja gavus apmokėjimą.",
+    format:"Įvesk kupono kodą, pvz. BB-7K3P-Q9XM.",fail:"Nepavyko patikrinti kupono. Bandyk dar kartą.",
+    amount:"Pasirink kupono vertę: nuo 10 iki 500 € (sveikais eurais).",qty:"Kiekis – nuo 1 iki 10.",contact:"Nurodyk vardą ir el. paštą.",long:"Gavėjo vardas – iki 80, sveikinimas – iki 200 simbolių."}},
+de:{have:"Hast du einen Geschenkgutschein?",codeL:"Gutscheincode",apply:"Einlösen",checking:"Wird geprüft…",line:"Geschenkgutschein {c}",applied:"Geschenkgutschein {c} eingelöst",
+  bal:"Guthaben {b}, gültig bis {d}",rest:"nach der Bestellung bleiben {r}",remove:"Entfernen",removeL:"Geschenkgutschein entfernen",due:"Zu zahlen",
+  sendGift:"Zahlungspflichtig bestellen (mit Gutschein bezahlt)",noteGift:"Der gesamte Betrag wird mit dem Geschenkgutschein bezahlt – du musst nichts weiter zahlen. Der Vertrag kommt mit Absenden der Bestellung zustande; die Bestätigung senden wir per E-Mail.",
+  paidGiftP:"Die Bestellung ist mit dem Geschenkgutschein bezahlt – der Vertrag ist zustande gekommen. Die Bestätigung senden wir per E-Mail.",giftPart:"Mit Geschenkgutschein bezahlt: {x}.",
+  t:"Geschenkgutschein",intro:["Elektronischer Gutschein: Den Code senden wir per E-Mail und zeigen ihn nach der Zahlung an.","12 Monate gültig, für alle Artikel auf balticbite.eu und deren Versand.","In Teilbeträgen einlösbar – das Restguthaben bleibt bis zum Ablauf auf dem Code.","Keine Barauszahlung."],
+  amountL:"Gutscheinwert",other:"Anderer Betrag",customL:"Betrag in Euro (10 bis 500)",qtyL:"Anzahl",buyer:"Käufer",phoneO:"Telefon (optional)",rcpt:"Beschenkte Person (optional)",toL:"Name der beschenkten Person",msgL:"Grußtext (bis 200 Zeichen)",
+  send:"Zahlungspflichtig bestellen",sendB:"Zahlungspflichtig bestellen",payNote:"Zahlung per Banküberweisung. Die Zahlungsdaten zeigen wir sofort an und senden sie per E-Mail. Den Gutschein senden wir nach Zahlungseingang.",
+  noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Nach erfolgreicher Zahlung zeigen wir den Gutschein an und senden ihn per E-Mail.",
+  okP:"Wir haben deine Bestellung erhalten. Den Gutschein senden wir per E-Mail, sobald die Zahlung eingegangen ist. Die Zahlungsdaten stehen unten und folgen auch in der Bestätigungs-E-Mail.",
+  cardsT:"Deine Geschenkgutscheine",copy:"Code kopieren",copied:"Kopiert",valid:"gültig bis {d}",print:"Gutschein drucken",cardsMail:"Die Gutscheine senden wir auch per E-Mail.",
+  cardsWait:"Den Gutscheincode senden wir per E-Mail und zeigen ihn hier an, sobald die Zahlung eingegangen ist.",
+  e:{unknown:"Diesen Gutscheincode gibt es nicht. Bitte prüfen.",expired:"Dieser Geschenkgutschein ist abgelaufen.",used:"Dieser Geschenkgutschein ist bereits aufgebraucht (Guthaben 0 €).",inactive:"Dieser Geschenkgutschein ist noch nicht aktiv – er gilt ab Zahlungseingang.",
+    format:"Bitte den Gutscheincode eingeben, z. B. BB-7K3P-Q9XM.",fail:"Der Gutschein konnte nicht geprüft werden. Bitte erneut versuchen.",
+    amount:"Bitte einen Gutscheinwert von 10 bis 500 € (ganze Euro) wählen.",qty:"Anzahl: 1 bis 10.",contact:"Bitte Name und E-Mail angeben.",long:"Name bis 80, Grußtext bis 200 Zeichen."}},
+en:{have:"Have a gift voucher?",codeL:"Gift voucher code",apply:"Apply",checking:"Checking…",line:"Gift voucher {c}",applied:"Gift voucher {c} applied",
+  bal:"Balance {b}, valid until {d}",rest:"{r} will remain after this order",remove:"Remove",removeL:"Remove gift voucher",due:"To pay",
+  sendGift:"Place order (paid by voucher)",noteGift:"The full amount is paid with the gift voucher – nothing else to pay. The contract is concluded when you place the order; we will confirm it by email.",
+  paidGiftP:"Your order is paid with the gift voucher – the contract is concluded. We will send a confirmation by email.",giftPart:"Paid with gift voucher: {x}.",
+  t:"Gift voucher",intro:["Electronic voucher: we email the code and show it after payment.","Valid for 12 months, for any products on balticbite.eu and their delivery.","Can be used in parts – the remaining balance stays on the code until it expires.","Cannot be exchanged for cash."],
+  amountL:"Voucher value",other:"Other amount",customL:"Amount in euros (10 to 500)",qtyL:"Quantity",buyer:"Buyer",phoneO:"Phone (optional)",rcpt:"Recipient (optional)",toL:"Recipient's name",msgL:"Greeting (up to 200 characters)",
+  send:"Buy and pay",sendB:"Buy voucher",payNote:"Payment by bank transfer. We show the payment details right away and email them to you. We send the voucher once payment is received.",
+  noteOnline:"You will be redirected to Stripe's secure payment page. After the payment succeeds we show the voucher and email it to you.",
+  okP:"We have received your order. We will email the voucher once payment is received. The payment details are shown below and will also be in the confirmation email.",
+  cardsT:"Your gift vouchers",copy:"Copy code",copied:"Copied",valid:"valid until {d}",print:"Print voucher",cardsMail:"We also send the vouchers by email.",
+  cardsWait:"We will email the voucher code and show it here as soon as payment is received.",
+  e:{unknown:"This gift voucher code doesn't exist. Please check it.",expired:"This gift voucher has expired.",used:"This gift voucher has already been used up (balance €0).",inactive:"This gift voucher is not active yet – it becomes valid once payment is received.",
+    format:"Enter the voucher code, e.g. BB-7K3P-Q9XM.",fail:"We couldn't check the voucher. Please try again.",
+    amount:"Choose a voucher value from €10 to €500 (whole euros).",qty:"Quantity: 1 to 10.",contact:"Enter your name and email.",long:"Name up to 80, greeting up to 200 characters."}},
+ru:{have:"Есть подарочный сертификат?",codeL:"Код подарочного сертификата",apply:"Применить",checking:"Проверка…",line:"Подарочный сертификат {c}",applied:"Применён подарочный сертификат {c}",
+  bal:"Остаток {b}, действует до {d}",rest:"после заказа останется {r}",remove:"Удалить",removeL:"Удалить подарочный сертификат",due:"К оплате",
+  sendGift:"Заказать (оплачено сертификатом)",noteGift:"Вся сумма оплачивается подарочным сертификатом – доплачивать ничего не нужно. Договор заключается при оформлении заказа; подтверждение пришлём по эл. почте.",
+  paidGiftP:"Заказ оплачен подарочным сертификатом – договор заключён. Подтверждение пришлём по эл. почте.",giftPart:"Оплачено подарочным сертификатом: {x}.",
+  t:"Подарочный сертификат",intro:["Электронный сертификат: код пришлём по эл. почте и покажем после оплаты.","Действует 12 месяцев, на любые товары balticbite.eu и их доставку.","Можно использовать частями – остаток сохраняется на коде до окончания срока.","Не обменивается на наличные."],
+  amountL:"Номинал",other:"Другая сумма",customL:"Сумма в евро (от 10 до 500)",qtyL:"Количество",buyer:"Покупатель",phoneO:"Телефон (необязательно)",rcpt:"Получатель (необязательно)",toL:"Имя получателя",msgL:"Поздравление (до 200 символов)",
+  send:"Купить и оплатить",sendB:"Купить сертификат",payNote:"Оплата банковским переводом. Платёжные данные покажем сразу и пришлём по эл. почте. Сертификат отправим после поступления оплаты.",
+  noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. После успешной оплаты покажем сертификат и пришлём его по эл. почте.",
+  okP:"Мы получили ваш заказ. Сертификат пришлём по эл. почте после поступления оплаты. Платёжные данные указаны ниже и будут в письме с подтверждением.",
+  cardsT:"Ваши подарочные сертификаты",copy:"Копировать код",copied:"Скопировано",valid:"действует до {d}",print:"Распечатать сертификат",cardsMail:"Сертификаты также отправляем по эл. почте.",
+  cardsWait:"Код сертификата пришлём по эл. почте и покажем здесь, как только поступит оплата.",
+  e:{unknown:"Такого подарочного сертификата нет. Проверьте код.",expired:"Срок действия этого подарочного сертификата истёк.",used:"Этот подарочный сертификат уже использован (остаток 0 €).",inactive:"Этот подарочный сертификат ещё не активен – он вступит в силу после оплаты.",
+    format:"Введите код сертификата, напр. BB-7K3P-Q9XM.",fail:"Не удалось проверить сертификат. Попробуйте ещё раз.",
+    amount:"Выберите номинал от 10 до 500 € (целые евро).",qty:"Количество: от 1 до 10.",contact:"Укажите имя и эл. почту.",long:"Имя – до 80, поздравление – до 200 символов."}},
+pl:{have:"Masz bon podarunkowy?",codeL:"Kod bonu podarunkowego",apply:"Zastosuj",checking:"Sprawdzanie…",line:"Bon podarunkowy {c}",applied:"Zastosowano bon podarunkowy {c}",
+  bal:"Saldo {b}, ważny do {d}",rest:"po zamówieniu zostanie {r}",remove:"Usuń",removeL:"Usuń bon podarunkowy",due:"Do zapłaty",
+  sendGift:"Zamawiam (opłacone bonem)",noteGift:"Cała kwota jest opłacana bonem podarunkowym – nie musisz nic dopłacać. Umowa zostaje zawarta z chwilą złożenia zamówienia; potwierdzenie wyślemy e-mailem.",
+  paidGiftP:"Zamówienie opłacone bonem podarunkowym – umowa została zawarta. Potwierdzenie wyślemy e-mailem.",giftPart:"Opłacono bonem podarunkowym: {x}.",
+  t:"Bon podarunkowy",intro:["Bon elektroniczny: kod wyślemy e-mailem i pokażemy po opłaceniu.","Ważny 12 miesięcy, na dowolne produkty z balticbite.eu i ich dostawę.","Można wykorzystywać w częściach – pozostałe saldo zostaje na kodzie do końca ważności.","Nie podlega wymianie na gotówkę."],
+  amountL:"Wartość bonu",other:"Inna kwota",customL:"Kwota w euro (od 10 do 500)",qtyL:"Ilość",buyer:"Kupujący",phoneO:"Telefon (opcjonalnie)",rcpt:"Obdarowany (opcjonalnie)",toL:"Imię obdarowanego",msgL:"Życzenia (do 200 znaków)",
+  send:"Kupuję i płacę",sendB:"Kup bon",payNote:"Płatność przelewem bankowym. Dane do płatności pokażemy od razu i wyślemy e-mailem. Bon wyślemy po zaksięgowaniu wpłaty.",
+  noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Po udanej płatności pokażemy bon i wyślemy go e-mailem.",
+  okP:"Otrzymaliśmy zamówienie. Bon wyślemy e-mailem po zaksięgowaniu wpłaty. Dane do płatności są poniżej i znajdą się też w e-mailu z potwierdzeniem.",
+  cardsT:"Twoje bony podarunkowe",copy:"Kopiuj kod",copied:"Skopiowano",valid:"ważny do {d}",print:"Wydrukuj bon",cardsMail:"Bony wysyłamy też e-mailem.",
+  cardsWait:"Kod bonu wyślemy e-mailem i pokażemy tutaj, gdy tylko wpłata dotrze.",
+  e:{unknown:"Taki bon podarunkowy nie istnieje. Sprawdź kod.",expired:"Ten bon podarunkowy stracił ważność.",used:"Ten bon podarunkowy został już wykorzystany (saldo 0 €).",inactive:"Ten bon podarunkowy nie jest jeszcze aktywny – zacznie obowiązywać po zaksięgowaniu wpłaty.",
+    format:"Wpisz kod bonu, np. BB-7K3P-Q9XM.",fail:"Nie udało się sprawdzić bonu. Spróbuj ponownie.",
+    amount:"Wybierz wartość bonu od 10 do 500 € (pełne euro).",qty:"Ilość: od 1 do 10.",contact:"Podaj imię i e-mail.",long:"Imię do 80, życzenia do 200 znaków."}}
+};
+const gt=()=>G[BB.lang()]||G.en;
 const bx=()=>B[BB.lang()]||B.en;
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
@@ -216,7 +292,32 @@ css.textContent=`
 #co .ok .nr{font:600 34px/1.1 var(--fh);margin:6px 0 14px;font-variant-numeric:tabular-nums}
 #co dl.pay{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}
 #co dl.pay dt{color:var(--ink-2)}#co dl.pay dd{margin:0;font-weight:600;word-break:break-word}
-@media (max-width:480px){#co .co-body{padding:8px 16px 20px}#co .co-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom))}}
+#co [hidden]{display:none!important}
+#co select{display:block;width:100%;min-height:46px;padding:10px 12px;border:1px solid var(--field);border-radius:3px;background:var(--surface);color:var(--ink);font:400 16px/1.3 var(--fb)}
+#co select:focus{outline:0;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#co .sum li.gift b{color:var(--ink)}
+#co details.gc{margin:14px 0 0}
+#co details.gc>summary{display:inline-flex;align-items:center;gap:8px;min-height:32px;cursor:pointer;font-size:14.5px;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line-2)}
+#co details.gc>summary:hover{text-decoration-color:currentColor}
+#co .gc-row{display:flex;gap:8px;align-items:flex-end;margin-top:8px}
+#co .gc-row .f{flex:1 1 auto;margin:0}
+#co .gc-row input{text-transform:uppercase;letter-spacing:.04em}
+#co .gc-row .btn{flex:none;min-height:46px}
+#co .gc-on{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 0;padding:10px 12px;border:1px dashed var(--ink);border-radius:3px;font-size:14.5px}
+#co .gc-on p{margin:0;line-height:1.4}#co .gc-on small{color:var(--ink-2);font-size:13.5px}
+#co .gc-on .lnk{flex:none;min-height:32px}
+#co .gc-info{margin:14px 0 10px;padding:0 0 0 20px;list-style:disc;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+#co .gc-info li{margin:0 0 4px}
+#co .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:0 0 12px}
+#co .chips .opt{position:relative;justify-content:center;gap:8px;margin:0;padding:8px 6px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+#co .chips .opt input{position:absolute;opacity:0;pointer-events:none}
+#co .chips .opt:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+#co .gcard{margin:0 0 12px;padding:14px 16px;border:1px solid var(--ink);border-radius:3px}
+#co .gcard .gc-code{margin:0 0 4px;font:600 30px/1.1 var(--fh);letter-spacing:.05em;user-select:all;word-break:break-all}
+#co .gcard .gc-meta{margin:0 0 12px;font-size:14.5px;color:var(--ink-2)}#co .gcard .gc-meta b{color:var(--ink);font-variant-numeric:tabular-nums}
+#co .gcard .gc-act{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+#co .gcard .gc-act .btn{min-height:42px;padding:0 14px}
+@media (max-width:480px){#co .co-body{padding:8px 16px 20px}#co .co-foot{padding:12px 16px calc(16px + env(safe-area-inset-bottom))}#co .chips{grid-template-columns:repeat(3,minmax(0,1fr))}#co .gcard .gc-code{font-size:26px}}
 `;
 document.head.appendChild(css);
 
@@ -231,7 +332,9 @@ dl.innerHTML=`<div class="dlg-in">
 </div>`;
 document.body.appendChild(dl);
 
-let cfg=null,busy=false,draft={};
+let cfg=null,cfgDone=false,busy=false,draft={};
+/* mode of the shared dialog: "order" (the cart's order form) or "gift" (buying a gift voucher); the return screen keeps its own state (ret) */
+let mode="order",formCov=false;
 function lines(){
   return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r)return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
     const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
@@ -266,7 +369,8 @@ function shipCents(items,dlv,bulky){
   if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;if(bulky&&isLocker(dlv))return null;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */
     if(fr&&items>=fr)return 0;return bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
   const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
-function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value}
+function keep(){const f=$("#coF");if(mode!=="order"||!f||!f.elements.name||f.querySelector(".ok"))return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value;
+  if(f.elements.accept)draft.accept=f.elements.accept.checked;if(f.elements.gcode)draft.gcode=f.elements.gcode.value;const gc=f.querySelector("details.gc");if(gc)draft.gcOpen=gc.open}
 const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
 
 /* checkbox text: [text, link, text, link, text, link, text]; the links open the info sections terms, priv and withdraw (the same dialog as the footer links) */
@@ -282,8 +386,10 @@ function renderForm(err){
   const bulky=nw&&cartBulky(),ok=o=>!(bulky&&isLocker(o));
   let dlv=opts.indexOf(draft.delivery)>=0&&ok(draft.delivery)?draft.delivery:(opts.find(ok)||opts[0]);draft.delivery=dlv;
   const sh=shipCents(items,dlv,bulky)||0,min=(cfg&&cfg[mk]&&cfg[mk].min_cents)||0,short=min&&items<min?min-items:0;
+  /* gift voucher: the free-delivery limit above is on the items BEFORE the voucher; the voucher covers items + delivery up to its balance */
+  const g=gt(),gf=draft.gift||null,gcut=gf?Math.min(gf.balance,items+sh):0,due=items+sh-gcut,cov=!!gf&&due<=0;formCov=cov;
   const v=k=>esc(draft[k]||"");
-  $("#coT").textContent=t.t;$("#coBack").setAttribute("aria-label",t.back);
+  $("#coT").textContent=t.t;$("#coBack").setAttribute("aria-label",t.back);$("#coBack").hidden=false;
   dl.querySelector(".x").setAttribute("aria-label",(BB.D().close)||"×");
   $("#coF").innerHTML=`
   <fieldset><legend>${esc(t.contact)}</legend>
@@ -298,23 +404,66 @@ function renderForm(err){
     <div id="coAddr"></div>
   </fieldset>
   <label class="f"><span>${esc(t.comment)}</span><textarea name="comment" maxlength="1000">${v("comment")}</textarea></label>
-  ${cfg&&cfg.stripe?`<fieldset><legend>${esc(xs().legend)}</legend>
+  ${cfg&&cfg.stripe&&!cov?`<fieldset><legend>${esc(xs().legend)}</legend>
     <label class="opt"><input type="radio" name="pay" value="stripe"${online()?" checked":""}><span>${esc(xs().online)}</span></label>
     <label class="opt"><input type="radio" name="pay" value="transfer"${online()?"":" checked"}><span>${esc(xs().bank)}</span></label>
   </fieldset>`:""}
   <h3>${esc(t.items)}</h3>
   <ul class="sum">${ls.map(l=>`<li><span>${esc(l.name)} × ${l.qty}</span><b>${eur(l.cents*l.qty)}</b></li>`).join("")}
     <li><span>${esc(t.ship)}</span><b>${sh?eur(sh):esc(t.free)}</b></li>
-    <li class="tot"><span>${esc(t.total)}</span><b>${eur(items+sh)}</b></li></ul>
+    ${gf?`<li class="gift"><span>${esc(g.line.replace("{c}",gf.code))}</span><b>−${eur(gcut)}</b></li>`:""}
+    <li class="tot"><span>${esc(gf?g.due:t.total)}</span><b>${eur(due)}</b></li></ul>
+  ${giftBoxHTML(items+sh)}
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
-  <label class="acc"><input type="checkbox" name="accept" required><span>${accHTML(t.acc)}</span></label>
-  <p class="note" id="coPayNote">${esc(online()?xs().noteOnline:t.payNote)}</p>
+  <label class="acc"><input type="checkbox" name="accept" required${draft.accept?" checked":""}><span>${accHTML(t.acc)}</span></label>
+  <p class="note" id="coPayNote">${esc(cov?g.noteGift:online()?xs().noteOnline:t.payNote)}</p>
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
   renderAddr(dlv);
-  const go=$("#coGo");go.textContent=sendTxt();go.disabled=!ls.length||!!short||deOff();
+  const go=$("#coGo");go.textContent=cov?g.sendGift:sendTxt();go.disabled=!ls.length||!!short||deOff();
   $("#coFoot").hidden=false;
 }
+/* ---------- gift voucher in the order form ---------- */
+const GC_RE=/^[A-Z0-9][A-Z0-9-]{3,39}$/;
+/* "bb-7k3p q9xm" / "BB7K3PQ9XM" -> "BB-7K3P-Q9XM" */
+function normCode(x){let c=String(x||"").toUpperCase().replace(/\s+/g,"");if(/^BB[A-Z0-9]{8}$/.test(c))c="BB-"+c.slice(2,6)+"-"+c.slice(6);return c}
+const GLOC={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
+function gDate(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d||""))return d||"";try{return new Date(d+"T12:00:00Z").toLocaleDateString(GLOC[BB.lang()]||"en-GB",{year:"numeric",month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return d}}
+function giftBoxHTML(base){
+  const g=gt(),gf=draft.gift;
+  if(gf){const rest=Math.max(0,gf.balance-base);
+    return `<div class="gc-on"><p><b>${esc(g.applied.replace("{c}",gf.code))}</b><br><small>${esc(g.bal.replace("{b}",eur(gf.balance)).replace("{d}",gDate(gf.exp)))}${rest?" · "+esc(g.rest.replace("{r}",eur(rest))):""}</small></p><button type="button" class="lnk" data-gcoff aria-label="${esc(g.removeL)}">${esc(g.remove)}</button></div>`}
+  return `<details class="gc"${draft.gcOpen?" open":""}><summary>${esc(g.have)}</summary>
+    <div class="gc-row"><label class="f"><span>${esc(g.codeL)}</span><input type="text" name="gcode" maxlength="40" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BB-XXXX-XXXX" value="${esc(draft.gcode||"")}"${draft.gcErr?' aria-invalid="true" aria-describedby="coGcErr"':""}></label>
+    <button type="button" class="btn btn-g" data-gcapply>${esc(gcBusy?g.checking:g.apply)}</button></div>
+    <div id="coGcErr" aria-live="polite">${draft.gcErr?`<p class="err" role="alert">${esc(draft.gcErr)}</p>`:""}</div></details>`;
+}
+let gcBusy=false,gcSeq=0;
+function gcFocus(){const i=$("#coF [name=gcode]");if(i){i.focus({preventScroll:true});i.scrollIntoView({block:"center",behavior:"auto"})}}
+async function gcApply(){
+  const f=$("#coF");if(gcBusy||mode!=="order"||!f||!f.elements.gcode)return;
+  keep();const g=gt(),code=normCode(draft.gcode);draft.gcode=code;draft.gcOpen=true;
+  if(!GC_RE.test(code)){draft.gcErr=g.e.format;renderForm();gcFocus();return}
+  gcBusy=true;const seq=++gcSeq,b=f.querySelector("[data-gcapply]");if(b){b.disabled=true;b.textContent=g.checking}
+  let r=null,d={};
+  try{r=await fetch(API+"/api/public/giftcards/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code})});d=await r.json().catch(()=>({}))}catch(x){r=null}
+  gcBusy=false;
+  if(seq!==gcSeq||!dl.open||mode!=="order"||$("#coF .ok"))return;
+  keep();
+  let err="";
+  if(!r)err=s().e.net;
+  else if(r.status===429)err=s().e.rate;
+  else if(r.ok&&d&&d.valid===true&&Number.isInteger(d.balance_cents)){
+    if(d.balance_cents<=0)err=g.e.used;
+    else{draft.gift={code:typeof d.code==="string"&&d.code?d.code.toUpperCase():code,balance:d.balance_cents,exp:typeof d.expires_on==="string"?d.expires_on:""};draft.gcErr="";draft.gcode=""}
+  }
+  else if(r.ok&&d&&d.valid===false)err=g.e[d.reason]||g.e.unknown;
+  else err=g.e.fail;
+  if(err){draft.gift=null;draft.gcErr=err}
+  renderForm();
+  if(err)gcFocus();else{const x=$("#coF [data-gcoff]");if(x)x.focus({preventScroll:true})}
+}
+function gcRemove(){keep();draft.gift=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
 const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
 function lockerListHTML(){
   const h=hs(),r=draft.lres,sel=draft.locker;
@@ -357,8 +506,21 @@ function renderOk(r,warn){
     <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     ${warn?`<p class="err" role="alert">${esc(warn)}</p>`:""}
     <p>${esc(t.okP)}</p>
+    ${giftPartHTML(r.gift_cents)}
     ${bankHTML(pay,r.total_cents)}
   </div>`;
+  const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
+}
+const giftPartHTML=c=>Number.isInteger(c)&&c>0?`<p class="note">${esc(gt().giftPart.replace("{x}",eur(c)))}</p>`:"";
+/* the whole order paid by the gift voucher (pay_method "gift", total 0): no Stripe, no bank details */
+function renderGiftPaid(r){
+  const t=s();
+  $("#coT").textContent=t.t;
+  $("#coF").innerHTML=`<div class="ok" role="status">
+    <h3>${esc(xs().paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
+    <p>${esc(gt().paidGiftP)}</p>${giftPartHTML(r.gift_cents)}
+  </div>`;
+  $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
 
@@ -369,15 +531,17 @@ function lockerSearch(car,q){
     if(seq!==lkSeq||!Array.isArray(a))return Promise.reject(seq!==lkSeq?"stale":undefined);
     draft.lres=a.slice(0,50).filter(x=>x&&(typeof x.id==="string"||typeof x.id==="number")&&typeof x.name==="string").map(x=>({id:String(x.id).slice(0,60),name:x.name.slice(0,120),address:typeof x.address==="string"?x.address.slice(0,160):"",city:typeof x.city==="string"?x.city.slice(0,80):""}));
     draft.lbusy=false;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML();
-  }).catch(x=>{if(x==="stale")return;draft.lbusy=false;draft.lfail=true;draft.lres=null;if(dl.open&&!$("#coF .ok")){keep();renderAddr(draft.delivery)}});
+  }).catch(x=>{if(x==="stale")return;draft.lbusy=false;draft.lfail=true;draft.lres=null;if(dl.open&&mode==="order"&&!$("#coF .ok")){keep();renderAddr(draft.delivery)}});
 }
 $("#coF").addEventListener("input",e=>{
+  if(mode==="gift"){giftInput(e);return}
   if(e.target.name!=="lq")return;
   const car=draft.delivery,q=e.target.value.trim();draft.lq=e.target.value;clearTimeout(lkTimer);
   if(q.length<2){lkSeq++;draft.lbusy=false;draft.lres=null;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML();return}
   lkTimer=setTimeout(()=>lockerSearch(car,q),300);
 });
 $("#coF").addEventListener("change",e=>{
+  if(mode==="gift"){giftChange(e);return}
   if(e.target.name==="locker"){const x=(draft.lres||[]).find(y=>y.id===e.target.value);if(x){draft.locker=x;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML()}return}
   if(e.target.name==="delivery"){
     const prev=draft.delivery;keep();
@@ -391,7 +555,10 @@ $("#coF").addEventListener("submit",async e=>{
   e.preventDefault();
   if($("#coF .ok")){BB.closeDlg(dl);return}
   if(busy)return;
+  if(mode==="gift"){giftSubmit(e.target);return}
   if(deOff()){renderForm();return}
+  /* Enter in the voucher code field applies the code (it does not send the order) */
+  if(document.activeElement&&document.activeElement.name==="gcode"&&e.target.contains(document.activeElement)){gcApply();return}
   const f=e.target,t=s(),el=f.elements;keep();
   const bad=Array.from(f.querySelectorAll("input[required],textarea[required]")).find(i=>i.type==="checkbox"?!i.checked:!i.value.trim()||(i.type==="email"&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(i.value.trim())));
   if(bad){const k=bad.name==="accept"?"terms":(bad.name==="address"||bad.name==="city"||bad.name==="postcode")?"address":"contact";
@@ -411,7 +578,10 @@ $("#coF").addEventListener("submit",async e=>{
     else if(lk){body.locker_id=draft.locker.id;body.locker_name=draft.locker.name;body.address=lkLabel(draft.locker).slice(0,240)}
     else body.locker_name=body.address;/* typed locker address / name (no list for this carrier) */
   }
-  const wantOnline=online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
+  /* gift voucher: only the code is sent; the order app deducts min(balance, items + delivery). Covered in full -> no online payment */
+  if(draft.gift)body.gift_code=draft.gift.code;
+  const cov=!!draft.gift&&formCov;
+  const wantOnline=!cov&&online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
   if(cfg&&cfg.stripe){body.pay=wantOnline?"stripe":"transfer";body.lang=BB.lang()}
   busy=true;const go=$("#coGo");go.disabled=true;go.textContent=t.sending;
   let r,data={};
@@ -420,6 +590,7 @@ $("#coF").addEventListener("submit",async e=>{
   busy=false;
   if(r.ok&&data.number){
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
+    if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
       /* the order exists (status "new") until the webhook confirms the payment; the return page needs the e-mail to ask for its status */
       try{sessionStorage.setItem("bbOrder",JSON.stringify({n:data.number,e:body.email}))}catch(x){}
@@ -433,6 +604,12 @@ $("#coF").addEventListener("submit",async e=>{
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     draft={};renderOk(data,xs().failed);return}
   const code=r.status===429?"rate":data.error;
+  /* the voucher was refused (gift_invalid | gift_expired | gift_used): the message goes next to the code field, the code stays typed in */
+  if(typeof code==="string"&&code.indexOf("gift_")===0){
+    const g=gt(),k={gift_invalid:"unknown",gift_expired:"expired",gift_used:"used",gift_inactive:"inactive"}[code];
+    draft.gcode=body.gift_code||draft.gcode||"";draft.gift=null;draft.gcOpen=true;
+    draft.gcErr=(BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||g.e[k]||g.e.unknown;
+    renderForm();gcFocus();return}
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
   if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderForm();return}
   /* error codes of POST /api/public/orders for the shipping choice (admin server: carrier, carrier_off, carrier_country, locker_required, locker_unknown, postcode) */
@@ -444,6 +621,163 @@ $("#coF").addEventListener("submit",async e=>{
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
 $("#coBack").addEventListener("click",()=>{keep();BB.closeDlg(dl,true);BB.openCart()});
+$("#coF").addEventListener("click",e=>{
+  const b=e.target.closest&&e.target.closest("[data-gcapply],[data-gcoff],[data-gccopy]");if(!b)return;
+  if(b.hasAttribute("data-gcapply"))gcApply();
+  else if(b.hasAttribute("data-gcoff"))gcRemove();
+  else gcCopy(b);
+});
+$("#coF").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.name==="gcode"&&mode==="order"){e.preventDefault();gcApply()}});
+
+/* ---------- buying a gift voucher (same dialog, mode "gift") ----------
+   POST /api/public/giftcards/buy {amount_cents, qty, name, email, phone?, to_name?, message?, pay, accept, lang, website}; the answers have the
+   shapes of POST /api/public/orders (Stripe -> redirect and the same ?order=…&paid= return; transfer -> bank details). Only while ordering is open. */
+const GC_AMTS=[2000,3000,5000,10000];
+const freshGd=()=>({amt:3000,custom:"",qty:1,name:"",email:"",phone:"",to_name:"",message:"",pay:"",accept:false});
+let gd=freshGd();
+const eur0=c=>c%100?eur(c):eur(c).replace(/[.,]00(?!\d)/,"");/* "20 €" on the chips */
+const gOnline=()=>!!(cfg&&cfg.stripe)&&gd.pay!=="transfer";
+function gAmount(){
+  if(gd.amt!=="custom")return GC_AMTS.indexOf(gd.amt)>=0?gd.amt:0;
+  const m=/^\s*(\d{1,3})(?:[.,]0{1,2})?\s*€?\s*$/.exec(gd.custom||"");if(!m)return 0;
+  const n=+m[1];return n>=10&&n<=500?n*100:0;
+}
+function keepGift(){
+  const f=$("#coF");if(mode!=="gift"||!f||!f.elements.email||f.querySelector(".ok"))return;
+  ["custom","name","email","phone","to_name","message"].forEach(k=>{if(f.elements[k])gd[k]=f.elements[k].value});
+  const a=f.querySelector("[name=amt]:checked");if(a)gd.amt=a.value==="custom"?"custom":+a.value;
+  if(f.elements.qty)gd.qty=+f.elements.qty.value||1;
+  const pm=f.querySelector("[name=pay]:checked");if(pm)gd.pay=pm.value;
+  if(f.elements.accept)gd.accept=f.elements.accept.checked;
+}
+function giftSumTxt(){const a=gAmount();return{l:`${gd.qty} × ${a?eur0(a):"–"}`,t:a?eur(a*gd.qty):"–"}}
+function giftSum(){const x=giftSumTxt(),l=$("#gcSumL"),t=$("#gcTot");if(l){l.textContent=x.l;if(l.nextElementSibling)l.nextElementSibling.textContent=x.t}if(t)t.textContent=x.t}
+function renderGift(err){
+  const t=s(),g=gt(),xt=xs(),go=$("#coGo");
+  $("#coT").textContent=g.t;$("#coBack").hidden=true;
+  dl.querySelector(".x").setAttribute("aria-label",(BB.D().close)||"×");
+  $("#coFoot").hidden=false;
+  const info=`<ul class="gc-info">${g.intro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
+  if(!isOpen()){/* the same "ordering closed" state as the cart (DE: closed for Germany); nothing to fill in */
+    $("#coF").innerHTML=info+(cfg||cfgDone?`<p class="err" role="alert">${esc(deOff()?xt.deClosed:BB.D().checkoutNote||t.e.closed)}</p>`:"");
+    go.textContent=g.sendB;go.disabled=true;return}
+  const v=k=>esc(gd[k]||""),sm=giftSumTxt(),on=gOnline();
+  $("#coF").innerHTML=info+`
+  <fieldset><legend>${esc(g.amountL)}</legend>
+    <div class="chips">${GC_AMTS.map(a=>`<label class="opt"><input type="radio" name="amt" value="${a}"${gd.amt===a?" checked":""}><span>${esc(eur0(a))}</span></label>`).join("")}<label class="opt"><input type="radio" name="amt" value="custom"${gd.amt==="custom"?" checked":""}><span>${esc(g.other)}</span></label></div>
+    <label class="f" data-custom${gd.amt==="custom"?"":" hidden"}><span>${esc(g.customL)}</span><input type="text" name="custom" inputmode="numeric" maxlength="6" autocomplete="off" value="${v("custom")}"></label>
+    <label class="f"><span>${esc(g.qtyL)}</span><select name="qty">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option value="${n}"${gd.qty===n?" selected":""}>${n}</option>`).join("")}</select></label>
+  </fieldset>
+  <fieldset><legend>${esc(g.buyer)}</legend>
+    <label class="f"><span>${esc(t.name)}</span><input type="text" name="name" autocomplete="name" maxlength="120" value="${v("name")}"></label>
+    <label class="f"><span>${esc(t.email)}</span><input type="email" name="email" autocomplete="email" maxlength="160" value="${v("email")}"></label>
+    <label class="f"><span>${esc(g.phoneO)}</span><input type="tel" name="phone" autocomplete="tel" maxlength="40" value="${v("phone")}"></label>
+  </fieldset>
+  <fieldset><legend>${esc(g.rcpt)}</legend>
+    <label class="f"><span>${esc(g.toL)}</span><input type="text" name="to_name" autocomplete="off" maxlength="80" value="${v("to_name")}"></label>
+    <label class="f"><span>${esc(g.msgL)}</span><textarea name="message" maxlength="200">${v("message")}</textarea></label>
+  </fieldset>
+  ${cfg&&cfg.stripe?`<fieldset><legend>${esc(xt.legend)}</legend>
+    <label class="opt"><input type="radio" name="pay" value="stripe"${on?" checked":""}><span>${esc(xt.online)}</span></label>
+    <label class="opt"><input type="radio" name="pay" value="transfer"${on?"":" checked"}><span>${esc(xt.bank)}</span></label>
+  </fieldset>`:""}
+  <h3>${esc(g.t)}</h3>
+  <ul class="sum"><li><span id="gcSumL">${esc(sm.l)}</span><b>${esc(sm.t)}</b></li>
+    <li class="tot"><span>${esc(t.total)}</span><b id="gcTot">${esc(sm.t)}</b></li></ul>
+  <label class="acc"><input type="checkbox" name="accept"${gd.accept?" checked":""}><span>${accHTML(t.acc)}</span></label>
+  <p class="note" id="coPayNote">${esc(on?g.noteOnline:g.payNote)}</p>
+  <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
+  <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
+  go.textContent=on?g.send:g.sendB;go.disabled=false;
+}
+function giftInput(e){const n=e.target.name;if(n==="custom"||n==="name"||n==="email"||n==="phone"||n==="to_name"||n==="message"){gd[n]=e.target.value;if(n==="custom"){giftSum()}}}
+function giftChange(e){
+  const n=e.target.name,f=$("#coF");
+  if(n==="amt"){gd.amt=e.target.value==="custom"?"custom":+e.target.value;const c=f.querySelector("[data-custom]");if(c){c.hidden=gd.amt!=="custom";if(gd.amt==="custom"){const i=c.querySelector("input");if(i)i.focus()}}giftSum()}
+  else if(n==="qty"){gd.qty=+e.target.value||1;giftSum()}
+  else if(n==="pay"){gd.pay=e.target.value;const p=$("#coPayNote");if(p)p.textContent=gOnline()?gt().noteOnline:gt().payNote;const go=$("#coGo");if(go&&!busy)go.textContent=gOnline()?gt().send:gt().sendB}
+  else if(n==="accept")gd.accept=e.target.checked;
+}
+async function giftSubmit(f){
+  if(!isOpen()){renderGift();return}
+  keepGift();
+  const t=s(),g=gt(),el=f.elements;
+  const fail=(msg,field)=>{$("#coErr").innerHTML=`<p class="err" role="alert">${esc(msg)}</p>`;if(field)field.focus()};
+  const amt=gAmount();
+  if(!amt)return fail(g.e.amount,gd.amt==="custom"?el.custom:f.querySelector("[name=amt]"));
+  if(!(Number.isInteger(gd.qty)&&gd.qty>=1&&gd.qty<=10))return fail(g.e.qty,el.qty);
+  const name=gd.name.trim(),email=gd.email.trim();
+  if(!name)return fail(g.e.contact,el.name);
+  if(!email)return fail(g.e.contact,el.email);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return fail(t.e.email,el.email);
+  if(gd.to_name.trim().length>80||gd.message.trim().length>200)return fail(g.e.long,gd.to_name.trim().length>80?el.to_name:el.message);
+  if(!gd.accept)return fail(t.e.terms,el.accept);
+  const wantOnline=gOnline();
+  const body={amount_cents:amt,qty:gd.qty,name,email,pay:wantOnline?"stripe":"transfer",accept:true,lang:BB.lang(),website:el.website.value};
+  const ph=gd.phone.trim(),to=gd.to_name.trim(),msg=gd.message.trim();
+  if(ph)body.phone=ph;if(to)body.to_name=to;if(msg)body.message=msg;
+  busy=true;const go=$("#coGo");go.disabled=true;go.textContent=t.sending;
+  let r,data={};
+  try{r=await fetch(API+"/api/public/giftcards/buy",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});data=await r.json().catch(()=>({}))}
+  catch(x){busy=false;if(mode==="gift")renderGift(t.e.net);return}
+  busy=false;
+  if(mode!=="gift")return;
+  if(r.ok&&data&&data.number){
+    if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
+      try{sessionStorage.setItem("bbOrder",JSON.stringify({n:data.number,e:email,g:1}))}catch(x){}
+      gd=freshGd();
+      $("#coF").innerHTML=`<div class="ok redir" role="status" data-nr="${esc(data.number)}" data-g="1"><p>${esc(xs().redir)}</p></div>`;
+      $("#coFoot").hidden=true;
+      location.href=data.url;return}
+    gd=freshGd();renderGiftOk(data);return}
+  if(r.status===502&&data&&data.error==="stripe_failed"&&data.number){gd=freshGd();renderGiftOk(data,xs().failed);return}
+  const code=r.status===429?"rate":data&&data.error;
+  if(code==="closed"){cfg&&(cfg.open=false);setButton();renderGift();return}
+  if(code==="de_closed"){cfg&&cfg.DE&&(cfg.DE.open=false);setButton();renderGift();return}
+  if(code==="stripe_off"){cfg&&(cfg.stripe=false);gd.pay="transfer";renderGift(xs().off);return}
+  const k={rate:t.e.rate,email:t.e.email,terms:t.e.terms,accept:t.e.terms,amount:g.e.amount,amount_cents:g.e.amount,qty:g.e.qty,name:g.e.contact,contact:g.e.contact,to_name:g.e.long,message:g.e.long}[code];
+  renderGift(k||(BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||t.e.any);
+}
+function renderGiftOk(r,warn){
+  const t=s(),g=gt();
+  $("#coT").textContent=g.t;$("#coBack").hidden=true;
+  const cards=cleanCards(r.gift_cards);
+  $("#coF").innerHTML=`<div class="ok" role="status">
+    <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
+    ${warn?`<p class="err" role="alert">${esc(warn)}</p>`:""}
+    ${cards.length?cardsHTML(cards):`<p>${esc(g.okP)}</p>${bankHTML(r.pay||{},r.total_cents)}`}
+  </div>`;
+  $("#coFoot").hidden=false;
+  const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
+}
+/* gift_cards from the order app: [{code, amount_cents, expires_on, url}] – the printable voucher page is only linked when it is an https (or this API's) address */
+function cleanCards(a){
+  return Array.isArray(a)?a.filter(c=>c&&typeof c.code==="string"&&c.code).slice(0,20).map(c=>({code:c.code.slice(0,40),amount:Number.isInteger(c.amount_cents)?c.amount_cents:null,
+    exp:typeof c.expires_on==="string"?c.expires_on:"",url:typeof c.url==="string"&&(/^https:\/\//.test(c.url)||c.url.indexOf(API+"/")===0)?c.url:""})):[];
+}
+function cardsHTML(cards){
+  const g=gt();
+  return `<h3>${esc(g.cardsT)}</h3>`+cards.map(c=>`<div class="gcard"><p class="gc-code">${esc(c.code)}</p>
+    <p class="gc-meta">${c.amount!=null?`<b>${eur(c.amount)}</b>`:""}${c.amount!=null&&c.exp?" · ":""}${c.exp?esc(g.valid.replace("{d}",gDate(c.exp))):""}</p>
+    <p class="gc-act"><button type="button" class="btn btn-q" data-gccopy="${esc(c.code)}">${esc(g.copy)}</button>${c.url?`<a class="btn btn-g" href="${esc(c.url)}" target="_blank" rel="noopener">${esc(g.print)}</a>`:""}</p></div>`).join("")+
+    `<p class="note">${esc(g.cardsMail)}</p>`;
+}
+function gcCopy(b){
+  const code=b.getAttribute("data-gccopy")||"",g=gt();
+  const done=()=>{b.textContent=g.copied;setTimeout(()=>{if(b.isConnected)b.textContent=gt().copy},2000)};
+  const pick=()=>{const p=b.closest(".gcard"),c=p&&p.querySelector(".gc-code");if(c){const r=document.createRange();r.selectNodeContents(c);const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(done,pick);return}}catch(x){}
+  pick();
+}
+BB.giftcard=function(opener){
+  if(dl.open&&mode==="order"&&!$("#coF .ok"))keep();
+  /* the buyer's contact from the order form, if any was typed */
+  ["name","email","phone"].forEach(k=>{if(!gd[k]&&draft[k])gd[k]=draft[k]});
+  mode="gift";ret=null;
+  renderGift();
+  const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
+  BB.openDlg(dl,opener);
+};
 
 /* ---------- cart button ---------- */
 function setButton(){
@@ -456,6 +790,7 @@ BB.checkout=function(opener){
   const t=BB.D();
   if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
+  mode="order";ret=null;
   draft.lfail=false;loadShip();/* refresh the methods and prices; the form below is drawn at once from what is known */
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
@@ -487,11 +822,11 @@ function paintInfo(){
 BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
 BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
 function load(){
-  fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;setButton()}).catch(()=>{});
+  fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;cfgDone=true;setButton();rerender()}).catch(()=>{cfgDone=true;rerender()});
   loadShip();
 }
 load();
-const rerender=()=>{if(dl.open&&!$("#coF .ok")){keep();renderForm()}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
+const rerender=()=>{if(dl.open&&!$("#coF .ok")){if(mode==="gift"){keepGift();renderGift()}else{keep();renderForm()}}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
 BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setButton()});BB.on("cart",rerender);
 
 /* ---------- return from Stripe Checkout (?order=BB-…&paid=1|0) ----------
@@ -501,16 +836,19 @@ BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setBut
 let ret=null;
 function renderRet(){
   if(!ret)return;
-  const t=s(),xt=xs(),st=ret.st,confirmed=!!(st&&st.found&&st.paid);
+  const t=s(),xt=xs(),g=gt(),st=ret.st,confirmed=!!(st&&st.found&&st.paid);
+  /* a gift voucher purchase: its codes (gift_cards) once the payment is confirmed; a normal order paid partly by a voucher: gift_cents */
+  const cards=st?cleanCards(st.gift_cards):[],isG=!!ret.g||cards.length>0,part=st?giftPartHTML(st.gift_cents):"";
   let h;
   if(confirmed||ret.flag==="1"){
-    h=`<h3>${esc(confirmed?xt.paidT:xt.pendT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>`;
+    h=`<h3>${esc(confirmed?xt.paidT:xt.pendT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(confirmed?xt.paidP:xt.pendP)}</p>${part}`+
+      (cards.length?cardsHTML(cards):isG?`<p class="note">${esc(g.cardsWait)}</p>`:"");
   }else{
     const bank=st&&st.found&&st.pay&&st.pay.iban?bankHTML(st.pay,st.total_cents):"";
     const msg=bank?xt.cancP:st&&st.found&&st.cancelled?xt.cancDone:st&&st.found&&st.pending?xt.cancPend:xt.cancNo;
-    h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(msg)}</p>${bank}`;
+    h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(msg)}</p>${part}${bank&&isG?`<p class="note">${esc(g.cardsWait)}</p>`:""}${bank}`;
   }
-  $("#coT").textContent=t.t;
+  $("#coT").textContent=isG?g.t:t.t;$("#coBack").hidden=isG;
   $("#coF").innerHTML=`<div class="ok" role="status" data-ret="${esc(ret.nr)}">${h}</div>`;
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
@@ -525,10 +863,10 @@ async function orderStatus(nr,email){
   return r.ok?r.json():null;
 }
 async function showReturn(nr,flag){
-  let email="";
-  try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string")email=o.e}catch(x){}
+  let email="",gift=false;
+  try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string"){email=o.e;gift=!!o.g}}catch(x){}
   const ask=async()=>{if(!email)return null;try{return await (flag==="0"?payCancel:orderStatus)(nr,email)}catch(x){return null}};
-  ret={nr,flag,st:await ask()};
+  ret={nr,flag,st:await ask(),g:gift};
   renderRet();
   if(!dl.open)BB.openDlg(dl);
   if(flag==="1"&&email&&!(ret.st&&ret.st.paid)){
@@ -543,15 +881,22 @@ async function showReturn(nr,flag){
 /* back button from Stripe (bfcache): the page is restored with the "redirecting" notice – show the "payment not completed" view instead */
 addEventListener("pageshow",e=>{
   const r=e.persisted&&$("#coF .ok.redir");
-  if(r){const nr=r.dataset.nr;ret={nr,flag:"0",st:null};try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr)payCancel(nr,o.e).then(st=>{ret.st=st;renderRet()}).catch(()=>{})}catch(x){}renderRet()}
+  if(r){const nr=r.dataset.nr;ret={nr,flag:"0",st:null,g:r.dataset.g==="1"};try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr)payCancel(nr,o.e).then(st=>{ret.st=st;renderRet()}).catch(()=>{})}catch(x){}renderRet()}
 });
 (function(){
   try{
     const u=new URLSearchParams(location.search),nr=(u.get("order")||"").toUpperCase(),flag=u.get("paid");
-    if(/^BB-\d{4}-\d{3,}$/.test(nr)&&(flag==="0"||flag==="1")){
+    /* order numbers BB-2026-001; a voucher purchase may use its own prefix (e.g. DK-2026-001) – a voucher CODE (BB-7K3P-Q9XM) never matches */
+    if(/^[A-Z]{2,4}-\d{4}-\d{3,}$/.test(nr)&&(flag==="0"||flag==="1")){
       u.delete("order");u.delete("paid");const q=u.toString();
       history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);
       setTimeout(()=>showReturn(nr,flag),400);
+    }
+    else if(u.has("kuponas")){/* ?kuponas=1 opens the gift voucher dialog (after the page's first render) */
+      u.delete("kuponas");const q=u.toString();
+      history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);
+      const run=()=>setTimeout(()=>{if(!dl.open)BB.giftcard()},400);
+      if(document.readyState==="complete")run();else addEventListener("load",run);
     }
   }catch(x){}
 })();
