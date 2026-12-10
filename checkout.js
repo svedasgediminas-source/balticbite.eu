@@ -141,6 +141,26 @@ pl:{m:{lpexpress:"Paczkomat LP Express",omniva:"Paczkomat Omniva",dpd:"Paczkomat
   lFail:"Nie udało się pobrać listy paczkomatów. Wpisz adres paczkomatu ręcznie.",lChosen:"Wybrany paczkomat",lmL:"Adres / nazwa paczkomatu",lmP:"np. Vilnius, Ozo g. 25",
   e:{locker:"Wybierz paczkomat z listy.",postcode:"Kod pocztowy ma 5 cyfr (np. 01100 lub LT-01100)."}}
 };
+/* Big / long items (rods, tents, landing nets…) do not fit a parcel locker: courier only, at its own price. The order app decides which
+   products these are (admin server/bulky.js) and lists their keys in GET /api/public/shipping (bulky, bulky_cents). */
+const B={
+lt:{noFit:"netelpa",note:"Krepšelyje yra didelė prekė (meškerė, palapinė ar pan.) – ji netelpa į paštomatą, todėl pristatome tik kurjeriu.",
+  pd:"Pristatymas: paštomatu nuo {l}, kurjeriu {c}",pdBig:"Didelė prekė – pristatome tik kurjeriu: {c}",free:"nemokamai nuo {f}",
+  cart:"Pristatymas: paštomatu nuo {l}, kurjeriu {c}",cartBig:"Krepšelyje yra didelė prekė – pristatome tik kurjeriu: {c}"},
+de:{noFit:"passt nicht",note:"Im Warenkorb ist ein großer Artikel (Rute, Zelt o. Ä.) – er passt nicht in einen Paketautomaten, daher nur per Paketdienst.",
+  pd:"Versand: Paketautomat ab {l}, Paketdienst {c}",pdBig:"Großer Artikel – nur per Paketdienst: {c}",free:"kostenlos ab {f}",
+  cart:"Versand: Paketautomat ab {l}, Paketdienst {c}",cartBig:"Im Warenkorb ist ein großer Artikel – nur per Paketdienst: {c}"},
+en:{noFit:"does not fit",note:"Your cart has a large item (rod, tent or similar) – it does not fit a parcel locker, so we deliver by courier only.",
+  pd:"Delivery: parcel locker from {l}, courier {c}",pdBig:"Large item – courier delivery only: {c}",free:"free from {f}",
+  cart:"Delivery: parcel locker from {l}, courier {c}",cartBig:"Your cart has a large item – courier delivery only: {c}"},
+ru:{noFit:"не помещается",note:"В корзине крупный товар (удилище, палатка и т. п.) – он не помещается в почтомат, поэтому доставляем только курьером.",
+  pd:"Доставка: почтомат от {l}, курьер {c}",pdBig:"Крупный товар – доставка только курьером: {c}",free:"бесплатно от {f}",
+  cart:"Доставка: почтомат от {l}, курьер {c}",cartBig:"В корзине крупный товар – доставка только курьером: {c}"},
+pl:{noFit:"nie mieści się",note:"W koszyku jest duży produkt (wędka, namiot itp.) – nie mieści się w paczkomacie, dlatego dostarczamy tylko kurierem.",
+  pd:"Dostawa: paczkomat od {l}, kurier {c}",pdBig:"Duży produkt – dostawa tylko kurierem: {c}",free:"za darmo od {f}",
+  cart:"Dostawa: paczkomat od {l}, kurier {c}",cartBig:"W koszyku jest duży produkt – dostawa tylko kurierem: {c}"}
+};
+const bx=()=>B[BB.lang()]||B.en;
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
@@ -171,6 +191,11 @@ css.textContent=`
 #co .opt{display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid var(--line-2);border-radius:3px;margin-bottom:8px;cursor:pointer}
 #co .opt:has(input:checked){border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 #co .opt b{margin-left:auto;font-weight:600;font-variant-numeric:tabular-nums}
+#co .opt.off{opacity:.5;cursor:not-allowed}
+#co .opt.off b{font-weight:400;font-size:14px}
+.co-shipinfo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);margin:12px 0 0;line-height:1.4}
+.co-shipinfo .ui{width:17px;height:17px;flex:none}
+#slot-cart>.co-shipinfo{order:-1;padding:0 24px 12px}
 #co .opt input,#co .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
 #co .lks{max-height:280px;overflow:auto;overscroll-behavior:contain;margin:0 0 8px}
 #co .lk span{display:block;min-width:0}#co .lk small{display:block;font-size:13px;color:var(--ink-3)}
@@ -220,21 +245,26 @@ function cleanShip(d){
   d.methods.forEach(m=>{if(m&&SHIP_IDS.indexOf(m.id)>=0&&!seen[m.id]&&Number.isInteger(m.price_cents)&&m.price_cents>=0){seen[m.id]=1;ms.push({id:m.id,price_cents:m.price_cents})}});
   if(!ms.length)return null;
   const l=d.lockers&&typeof d.lockers==="object"?d.lockers:{};
-  return{methods:ms,lockers:{lpexpress:l.lpexpress===true,omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents};
+  return{methods:ms,lockers:{lpexpress:l.lpexpress===true,omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents,
+    bulky:new Set(Array.isArray(d.bulky)?d.bulky.filter(k=>typeof k==="string"):[]),bulkyC:Number.isInteger(d.bulky_cents)&&d.bulky_cents>=0?d.bulky_cents:null};
 }
 function loadShip(){
   return fetch(API+"/api/public/shipping").then(r=>r.ok?r.json():null).then(d=>{
-    ship=cleanShip(d);const sig=JSON.stringify(ship);
-    if(sig!==shipSig){shipSig=sig;if(typeof rerender==="function")rerender()}
-  }).catch(()=>{if(ship){ship=null;shipSig="";if(typeof rerender==="function")rerender()}});
+    ship=cleanShip(d);const sig=JSON.stringify(ship,(k,v)=>v instanceof Set?Array.from(v):v);
+    if(sig!==shipSig){shipSig=sig;if(typeof rerender==="function")rerender();paintInfo()}
+  }).catch(()=>{if(ship){ship=null;shipSig="";if(typeof rerender==="function")rerender();paintInfo()}});
 }
 const shipNew=()=>MK()==="LT"&&!!ship;/* false = the old form (also whenever /api/public/shipping fails or has no methods) */
 const shipMethod=id=>ship&&ship.methods.find(m=>m.id===id);
 const isLocker=id=>id==="lpexpress"||id==="omniva"||id==="dpd"||id==="venipak";
 const lockerList=id=>!!(ship&&ship.lockers[id]&&!draft.lfail);/* searchable list only when the order app has the carrier's list and it loaded */
 const ZIP=/^(LT-)?\d{5}$/i;
-function shipCents(items,dlv){
-  if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */return fr&&items>=fr?0:m.price_cents}
+const keyBulky=k=>!!(ship&&ship.bulky.has(String(k).split("|")[0]));/* cart keys are "<product key>|<sku>" */
+const cartBulky=()=>shipNew()&&Array.from(BB.cart().keys()).some(keyBulky);
+/* null = this method is not possible (a big item and a parcel locker) */
+function shipCents(items,dlv,bulky){
+  if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;if(bulky&&isLocker(dlv))return null;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */
+    if(fr&&items>=fr)return 0;return bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
   const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
 function keep(){const f=$("#coF");if(!f||!f.elements.name)return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value}
 const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
@@ -249,8 +279,9 @@ function renderForm(err){
   const t=s(),mk=MK(),ls=lines(),items=ls.reduce((a,l)=>a+l.cents*l.qty,0);
   const nw=shipNew(),h=hs();
   const opts=mk==="DE"?["kurjeris"]:nw?ship.methods.map(m=>m.id):["pastomatas","kurjeris"];
-  let dlv=opts.indexOf(draft.delivery)>=0?draft.delivery:opts[0];draft.delivery=dlv;
-  const sh=shipCents(items,dlv),min=(cfg&&cfg[mk]&&cfg[mk].min_cents)||0,short=min&&items<min?min-items:0;
+  const bulky=nw&&cartBulky(),ok=o=>!(bulky&&isLocker(o));
+  let dlv=opts.indexOf(draft.delivery)>=0&&ok(draft.delivery)?draft.delivery:(opts.find(ok)||opts[0]);draft.delivery=dlv;
+  const sh=shipCents(items,dlv,bulky)||0,min=(cfg&&cfg[mk]&&cfg[mk].min_cents)||0,short=min&&items<min?min-items:0;
   const v=k=>esc(draft[k]||"");
   $("#coT").textContent=t.t;$("#coBack").setAttribute("aria-label",t.back);
   dl.querySelector(".x").setAttribute("aria-label",(BB.D().close)||"×");
@@ -261,7 +292,8 @@ function renderForm(err){
     <label class="f"><span>${esc(t.phone)}</span><input type="tel" name="phone" autocomplete="tel" required maxlength="40" value="${v("phone")}"></label>
   </fieldset>
   <fieldset><legend>${esc(t.dlv)}</legend>
-    ${opts.map(o=>{const p=shipCents(items,o);return `<label class="opt"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}><span>${esc(nw?h.m[o]:t[o])}</span><b>${p?eur(p):esc(t.free)}</b></label>`}).join("")}
+    ${opts.map(o=>{const p=shipCents(items,o,bulky),off=p===null;return `<label class="opt${off?" off":""}"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}${off?" disabled":""}><span>${esc(nw?h.m[o]:t[o])}</span><b>${off?esc(bx().noFit):p?eur(p):esc(t.free)}</b></label>`}).join("")}
+    ${bulky?`<p class="note">${esc(bx().note)}</p>`:""}
     ${nw?`<p class="note only">${esc(h.onlyLt)}</p>`:""}
     <div id="coAddr"></div>
   </fieldset>
@@ -407,6 +439,7 @@ $("#coF").addEventListener("submit",async e=>{
   if(code==="carrier"||code==="carrier_off"||code==="carrier_country"){loadShip();renderForm(t.e.delivery);return}
   if(code==="locker_required"||code==="locker_unknown"){if(code==="locker_unknown"){draft.locker=null;draft.lres=null}renderForm(hs().e.locker);return}
   if(code==="postcode"){renderForm(hs().e.postcode);return}
+  if(code==="bulky_locker"){loadShip();renderForm(bx().note);return}/* a big item and a parcel locker (the list changed since the page loaded) */
   if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });
@@ -428,6 +461,31 @@ BB.checkout=function(opener){
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
   BB.openDlg(dl,opener);
 };
+/* ---------- delivery price line under the product and in the cart (LT market; prices and the big-item list from the order app) ---------- */
+function priceLine(bulky,kind){
+  if(!shipNew())return"";
+  const b=bx(),lk=ship.methods.filter(m=>isLocker(m.id)),co=ship.methods.find(m=>!isLocker(m.id));
+  const c=co?(bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,co.price_cents):co.price_cents):null;
+  let t="";
+  if(bulky){if(c==null)return"";t=b[kind+"Big"].replace("{c}",eur(c))}
+  else{const l=lk.length?Math.min(...lk.map(m=>m.price_cents)):null;if(l==null||c==null)return"";t=b[kind].replace("{l}",eur(l)).replace("{c}",eur(c))}
+  const fr=ship.freeSet?ship.free:0;
+  if(kind==="pd"&&fr)t+=" · "+b.free.replace("{f}",fr%100?eur(fr):eur(fr).replace(/[.,]00(?!\d)/,""));/* "79 €" like the rest of the site */
+  return t;
+}
+/* product: next to the price (above the legal line); cart: the cart's add-on slot */
+function infoEl(id,slot){let e=document.getElementById(id);if(e)return e;
+  const lg=slot==="pd"?document.getElementById("pdLegal"):null,sl=lg?lg.parentNode:BB.slot(slot);if(!sl)return null;
+  e=document.createElement("p");e.id=id;e.className="co-shipinfo";lg?sl.insertBefore(e,lg):sl.appendChild(e);return e}
+function setInfo(e,t){if(!e)return;e.hidden=!t;e.innerHTML=t?`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-truck"/></svg><span>${esc(t)}</span>`:""}
+let pdI=-1;
+function paintInfo(){
+  const p=pdI>=0?BB.P[pdI]:null;
+  setInfo(infoEl("coShipPd","pd"),p?priceLine(!!(ship&&ship.bulky.has(p.k)),"pd"):"");
+  setInfo(infoEl("coShipCart","cart"),BB.cart().size?priceLine(cartBulky(),"cart"):"");
+}
+BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
+BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
 function load(){
   fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;setButton()}).catch(()=>{});
   loadShip();
