@@ -111,31 +111,31 @@ pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",on
   cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia. Nieopłacone zamówienie jest automatycznie anulowane po około godzinie.",
   cancPend:"Nie udało się jeszcze zamknąć strony płatności – płatność może być w toku. Na razie nie płać przelewem. Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem; w razie wątpliwości napisz na info@balticbite.eu, podając numer zamówienia.",cancDone:"To zamówienie zostało anulowane. Jeśli płatność została jednak dokonana, napisz na info@balticbite.eu, podając numer zamówienia. Jeśli nadal chcesz kupić, złóż nowe zamówienie.",deClosed:"Zamówienia do Niemiec są tymczasowo wstrzymane. Produkty i ceny można nadal przeglądać."}
 };
-/* Shipping methods for the LT market (Omniva / DPD Pickup / Venipak parcel lockers, courier). Shown only when the order app answers
+/* Shipping methods for the LT market (LP Express / Omniva / DPD Pickup / Venipak parcel lockers, courier). Shown only when the order app answers
    GET /api/public/shipping with at least one enabled method; otherwise the old two-option form (parcel locker text field + courier) is used.
    Locker lists come from the order app (GET /api/public/lockers) – the browser never contacts a carrier. Same meaning in all 5 languages. */
 const H={
-lt:{m:{omniva:"Omniva paštomatas",dpd:"DPD Pickup paštomatas",venipak:"Venipak paštomatas",courier:"Kurjeris į namus"},
+lt:{m:{lpexpress:"LP Express paštomatas",omniva:"Omniva paštomatas",dpd:"DPD Pickup paštomatas",venipak:"Venipak paštomatas",courier:"Kurjeris į namus"},
   country:"Šalis",countryV:"Lietuva",onlyLt:"Pristatome tik Lietuvoje (LT rinka).",
   lqL:"Paieška (miestas arba adresas)",lqP:"pvz. Vilnius arba Ozo g. 25",lHint:"Įvesk bent 2 simbolius, kad parodytume paštomatus.",lWait:"Ieškoma…",lNone:"Paštomatų nerasta. Pabandyk kitą miestą ar adresą.",
   lFail:"Nepavyko gauti paštomatų sąrašo. Įrašyk paštomato adresą ranka.",lChosen:"Pasirinktas paštomatas",lmL:"Paštomato adresas / pavadinimas",lmP:"pvz. Vilnius, Ozo g. 25",
   e:{locker:"Pasirink paštomatą iš sąrašo.",postcode:"Pašto kodą sudaro 5 skaitmenys (pvz. 01100 arba LT-01100)."}},
-de:{m:{omniva:"Omniva Paketautomat",dpd:"DPD Pickup Paketautomat",venipak:"Venipak Paketautomat",courier:"Paketdienst nach Hause"},
+de:{m:{lpexpress:"LP Express Paketautomat",omniva:"Omniva Paketautomat",dpd:"DPD Pickup Paketautomat",venipak:"Venipak Paketautomat",courier:"Paketdienst nach Hause"},
   country:"Land",countryV:"Litauen",onlyLt:"Wir liefern nur nach Litauen (LT-Markt).",
   lqL:"Suche (Ort oder Adresse)",lqP:"z. B. Vilnius oder Ozo g. 25",lHint:"Geben Sie mindestens 2 Zeichen ein, um Paketautomaten anzuzeigen.",lWait:"Suche…",lNone:"Keine Paketautomaten gefunden. Versuchen Sie einen anderen Ort oder eine andere Adresse.",
   lFail:"Die Liste der Paketautomaten konnte nicht geladen werden. Bitte geben Sie die Adresse des Paketautomaten manuell ein.",lChosen:"Gewählter Paketautomat",lmL:"Adresse / Name des Paketautomaten",lmP:"z. B. Vilnius, Ozo g. 25",
   e:{locker:"Bitte wählen Sie einen Paketautomaten aus der Liste.",postcode:"Die Postleitzahl hat 5 Ziffern (z. B. 01100 oder LT-01100)."}},
-en:{m:{omniva:"Omniva parcel locker",dpd:"DPD Pickup parcel locker",venipak:"Venipak parcel locker",courier:"Courier to your door"},
+en:{m:{lpexpress:"LP Express parcel locker",omniva:"Omniva parcel locker",dpd:"DPD Pickup parcel locker",venipak:"Venipak parcel locker",courier:"Courier to your door"},
   country:"Country",countryV:"Lithuania",onlyLt:"We deliver only in Lithuania (LT market).",
   lqL:"Search (city or address)",lqP:"e.g. Vilnius or Ozo g. 25",lHint:"Type at least 2 characters to see parcel lockers.",lWait:"Searching…",lNone:"No parcel lockers found. Try another city or address.",
   lFail:"We couldn't load the parcel locker list. Please enter the locker address manually.",lChosen:"Selected parcel locker",lmL:"Parcel locker address / name",lmP:"e.g. Vilnius, Ozo g. 25",
   e:{locker:"Please choose a parcel locker from the list.",postcode:"The postcode has 5 digits (e.g. 01100 or LT-01100)."}},
-ru:{m:{omniva:"Почтомат Omniva",dpd:"Почтомат DPD Pickup",venipak:"Почтомат Venipak",courier:"Курьером на дом"},
+ru:{m:{lpexpress:"Почтомат LP Express",omniva:"Почтомат Omniva",dpd:"Почтомат DPD Pickup",venipak:"Почтомат Venipak",courier:"Курьером на дом"},
   country:"Страна",countryV:"Литва",onlyLt:"Мы доставляем только по Литве (рынок LT).",
   lqL:"Поиск (город или адрес)",lqP:"напр. Vilnius или Ozo g. 25",lHint:"Введите не менее 2 символов, чтобы показать почтоматы.",lWait:"Идёт поиск…",lNone:"Почтоматы не найдены. Попробуйте другой город или адрес.",
   lFail:"Не удалось загрузить список почтоматов. Введите адрес почтомата вручную.",lChosen:"Выбранный почтомат",lmL:"Адрес / название почтомата",lmP:"напр. Vilnius, Ozo g. 25",
   e:{locker:"Выберите почтомат из списка.",postcode:"Почтовый индекс состоит из 5 цифр (напр. 01100 или LT-01100)."}},
-pl:{m:{omniva:"Paczkomat Omniva",dpd:"Paczkomat DPD Pickup",venipak:"Paczkomat Venipak",courier:"Kurierem do domu"},
+pl:{m:{lpexpress:"Paczkomat LP Express",omniva:"Paczkomat Omniva",dpd:"Paczkomat DPD Pickup",venipak:"Paczkomat Venipak",courier:"Kurierem do domu"},
   country:"Kraj",countryV:"Litwa",onlyLt:"Dostarczamy tylko na Litwie (rynek LT).",
   lqL:"Wyszukiwanie (miasto lub adres)",lqP:"np. Vilnius lub Ozo g. 25",lHint:"Wpisz co najmniej 2 znaki, aby zobaczyć paczkomaty.",lWait:"Szukam…",lNone:"Nie znaleziono paczkomatów. Spróbuj inne miasto lub adres.",
   lFail:"Nie udało się pobrać listy paczkomatów. Wpisz adres paczkomatu ręcznie.",lChosen:"Wybrany paczkomat",lmL:"Adres / nazwa paczkomatu",lmP:"np. Vilnius, Ozo g. 25",
@@ -213,14 +213,14 @@ function lines(){
 }
 /* ---------- shipping methods from the order app (LT market only) ---------- */
 let ship=null,shipSig="";
-const SHIP_IDS=["omniva","dpd","venipak","courier"];
+const SHIP_IDS=["lpexpress","omniva","dpd","venipak","courier"];
 function cleanShip(d){
   if(!d||typeof d!=="object"||!Array.isArray(d.methods))return null;
   const seen={},ms=[];
   d.methods.forEach(m=>{if(m&&SHIP_IDS.indexOf(m.id)>=0&&!seen[m.id]&&Number.isInteger(m.price_cents)&&m.price_cents>=0){seen[m.id]=1;ms.push({id:m.id,price_cents:m.price_cents})}});
   if(!ms.length)return null;
   const l=d.lockers&&typeof d.lockers==="object"?d.lockers:{};
-  return{methods:ms,lockers:{omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents};
+  return{methods:ms,lockers:{lpexpress:l.lpexpress===true,omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents};
 }
 function loadShip(){
   return fetch(API+"/api/public/shipping").then(r=>r.ok?r.json():null).then(d=>{
@@ -230,7 +230,7 @@ function loadShip(){
 }
 const shipNew=()=>MK()==="LT"&&!!ship;/* false = the old form (also whenever /api/public/shipping fails or has no methods) */
 const shipMethod=id=>ship&&ship.methods.find(m=>m.id===id);
-const isLocker=id=>id==="omniva"||id==="dpd"||id==="venipak";
+const isLocker=id=>id==="lpexpress"||id==="omniva"||id==="dpd"||id==="venipak";
 const lockerList=id=>!!(ship&&ship.lockers[id]&&!draft.lfail);/* searchable list only when the order app has the carrier's list and it loaded */
 const ZIP=/^(LT-)?\d{5}$/i;
 function shipCents(items,dlv){
