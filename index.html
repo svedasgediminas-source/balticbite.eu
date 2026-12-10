@@ -2314,6 +2314,15 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
     </div>
   </section>
 
+  <section class="sec picks akcsec" id="akcsk" aria-labelledby="akcSecT" hidden>
+    <div class="wrap">
+      <div class="sec-h">
+        <div><span class="lab" id="akcSecL"></span><h2 id="akcSecT"></h2></div>
+        <button type="button" class="morelink" data-akcall><span id="akcSecB"></span></button>
+      </div>
+      <div class="grid" id="akcGrid"></div>
+    </div>
+  </section>
   <section class="sec picks" id="picks" aria-labelledby="picksT">
     <div class="wrap">
       <div class="sec-h">
@@ -3941,6 +3950,18 @@ function renderPicks(){
   sec.hidden=sel.length<2;
   $("#picksGrid").innerHTML=sel.length<2?"":sel.map(cardHTML).join("");emit("cards");
 }
+/* home "Akcijos" section above the season picks: 8 promoted products, taken in turn from each running promotion (biggest discount
+   first), one card per product family; its button opens "Visos akcijos" */
+function renderAkcSec(){const sec=$("#akcsk");if(!sec)return;const al=akcList().slice().sort((a,b)=>(+b.pct||0)-(+a.pct||0)),R=ix(lang);
+  const lists=al.map(a=>[...akcIds(a.id).keys()].filter(i=>R[i].any).sort((x,y)=>R[x].rank-R[y].rank||x-y));
+  /* first one card per category from each promotion in turn, then fill up to 8 the same way without that limit */
+  const sel=[],fam=new Set();
+  for(const uniq of [true,false]){const L=lists.map(l=>l.slice());let more=true;
+    while(sel.length<8&&more){more=false;for(const l of L){while(l.length){const i=l.shift();if(sel.indexOf(i)>=0||(uniq&&fam.has(P[i].i)))continue;fam.add(P[i].i);sel.push(i);more=true;break}if(sel.length>=8)break}}}
+  sec.hidden=sel.length<2;if(sec.hidden){$("#akcGrid").innerHTML="";return}
+  const t=AKCA[lang]||AKCA.en,mx=Math.max(...al.map(a=>+a.pct||0)),n=akcIds(null).size;
+  $("#akcSecL").textContent=t[1];$("#akcSecT").textContent=`${t[1]} ${t[2]} −${mx} %`;$("#akcSecB").textContent=`${t[0]} (${n})`;
+  $("#akcGrid").innerHTML=sel.map(cardHTML).join("");emit("cards")}
 function renderCats(){
   const n=catCounts();
   $("#cats").innerHTML=C.map((c,k)=>`<li><button type="button" class="catb" data-cat="${k}" data-go aria-current="${st.cat===k}"><span class="ccount" aria-label="${n[k]} ${esc(word(n[k]))}">${n[k]}</span>${art(c.i)}<b>${esc(c[lang][0])}</b><small>${esc(c[lang][1])}</small></button></li>`).join("");
@@ -3966,7 +3987,7 @@ function renderStatic(){
   $("#cMk").textContent=d.mk;
   renderAkcBar();
 }
-function renderAll(){renderStatic();renderHero();renderPicks();renderCats();renderCatalog(true);renderBadge(false);renderSecLinks();markerSoon();emit("render")}
+function renderAll(){renderStatic();renderHero();renderAkcSec();renderPicks();renderCats();renderCatalog(true);renderBadge(false);renderSecLinks();markerSoon();emit("render")}
 
 /* ---------- bathymetric contours (procedural) ---------- */
 const MW=1440,MH=640;
@@ -8433,6 +8454,8 @@ html body .hero h1{letter-spacing:-.006em;line-height:.92}
 html body #facts{display:none}
 /* season section: every card there is a season card – no "Sezonas" chip, no category line */
 html body #picksGrid .tag.k,html body #picksGrid .ccat{display:none}
+html body #akcGrid .tag.k{display:none}
+html body .akcsec{background:#FBF1E6}
 
 /* catalogue: 4–5 cards a row on a computer, one line of specs, a quiet add button (orange is kept for cart and checkout) */
 html body .grid{grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:36px 18px}
@@ -8611,7 +8634,7 @@ function smooth(){
 }
 
 /* section rail (computer) and "Skyriai" button (tablet / phone); labels are the sections' own headings, so they follow the language */
-const SECS=[["picks","#picksT"],["kategorijos","#catsT"],["zuvys","#fishT"],["kits","#kits h2"],["catalog","#catalogT"],["forecast","#forecast h2"],["bbt","#bbt h2"]];
+const SECS=[["akcsk","#akcSecT"],["picks","#picksT"],["kategorijos","#catsT"],["zuvys","#fishT"],["kits","#kits h2"],["catalog","#catalogT"],["forecast","#forecast h2"],["bbt","#bbt h2"]];
 const RT={lt:["Skyriai","Į viršų"],de:["Bereiche","Nach oben"],en:["Sections","Back to top"],ru:["Разделы","Наверх"],pl:["Sekcje","Do góry"]};
 const rt=()=>RT[BB.lang()]||RT.en;
 let rail=null,btn=null,io=null;
