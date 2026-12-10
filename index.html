@@ -3281,7 +3281,10 @@ if(!lang){for(const x of (navigator.languages||[navigator.language||""])){const 
 if(!lang)lang=market;
 const mk=()=>market;
 /* free-delivery threshold (EUR) of the shop the visitor buys in: LT 79; DE orders are suspended, so in the DE shop the progress bar is not shown; display only, the server prices the order */
-const free=()=>FREE_MK[market]||FREE_MK.lt;
+/* Christmas: free delivery in Lithuania from 49 € until 2026-12-20 (the same limit is set in the order app: free_lt_cents 4900) */
+function xmasOn(){return market!=="de"&&vilniusDay()<="2026-12-20"}
+const xmasTxt=t=>xmasOn()&&/79 €|€79/.test(t)?t.replace(/79 €/g,"49 €").replace(/€79/g,"€49"):t;
+const free=()=>xmasOn()?49:(FREE_MK[market]||FREE_MK.lt);
 const st={cat:-1,q:"",tok:[],sort:"rec",avail:false,shown:PAGE,res:{list:[],counts:[],total:0,base:[]},sel:{lt:new Map(),de:new Map()},cart:{lt:new Map(),de:new Map()},
   sf:{g:[],mm:[],kg:[],hook:[],cw:null},scope:null,vav:false};
 /* "Tik turimos / Nur lieferbare" is remembered for this browser session only */
@@ -3346,11 +3349,10 @@ const AKCN={kostiumai:[13,{lt:"Žieminiai kostiumai",de:"Winteranzüge",en:"Wint
   poledine:[8,{lt:"Poledinė žūklė",de:"Eisangeln",en:"Ice fishing",ru:"Подлёдный лов",pl:"Wędkarstwo podlodowe"}],
   upetakiams:[12,{lt:"Upėtakiams (Area Trout)",de:"Forellenangeln (Area Trout)",en:"Trout (Area Trout)",ru:"Для форели (Area Trout)",pl:"Pstrąg (Area Trout)"}]};
 const AKCU={lt:"iki",de:"bis",en:"until",ru:"до",pl:"do"},AKCL={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
-const XMAS={iki:"2026-12-20",t:{lt:"Kalėdoms – nemokamas pristatymas nuo 49 € iki gruodžio 20 d.",de:"Weihnachten: kostenloser Versand in Litauen ab 49 € bis 20. Dezember",en:"Christmas: free delivery in Lithuania from €49 until 20 December",ru:"К Рождеству: бесплатная доставка по Литве от 49 € до 20 декабря",pl:"Na Święta: darmowa dostawa na Litwie od 49 € do 20 grudnia"}};
+const XMAS={iki:"2026-12-20",/* keep equal to xmasOn() */t:{lt:"Kalėdoms – nemokamas pristatymas nuo 49 € iki gruodžio 20 d.",de:"Weihnachten: kostenloser Versand in Litauen ab 49 € bis 20. Dezember",en:"Christmas: free delivery in Lithuania from €49 until 20 December",ru:"К Рождеству: бесплатная доставка по Литве от 49 € до 20 декабря",pl:"Na Święta: darmowa dostawa na Litwie od 49 € do 20 grudnia"}};
 function akcDate(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString(AKCL[lang]||"en-GB",{month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return d}}
 function renderAkcBar(){const box=$("#akcBar");if(!box)return;let h="";
-  const xm=VPI()===3&&vilniusDay()<=XMAS.iki;
-  if(xm)document.querySelectorAll(".u-ship [data-t]").forEach(el=>{el.textContent=el.textContent.replace("79 €","49 €").replace("€79","€49")});
+  const xm=xmasOn();
   if(xm)h+=`<button type="button" data-info="ship" aria-haspopup="dialog"><span>${esc(XMAS.t[lang]||XMAS.t.en)}</span></button>`;
   for(const a of akcList()){const n=AKCN[a.id];if(!n)continue;h+=`<button type="button" data-akccat="${n[0]}"><b>−${a.pct} %</b><span>${esc(n[1][lang]||n[1].en)} ${esc(AKCU[lang]||AKCU.en)} ${esc(akcDate(a.iki))}</span></button>`}
   /* gift vouchers: always in the strip (checkout.js, BB.giftcard), so the strip is shown even without promotions */
@@ -3936,7 +3938,7 @@ function renderCats(){
 function renderStatic(){
   const d=D();root.lang=lang;document.title=d.title;
   const md=$('meta[name="description"]');if(md)md.setAttribute("content",d.metaDesc);
-  $$("[data-t]").forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=v});
+  $$("[data-t]").forEach(el=>{const v=d[el.dataset.t];if(typeof v==="string")el.textContent=xmasTxt(v)});
   $$("[data-ta]").forEach(el=>el.dataset.ta.split(";").forEach(pair=>{const k=pair.split(":");const v=d[k[1]];if(typeof v==="string")el.setAttribute(k[0],v)}));
   qPh();
   $$("#seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
@@ -3945,7 +3947,7 @@ function renderStatic(){
   $("#catalogLab").textContent=`${P.length} ${word(P.length)}`;
   /* "su PVM, pristatymas – atskirai" / "inkl. MwSt., zzgl. Versand": the shipping word opens the shipping dialog */
   const cs=d.catalogSub;$("#catalogSub").innerHTML=Array.isArray(cs)?`${esc(cs[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog">${esc(cs[1])}</button>${esc(cs[2]||"")}`:esc(cs);
-  $("#trust").innerHTML=d.usp.map(u=>`<li>${ui(u[0])}<h3>${esc(u[1])}</h3><p>${esc(u[2])}</p></li>`).join("");
+  $("#trust").innerHTML=d.usp.map(u=>`<li>${ui(u[0])}<h3>${esc(xmasTxt(u[1]))}</h3><p>${esc(u[2])}</p></li>`).join("");
   $("#fLinks").innerHTML=d.links.map(l=>`<li><button type="button" class="fl${l[0]==="wd"?" fl-wd":""}" ${l[0]==="gift"?"data-gift":`data-info="${l[0]}"`} aria-haspopup="dialog">${esc(l[1])}</button></li>`).join("");
   $("#avSw").setAttribute("aria-checked",String(st.avail));
   $("#legal").textContent=d.legal;$("#fCopy").textContent="© "+new Date().getFullYear()+" BalticBite";
@@ -4378,6 +4380,8 @@ function renderInfo(){
   const wd=(infoTopic==="withdraw"||infoTopic==="terms")&&window.BB&&typeof BB.mountWithdraw==="function";
   $("#infoBody").innerHTML=`<p class="lab">${esc(o.lab)}</p><h2 id="infoT">${esc(o.t)}</h2>`+o.sec.map(x=>`<section class="i-sec"${x[3]?` id="info-${x[3]}"`:""}>${x[0]?`<h3>${esc(x[0])}</h3>`:""}${x[1]==="li"?`<ul class="i-list">${x[2].map(t=>`<li>${esc(t)}</li>`).join("")}</ul>`:x[1]==="lp"?`<ul class="i-list">${x[2].slice(0,-1).map(t=>`<li>${esc(t)}</li>`).join("")}</ul><p>${esc(x[2][x[2].length-1])}</p>`:x[2].map(t=>`<p>${esc(t)}</p>`).join("")}</section>`).join("")+(wd?`<section class="i-sec" id="wdHost"></section>`:"")+(o.note?`<p class="i-note">${esc(o.note)}</p>`:"");
   if(wd)BB.mountWithdraw($("#wdHost"));
+  /* the delivery information during the Christmas limit (the purchase terms keep their standing text) */
+  if(infoTopic==="ship"&&xmasOn()){const w=document.createTreeWalker($("#infoBody"),NodeFilter.SHOW_TEXT);for(let n=w.nextNode();n;n=w.nextNode())n.nodeValue=xmasTxt(n.nodeValue)}
 }
 function openInfo(topic,opener){
   const dl=$("#infoDlg"),toForm=topic==="wd";topic=INFO_ALIAS[topic]||topic;infoTopic=INFO_TOPICS.includes(topic)?topic:"ship";dl.dataset.topic=infoTopic;renderInfo();
