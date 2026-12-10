@@ -479,6 +479,12 @@ img,svg{display:block}
 .price{font:600 27px/1 var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums}
 .oldp{display:inline-block;margin-right:8px;color:var(--ink-3);font:500 17px/1 var(--fh);text-decoration:line-through;font-variant-numeric:tabular-nums lining-nums}.oldp[hidden]{display:none}
 .tag.akc{background:#B3261E;color:#FFFFFF}
+.akcbar{background:#162A26;color:#ECE6DA}.akcbar[hidden]{display:none}
+.akcbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding-top:8px;padding-bottom:8px;font:600 13.5px/1.35 var(--fb)}
+.akcbar button{appearance:none;background:none;border:0;padding:2px 0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
+.akcbar button:hover span,.akcbar button:focus-visible span{text-decoration:underline;text-underline-offset:3px}
+.akcbar b{color:#F7A35C;font-weight:700;margin-right:6px}
+@media print{.akcbar{display:none}}
 .vat{font-size:12px;color:var(--ink-3)}
 .stock{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--ink-2);min-height:16px}
 .stock .ui{width:15px;height:15px}
@@ -2240,6 +2246,7 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
   </div>
 </div>
 
+<div class="akcbar" id="akcBar" hidden></div>
 <header class="hdr" id="hdr">
   <div class="wrap hdr-in">
     <a class="logo" href="#top" aria-label="BalticBite">
@@ -3316,13 +3323,32 @@ const needleOf=t=>t.length<3?" "+t:t;
 const VLI=()=>lang==="de"?2:1, VPI=()=>market==="de"?4:3;
 const vlabel=v=>String(v[VLI()]||v[1]||v[0]||"");
 const vprice=v=>+v[VPI()]||0;
-/* price promotion (CATALOG_LT.akc): v[3]/v[4] already hold the promotional price, which the order app checks; akc.sku keeps the
-   previous price [LT,DE] (the lowest of the 30 days before the promotion), shown struck through from akc.nuo to akc.iki (Vilnius date) */
+/* price promotions (CATALOG_LT.akc – a list, or one object in older catalogs; managed by scripts/akcijos.py): v[3]/v[4] already
+   hold the promotional price, which the order app checks; each promotion's sku keeps the previous price [LT,DE] (the lowest of the
+   30 days before it), shown struck through from nuo to iki (Vilnius date) together with the promotion's own "−N %" */
 const AKCT={lt:"Akcija",de:"Aktion",en:"Sale",ru:"Акция",pl:"Promocja"},OLDT={lt:"Buvusi kaina",de:"Bisheriger Preis",en:"Previous price",ru:"Прежняя цена",pl:"Poprzednia cena"};
-function oldPrice(v){const a=window.CATALOG_LT&&CATALOG_LT.akc;if(!a||!a.sku||!v)return 0;const o=a.sku[String(v[0])];if(!o)return 0;let t;try{t=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Vilnius"})}catch(e){t=new Date().toISOString().slice(0,10)}if((a.iki&&t>a.iki)||(a.nuo&&t<a.nuo))return 0;const x=+o[VPI()-3]||0;return x>vprice(v)?x:0}
+function vilniusDay(){try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Vilnius"})}catch(e){return new Date().toISOString().slice(0,10)}}
+function akcList(){const a=window.CATALOG_LT&&CATALOG_LT.akc;const l=Array.isArray(a)?a:a?[a]:[];const t=vilniusDay();return l.filter(x=>x&&x.sku&&!(x.iki&&t>x.iki)&&!(x.nuo&&t<x.nuo))}
+function akcOf(v){if(!v)return null;const k=String(v[0]);return akcList().find(a=>a.sku[k])||null}
+function oldPrice(v){const a=akcOf(v);if(!a)return 0;const x=+a.sku[String(v[0])][VPI()-3]||0;return x>vprice(v)?x:0}
 const oldInner=v=>{const o=oldPrice(v);return o?`<span class="sr">${esc(OLDT[lang]||OLDT.en)}: </span>${esc(money(o))}`:""};
 const oldHTML=v=>`<s class="oldp" data-old${oldPrice(v)?"":" hidden"}>${oldInner(v)}</s>`;
-const akcTag=()=>{const a=window.CATALOG_LT&&CATALOG_LT.akc;return (AKCT[lang]||AKCT.en)+(a&&a.pct?" −"+a.pct+" %":"")};
+/* promotions strip above the header: each active promotion opens its category; the Christmas free-delivery limit (LT market) is
+   time-limited here and in the order app's setting (admin: free_lt_cents 4900 until 2026-12-20, then back to 7900) */
+const AKCN={kostiumai:[13,{lt:"Žieminiai kostiumai",de:"Winteranzüge",en:"Winter suits",ru:"Зимние костюмы",pl:"Kombinezony zimowe"}],
+  poledine:[8,{lt:"Poledinė žūklė",de:"Eisangeln",en:"Ice fishing",ru:"Подлёдный лов",pl:"Wędkarstwo podlodowe"}],
+  upetakiams:[12,{lt:"Upėtakiams (Area Trout)",de:"Forellenangeln (Area Trout)",en:"Trout (Area Trout)",ru:"Для форели (Area Trout)",pl:"Pstrąg (Area Trout)"}]};
+const AKCU={lt:"iki",de:"bis",en:"until",ru:"до",pl:"do"},AKCL={lt:"lt-LT",de:"de-DE",en:"en-GB",ru:"ru-RU",pl:"pl-PL"};
+const XMAS={iki:"2026-12-20",t:{lt:"Kalėdoms – nemokamas pristatymas nuo 49 € iki gruodžio 20 d.",de:"Weihnachten: kostenloser Versand in Litauen ab 49 € bis 20. Dezember",en:"Christmas: free delivery in Lithuania from €49 until 20 December",ru:"К Рождеству: бесплатная доставка по Литве от 49 € до 20 декабря",pl:"Na Święta: darmowa dostawa na Litwie od 49 € do 20 grudnia"}};
+function akcDate(d){try{return new Date(d+"T12:00:00Z").toLocaleDateString(AKCL[lang]||"en-GB",{month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return d}}
+function renderAkcBar(){const box=$("#akcBar");if(!box)return;let h="";
+  const xm=VPI()===3&&vilniusDay()<=XMAS.iki;
+  if(xm)document.querySelectorAll(".u-ship [data-t]").forEach(el=>{el.textContent=el.textContent.replace("79 €","49 €").replace("€79","€49")});
+  if(xm)h+=`<button type="button" data-info="ship" aria-haspopup="dialog"><span>${esc(XMAS.t[lang]||XMAS.t.en)}</span></button>`;
+  for(const a of akcList()){const n=AKCN[a.id];if(!n)continue;h+=`<button type="button" data-akccat="${n[0]}"><b>−${a.pct} %</b><span>${esc(n[1][lang]||n[1].en)} ${esc(AKCU[lang]||AKCU.en)} ${esc(akcDate(a.iki))}</span></button>`}
+  box.innerHTML=h?`<div class="wrap">${h}</div>`:"";box.hidden=!h}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("[data-akccat]");if(b)setCat(+b.dataset.akccat,true)});
+const akcTag=v=>{const a=akcOf(v);return (AKCT[lang]||AKCT.en)+(a&&a.pct?" −"+a.pct+" %":"")};
 const moneyP=n=>n>0?money(n):D().np;/* variant price, or "Kaina netrukus" when it has none */
 function stockOf(v,m){if(v&&!(+v[3]>0||+v[4]>0))return{k:"np",ok:false};/* no price yet ("Kaina netrukus"): never sold */const s=String((v&&v[5])||"");if(s==="lt")return (m||market)==="lt"?{k:"",ok:true}:{k:"out",ok:false};/* sold in the LT shop only */if(s==="out")return{k:"out",ok:false};if(s.indexOf("soon:")===0)return{k:"soon",ok:false,d:s.slice(5)};if(s==="new")return{k:"new",ok:true};return{k:"",ok:true}}
 /* expected date: DE "~15.11.", LT "apie lapkričio 15 d." (month name, so "11-15" is not read as a range) */
@@ -3603,7 +3629,7 @@ function buyHTML(i,j,compact,quiet){
   if(q>0)return stepHTML(key,q,p[lang].n+(p.v.length>1?", "+vlabel(v):""));
   return `<button type="button" class="btn ${quiet?"btn-g":"btn-p"} add" data-add="${esc(key)}"${compact?` aria-label="${esc(d.add)}: ${esc(vlabel(v))}"`:""}>${ui("u-plus")}<span>${esc(d.add)}</span></button>`;
 }
-function tagsHTML(i,j){const p=P[i],d=D(),s=stockOf(p.v[j]);let h="";if(p.t==="season")h+=`<span class="tag k">${esc(d.tagSeason)}</span>`;else if(p.t==="sea")h+=`<span class="tag k">${esc(d.tagSea)}</span>`;h+=`<span class="tag nw" data-new${s.k==="new"?"":" hidden"}>${esc(d.tagNew)}</span>`;h+=`<span class="tag akc" data-akc${oldPrice(p.v[j])?"":" hidden"}>${esc(akcTag())}</span>`;return `<div class="tags">${h}</div>`}
+function tagsHTML(i,j){const p=P[i],d=D(),s=stockOf(p.v[j]);let h="";if(p.t==="season")h+=`<span class="tag k">${esc(d.tagSeason)}</span>`;else if(p.t==="sea")h+=`<span class="tag k">${esc(d.tagSea)}</span>`;h+=`<span class="tag nw" data-new${s.k==="new"?"":" hidden"}>${esc(d.tagNew)}</span>`;h+=`<span class="tag akc" data-akc${oldPrice(p.v[j])?"":" hidden"}>${esc(akcTag(p.v[j]))}</span>`;return `<div class="tags">${h}</div>`}
 function cardHTML(i){
   const p=P[i],L=p[lang],d=D(),R=ix(lang)[i],j=selOf(i),v=p.v[j],s=stockOf(v),n=qtyProduct(i);
   const cat=R.cats.length?C[R.cats[0]][lang][0]:"";
@@ -3622,7 +3648,7 @@ function refreshProduct(i){
   $$(`.card[data-i="${i}"]`).forEach(el=>{
     const buy=el.querySelector("[data-buy]"),had=ae&&buy.contains(ae),wasDec=had&&ae.hasAttribute("data-dec");
     const ic=el.querySelector("[data-incart]");ic.hidden=!n;ic.lastElementChild.textContent=d.inCart.replace("{n}",n);
-    el.querySelector("[data-price]").textContent=moneyP(vprice(v));const od=el.querySelector("[data-old]");if(od){od.hidden=!oldPrice(v);od.innerHTML=oldInner(v)}const ak=el.querySelector("[data-akc]");if(ak)ak.hidden=!oldPrice(v);const vt0=el.querySelector(".pr .vat");if(vt0)vt0.hidden=s.k==="np";
+    el.querySelector("[data-price]").textContent=moneyP(vprice(v));const od=el.querySelector("[data-old]");if(od){od.hidden=!oldPrice(v);od.innerHTML=oldInner(v)}const ak=el.querySelector("[data-akc]");if(ak){ak.hidden=!oldPrice(v);if(!ak.hidden)ak.textContent=akcTag(v)}const vt0=el.querySelector(".pr .vat");if(vt0)vt0.hidden=s.k==="np";
     const up=el.querySelector("[data-uprice]");if(up)up.innerHTML=unitHTML(i,j);
     const sk=el.querySelector("[data-stock]");sk.innerHTML=stockHTML(s);sk.classList.toggle("no",!s.ok);
     const nw=el.querySelector("[data-new]");if(nw)nw.hidden=s.k!=="new";
@@ -3916,6 +3942,7 @@ function renderStatic(){
   $("#legal").textContent=d.legal;$("#fCopy").textContent="© "+new Date().getFullYear()+" BalticBite";
   $("#annoD").textContent=d.depth;
   $("#cMk").textContent=d.mk;
+  renderAkcBar();
 }
 function renderAll(){renderStatic();renderHero();renderPicks();renderCats();renderCatalog(true);renderBadge(false);renderSecLinks();markerSoon();emit("render")}
 
@@ -4063,7 +4090,7 @@ function pdPhoto(k,fromVariant){
   const sig=photoSig(i,j,k);if(box.dataset.sig!==sig){box.dataset.sig=sig;box.innerHTML=mediaInner(i,j,P[i][lang].n,k)}
   $$("#pdMedia [data-thumb]").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.thumb===k)));
   thumbInView(k);
-  const nw=$("#pdMedia [data-new]");if(nw)nw.hidden=stockOf(P[i].v[j]).k!=="new";const ak=$("#pdMedia [data-akc]");if(ak)ak.hidden=!oldPrice(P[i].v[j]);
+  const nw=$("#pdMedia [data-new]");if(nw)nw.hidden=stockOf(P[i].v[j]).k!=="new";const ak=$("#pdMedia [data-akc]");if(ak){ak.hidden=!oldPrice(P[i].v[j]);if(!ak.hidden)ak.textContent=akcTag(P[i].v[j])}
 }
 function renderPD(){
   const i=pdI,p=P[i],L=p[lang],d=D(),R=ix(lang)[i],j=selOf(i);
