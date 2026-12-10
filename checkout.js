@@ -634,6 +634,7 @@ $("#coF").addEventListener("submit",async e=>{
   catch(x){busy=false;renderForm(t.e.net);return}
   busy=false;
   if(r.ok&&data.number){
+    if(window.BBstats)BBstats.hit("order",{val:data.total_cents});
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
@@ -846,6 +847,7 @@ BB.checkout=function(opener){
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
   BB.openDlg(dl,opener);
+  if(window.BBstats)BBstats.hit("checkout");
 };
 /* ---------- delivery price line under the product and in the cart (LT market; prices and the big-item list from the order app) ---------- */
 function priceLine(bulky,kind){
