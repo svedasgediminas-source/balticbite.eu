@@ -4096,7 +4096,7 @@ function renderCart(){
   $("#cN").textContent=t.n?`${t.n} ${word(t.n)}`:"";
   $("#cSub").textContent=money(t.s);
   const left=Math.max(0,Math.round((free()-t.s)*100)/100);
-  $("#cFree").innerHTML=market==="de"?esc(d.shipShort):left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
+  $("#cFree").innerHTML=market==="de"?esc(xmasTxt(d.shipShort)):left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
   $("#cMeter").style.width=market==="de"?"0%":Math.min(100,t.s/free()*100)+"%";
   $("#cEmpty").hidden=t.n>0;$("#cList").hidden=!t.n;$("#cFoot").hidden=!t.n;$(".c-ship").hidden=!t.n;
   $("#cList").innerHTML=Array.from(cart()).map(([key,q])=>{const r=resolve(key);if(!r)return"";const p=P[r.i],v=p.v[r.j],L=p[lang],pr=vprice(v);
@@ -4350,7 +4350,7 @@ function renderPDBar(){
 }
 function renderPDFree(){
   const d=D(),t=totals(),left=Math.max(0,Math.round((free()-t.s)*100)/100),tx=$("#pbFreeT");if(!tx)return;
-  const h=!t.n||market==="de"?esc(d.shipShort):left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
+  const h=!t.n||market==="de"?esc(xmasTxt(d.shipShort)):left>0?esc(d.freeLeft).replace("{x}",`<b>${esc(money(left))}</b>`):`${ui("u-check")}<b>${esc(d.freeOk)}</b>`;
   if(tx.dataset.sig!==h){tx.dataset.sig=h;tx.innerHTML=h}/* unchanged text is not re-announced */
   $("#pbMeter").style.width=market==="de"?"0%":Math.min(100,t.s/free()*100)+"%";$("#pbMeter").parentElement.hidden=!t.n;
   $("#pbFree").classList.toggle("ok",!!t.n&&left<=0);

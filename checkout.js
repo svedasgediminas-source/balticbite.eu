@@ -289,6 +289,9 @@ css.textContent=`
 .co-shipinfo{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--ink-2);margin:12px 0 0;line-height:1.4}
 .co-shipinfo .ui{width:17px;height:17px;flex:none}
 #slot-cart>.co-shipinfo{order:-1;padding:0 24px 12px}
+.co-xmas{margin-top:6px}
+#slot-cart>.co-xmas{margin-top:0}
+.co-xmas .lnk{font:inherit;font-weight:600}
 #co .opt input,#co .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
 #co .lks{max-height:280px;overflow:auto;overscroll-behavior:contain;margin:0 0 8px}
 #co .lk span{display:block;min-width:0}#co .lk small{display:block;font-size:13px;color:var(--ink-3)}
@@ -869,11 +872,34 @@ function infoEl(id,slot){let e=document.getElementById(id);if(e)return e;
   const lg=slot==="pd"?document.getElementById("pdLegal"):null,sl=lg?lg.parentNode:BB.slot(slot);if(!sl)return null;
   e=document.createElement("p");e.id=id;e.className="co-shipinfo";lg?sl.insertBefore(e,lg):sl.appendChild(e);return e}
 function setInfo(e,t){if(!e)return;e.hidden=!t;e.innerHTML=t?`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-truck"/></svg><span>${esc(t)}</span>`:""}
+/* ---------- Christmas: order-by date under the delivery line (LT market, until 12-24 Vilnius time) ----------
+   Delivery takes 2–5 working days from payment: paid by Wed 12-16 -> at the latest Wed 12-23. After that: the gift voucher (sent by e-mail at once). */
+const XD={by:"2026-12-16",end:"2026-12-24",
+  t:{lt:["Kalėdoms: užsakyk ir apmokėk iki gruodžio 16 d. – gausi iki Kalėdų.","Siuntinys iki Kalėdų jau gali nespėti – dovanok dovanų kuponą, jis atkeliauja el. paštu iš karto.","Dovanų kuponas"],
+     en:["For Christmas: order and pay by 16 December to receive it before Christmas.","A parcel may no longer arrive before Christmas – give a gift voucher instead, it arrives by e-mail right away.","Gift voucher"],
+     ru:["К Рождеству: закажите и оплатите до 16 декабря – получите до Рождества.","Посылка может уже не успеть к Рождеству – подарите подарочный сертификат, он приходит по e-mail сразу.","Подарочный сертификат"],
+     pl:["Na Święta: zamów i zapłać do 16 grudnia – otrzymasz przed Świętami.","Paczka może już nie zdążyć przed Świętami – podaruj bon podarunkowy, przychodzi e-mailem od razu.","Bon podarunkowy"],
+     de:["Zu Weihnachten: bis 16. Dezember bestellen und bezahlen – Lieferung vor Weihnachten.","Ein Paket kommt evtl. nicht mehr vor Weihnachten an – verschenke einen Gutschein, er kommt sofort per E-Mail.","Geschenkgutschein"]}};
+const vDay=()=>{try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Vilnius"})}catch(e){return new Date().toISOString().slice(0,10)}};
+function xmasLine(e){
+  if(!e)return;
+  const d=vDay();
+  if(MK()!=="LT"||d>XD.end){e.hidden=true;e.innerHTML="";return}
+  const t=XD.t[BB.lang()]||XD.t.en,late=d>XD.by;
+  e.hidden=false;
+  e.innerHTML=`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-clock"/></svg><span>${esc(late?t[1]:t[0])}${late?` <button type="button" class="lnk" data-xgift>${esc(t[2])}</button>`:""}</span>`;
+  const b=e.querySelector("[data-xgift]");if(b)b.onclick=()=>BB.giftcard(b);
+}
+function xmasEl(id,after){let e=document.getElementById(id);if(e)return e;
+  const a=document.getElementById(after);if(!a||!a.parentNode)return null;
+  e=document.createElement("p");e.id=id;e.className="co-shipinfo co-xmas";a.parentNode.insertBefore(e,a.nextSibling);return e}
 let pdI=-1;
 function paintInfo(){
   const p=pdI>=0?BB.P[pdI]:null;
   setInfo(infoEl("coShipPd","pd"),p?priceLine(!!(ship&&ship.bulky.has(p.k)),"pd"):"");
   setInfo(infoEl("coShipCart","cart"),BB.cart().size?priceLine(cartBulky(),"cart"):"");
+  xmasLine(p?xmasEl("coXmasPd","coShipPd"):null);
+  const xc=xmasEl("coXmasCart","coShipCart");if(xc){if(BB.cart().size)xmasLine(xc);else{xc.hidden=true;xc.innerHTML=""}}
 }
 BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
 BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
