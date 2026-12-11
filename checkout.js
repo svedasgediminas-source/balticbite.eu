@@ -292,6 +292,13 @@ css.textContent=`
 .co-xmas{margin-top:6px}
 #slot-cart>.co-xmas{margin-top:0}
 .co-xmas .lnk{font:inherit;font-weight:600}
+#coGoal{display:grid;gap:4px;margin:0 0 8px}
+#coGoal[hidden]{display:none}
+#coGoal p{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+#coGoal p .ui{width:16px;height:16px;flex:none;margin-top:1px}
+#coGoal b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+#coGoal .co-gn{color:var(--ink-3)}
+@media print{#coGoal{display:none!important}}
 #co .opt input,#co .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
 #co .lks{max-height:280px;overflow:auto;overscroll-behavior:contain;margin:0 0 8px}
 #co .lk span{display:block;min-width:0}#co .lk small{display:block;font-size:13px;color:var(--ink-3)}
@@ -638,6 +645,7 @@ $("#coF").addEventListener("submit",async e=>{
   busy=false;
   if(r.ok&&data.number){
     if(window.BBstats)BBstats.hit("order",{val:data.total_cents});
+    if(body.promo_code)try{localStorage.setItem("bb_promo_used",String(body.promo_code))}catch(x){}/* the cart's code reminder (paintGoal) stops */
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
@@ -893,6 +901,41 @@ function xmasLine(e){
 function xmasEl(id,after){let e=document.getElementById(id);if(e)return e;
   const a=document.getElementById(after);if(!a||!a.parentNode)return null;
   e=document.createElement("p");e.id=id;e.className="co-shipinfo co-xmas";a.parentNode.insertBefore(e,a.nextSibling);return e}
+/* ---------- cart: what is still missing (LT market only), under the free-delivery meter ----------
+   a) items below the order minimum (/api/public/config LT.min_cents; no config -> no line): how much is left;
+   b) code KALEDOS until 12-24 (Vilnius time): items below 40 € (all items, as the order app counts) -> how much is left to −10 %;
+      from 40 € -> "enter KALEDOS – save up to Z", Z = 10 % of the items NOT on promotion (the order app may give less: margin rule).
+   Only texts: the discount itself is checked by the order app. Hidden once the code is applied in the order form or an order with it
+   was sent from this browser (localStorage bb_promo_used). Keep KAL equal to the code's settings in admin ("Kodai") and pasiulymas.js. */
+const KAL={code:"KALEDOS",pct:10,min:4000,end:"2026-12-24"};
+const GT={lt:{min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −10 % su kodu {c} liko {x}",ok:"Atsiskaitydamas įvesk {c} – sutaupysi iki {x}",no:"akcijinėms prekėms netaikoma"},
+  en:{min:"{x} left to the minimum order value ({m})",left:"{x} more for −10% with code {c}",ok:"Enter {c} at checkout – save up to {x}",no:"not valid on sale items"},
+  ru:{min:"До минимальной суммы заказа ({m}) осталось {x}",left:"До −10 % по коду {c} осталось {x}",ok:"При оформлении введите {c} – сэкономите до {x}",no:"на товары по акции не распространяется"},
+  pl:{min:"Do minimalnej wartości zamówienia ({m}) brakuje {x}",left:"Do −10% z kodem {c} brakuje {x}",ok:"Przy zamówieniu wpisz {c} – zaoszczędzisz do {x}",no:"nie dotyczy produktów w promocji"},
+  de:{min:"Bis zum Mindestbestellwert ({m}) fehlen noch {x}",left:"Noch {x} bis −10 % mit dem Code {c}",ok:"Gib an der Kasse {c} ein – du sparst bis zu {x}",no:"nicht für reduzierte Artikel"}};
+/* a variant on a price promotion now (catalog-lt.js akc, same dates as index.html akcList and the order app's "sale") */
+function akcSku(sku){const a=window.CATALOG_LT&&window.CATALOG_LT.akc,l=Array.isArray(a)?a:a?[a]:[],t=vDay();
+  return l.some(x=>x&&x.sku&&Object.prototype.hasOwnProperty.call(x.sku,sku)&&!(x.iki&&t>x.iki)&&!(x.nuo&&t<x.nuo))}
+function kalUsed(){if(draft.promo&&draft.promo.code===KAL.code)return true;try{return localStorage.getItem("bb_promo_used")===KAL.code}catch(e){return false}}
+function goalEl(){let e=document.getElementById("coGoal");if(e)return e;
+  const sh=document.querySelector("#cd .c-ship");if(!sh)return null;
+  e=document.createElement("div");e.id="coGoal";e.hidden=true;sh.insertBefore(e,sh.querySelector("small"));return e}
+function paintGoal(){
+  const e=goalEl();if(!e)return;
+  const ls=MK()==="LT"?lines():[],g=GT[BB.lang()]||GT.en,row=(ic,t)=>`<p><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#${ic}"/></svg><span>${t}</span></p>`;
+  const fill=(t,x)=>esc(t).replace("{x}",`<b>${esc(x)}</b>`).replace("{c}",`<b>${esc(KAL.code)}</b>`).replace("{m}",esc(eur0(min)));
+  const items=ls.reduce((a,l)=>a+l.cents*l.qty,0),min=cfg&&cfg.LT&&Number.isInteger(cfg.LT.min_cents)?cfg.LT.min_cents:0;
+  let h="";
+  if(ls.length){
+    if(min&&items<min)h=row("u-info",fill(g.min,eur(min-items)));/* below the minimum: only this line (the cart stays short) */
+    else if(vDay()<=KAL.end&&!kalUsed()){
+      if(items<KAL.min)h=row("u-tag",fill(g.left,eur(KAL.min-items)));
+      else{const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
+        if(z>0)h=row("u-tag",`${fill(g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`)}
+    }
+  }
+  if(e.innerHTML!==h)e.innerHTML=h;e.hidden=!h;
+}
 let pdI=-1;
 function paintInfo(){
   const p=pdI>=0?BB.P[pdI]:null;
@@ -900,11 +943,13 @@ function paintInfo(){
   setInfo(infoEl("coShipCart","cart"),BB.cart().size?priceLine(cartBulky(),"cart"):"");
   xmasLine(p?xmasEl("coXmasPd","coShipPd"):null);
   const xc=xmasEl("coXmasCart","coShipCart");if(xc){if(BB.cart().size)xmasLine(xc);else{xc.hidden=true;xc.innerHTML=""}}
+  paintGoal();
 }
 BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
 BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
 function load(){
-  fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;cfgDone=true;setButton();rerender()}).catch(()=>{cfgDone=true;rerender()});
+  /* DE: "add to basket" only once the order app opens DE orders (DE.open===true); no answer -> stays closed */
+  fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;cfgDone=true;if(BB.setDeOpen)BB.setDeOpen(!!(c&&c.DE&&c.DE.open===true));setButton();rerender();paintGoal()}).catch(()=>{cfgDone=true;rerender()});
   loadShip();
 }
 load();

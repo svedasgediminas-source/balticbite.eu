@@ -497,6 +497,8 @@ img,svg{display:block}
 .stock.no{color:var(--ink-3)}
 .add{width:100%;min-height:44px;padding:0 12px}
 .add.na{background:transparent;color:var(--ink-3);border:1px dashed var(--line-2);cursor:not-allowed}
+.add.soon{white-space:normal;text-align:center;line-height:1.25;font-size:13.5px;padding:6px 10px;cursor:default}
+.add.soon .ui{flex:none}
 .step{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;height:44px;border:1px solid var(--ink);border-radius:3px}
 .step button{height:100%;display:grid;place-items:center;border:0;background:transparent;color:var(--ink);transition:background-color var(--t)}
 .step button:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
@@ -943,6 +945,7 @@ button.pb-v:hover{text-decoration-color:currentColor}
 .vrow .vbuy{cursor:default}
 .vrow .vn button,button.pb-v,#pdLegal .lnk,#scopeNote .lnk,#catalogSub .lnk,.c-ship small .lnk,.sf-all,.sf-x{padding-top:13px;padding-bottom:13px;margin-top:-13px;margin-bottom:-13px}
 .vrow .add,.vrow .step,.pb-buy .add,.pb-buy .step{min-height:46px;height:46px}
+.vrow .add.soon,.pb-buy .add.soon{height:auto}
 .avsw{min-height:44px}
 .f-s .pill{min-height:44px}
 .vh{min-height:44px;min-width:44px}
@@ -2219,7 +2222,7 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
 <symbol id="u-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
 <symbol id="u-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
 <symbol id="u-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
-<symbol id="u-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+<symbol id="u-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol><symbol id="u-fb" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></symbol>
 <symbol id="u-tag" viewBox="0 0 24 24"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
 <symbol id="u-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
 <symbol id="u-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
@@ -2395,7 +2398,10 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
       <div class="f-c">
         <h2 data-t="colContact"></h2>
         <ul>
+          <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-phone"/></svg><a href="tel:+37067435027">+370 674 35027</a></li>
+          <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-mail"/></svg><a href="mailto:balticbite.eu@gmail.com">balticbite.eu@gmail.com</a></li>
           <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-mail"/></svg><a href="mailto:info@balticbite.eu">info@balticbite.eu</a></li>
+          <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-fb"/></svg><a href="https://www.facebook.com/profile.php?id=61597298706166" target="_blank" rel="noopener">Facebook</a></li>
           <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-pin"/></svg><span data-t="addr"></span></li>
           <li><svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-ext"/></svg><a class="sis" href="https://baltaqua.eu" target="_blank" rel="noopener"><span data-t="sister"></span></a></li>
         </ul>
@@ -2584,7 +2590,7 @@ lt:{title:"BalticBite – žvejybos reikmenys",metaDesc:"BalticBite – žvejybo
    ["1. Pardavėjas","p",["Prekes parduoda MB „Baltgate“, įmonės kodas 308175773, PVM mokėtojo kodas LT100021207211, buveinė: Šilutės pl. 35G-36, LT-94105 Klaipėda, Lietuva. El. paštas: info@balticbite.eu. Telefonas: +370 674 35027."]],
    ["2. Sutarties sudarymas","p",["Pateikdamas užsakymą internetu pateiki pasiūlymą sudaryti su mumis prekių pirkimo–pardavimo sutartį. Po užsakymo gausi užsakymo numerį. Mokant internetu per Stripe (kortele, Apple Pay, Google Pay arba PayPal), sutartis sudaroma po sėkmingo mokėjimo; mokėjimą patvirtinsime el. paštu. Mokant bankiniu pavedimu, sutartis sudaroma, kai pardavėjas el. paštu patvirtina užsakymą; patvirtinime bus mokėjimo duomenys."]],
    ["3. Kainos","li",["Kainos nurodytos eurais. Tai galutinės kainos su 21 % PVM.",
-    "Pristatymo kaina rodoma atskirai, prieš patvirtinant užsakymą: Lietuvoje – kaina priklauso nuo pasirinkto būdo ir rodoma krepšelyje, nemokamas pristatymas nuo 79 €. Vokietijos pristatymo kainos ir nemokamo pristatymo riba kol kas netaikomos – į Vokietiją kol kas nepristatome.",
+    "Pristatymo kaina rodoma atskirai, prieš patvirtinant užsakymą: Lietuvoje – kaina priklauso nuo pasirinkto būdo ir rodoma krepšelyje, nemokamas pristatymas nuo 79 € (Kalėdų akcija: iki 2026-12-20 imtinai – nuo 49 €). Vokietijos pristatymo kainos ir nemokamo pristatymo riba kol kas netaikomos – į Vokietiją kol kas nepristatome.",
     "Mažiausia užsakymo suma: 15 € Lietuvai. Vokietijai – kol kas netaikoma."]],
    ["4. Apmokėjimas","li",["Bankiniu pavedimu. Mokėjimo duomenis atsiųsime el. paštu, patvirtinę užsakymą.","Internetu per Stripe – kortele, Apple Pay, Google Pay arba PayPal. Mokėjimo duomenis (pvz., kortelės numerį) tiesiogiai Stripe mokėjimo puslapyje įveda pats pirkėjas; mes jų negauname. Mokėjimus tvarko Stripe Payments Europe, Limited (Airija).","Prekes išsiunčiame gavę apmokėjimą."]],
    ["5. Pristatymas ir terminas","p",["Pristatome tik Lietuvoje (LT rinka). Pristatymo būdai: LP Express paštomatas, Omniva paštomatas, Venipak paštomatas ir kurjeris į namus. Didelės prekės (pvz., meškerės, palapinės) į paštomatą netelpa – jas pristatome tik kurjeriu. Būdą ir jo kainą matai krepšelyje prieš patvirtindamas užsakymą (kaina rodoma krepšelyje). Prekę pristatome per 2–5 darbo dienas nuo apmokėjimo gavimo. Kai kurias prekes gali išsiųsti mūsų tiekėjas tiesiai tau. Pardavėjas ir už užsakymą atsakingas vis tiek MB „Baltgate“."]],
@@ -2718,7 +2724,7 @@ de:{title:"BalticBite – Angelzubehör",metaDesc:"BalticBite – Angelzubehör 
    ["1. Verkäufer","p",["Verkäufer ist die MB „Baltgate“ (litauische Gesellschaft), Unternehmenscode 308175773, USt-IdNr. LT100021207211, Sitz: Šilutės pl. 35G-36, LT-94105 Klaipėda, Litauen. E-Mail: info@balticbite.eu. Telefon: +370 674 35027."]],
    ["2. Vertragsschluss","p",["Mit deiner Bestellung auf dieser Website gibst du ein Angebot zum Abschluss eines Fernabsatzvertrags mit uns ab. Nach der Bestellung erhältst du eine Bestellnummer. Bei Online-Zahlung über Stripe (Karte, Apple Pay, Google Pay oder PayPal) kommt der Vertrag nach erfolgreicher Zahlung zustande; die Zahlung bestätigen wir per E-Mail. Bei Zahlung per Banküberweisung kommt der Vertrag zustande, wenn wir die Bestellung per E-Mail bestätigen; die Bestätigung enthält die Zahlungsdaten."]],
    ["3. Preise","li",["Die Preise sind in Euro angegeben und sind Endpreise inklusive Umsatzsteuer.",
-    "Die Versandkosten werden vor Abschluss der Bestellung separat angezeigt: Litauen – der Preis hängt von der gewählten Versandart ab und wird im Warenkorb angezeigt, ab 79 € versandkostenfrei. Versandkosten und Versandkostenfreigrenze für Deutschland gelten derzeit nicht – wir liefern vorerst nicht nach Deutschland.",
+    "Die Versandkosten werden vor Abschluss der Bestellung separat angezeigt: Litauen – der Preis hängt von der gewählten Versandart ab und wird im Warenkorb angezeigt, ab 79 € versandkostenfrei (Weihnachtsaktion: bis einschließlich 20.12.2026 ab 49 €). Versandkosten und Versandkostenfreigrenze für Deutschland gelten derzeit nicht – wir liefern vorerst nicht nach Deutschland.",
     "Mindestbestellwert: 15 € für Litauen. Für Deutschland: derzeit nicht anwendbar."]],
    ["4. Zahlung","li",["Banküberweisung. Die Zahlungsdaten senden wir nach Bestätigung deiner Bestellung per E-Mail.","Online über Stripe – mit Karte, Apple Pay, Google Pay oder PayPal. Die Zahlungsdaten (z. B. Kartennummer) gibst du direkt auf der Zahlungsseite von Stripe ein; wir erhalten sie nicht. Zahlungen verarbeitet Stripe Payments Europe, Limited (Irland).","Die Ware versenden wir nach Zahlungseingang."]],
    ["5. Lieferung und Lieferzeit","p",["Wir liefern nur nach Litauen (LT-Markt). Liefermöglichkeiten: LP-Express-Paketautomat, Omniva-Paketautomat, DPD-Pickup-Paketautomat, Venipak-Paketautomat und Paketdienst nach Hause. Die Versandart und ihren Preis siehst du im Warenkorb, bevor du die Bestellung bestätigst (der Preis wird im Warenkorb angezeigt). Die Lieferung erfolgt innerhalb von 2–5 Werktagen nach Zahlungseingang. Einige Artikel kann dir unser Lieferant direkt senden. Verkäufer und Ansprechpartner für deine Bestellung bleibt die MB „Baltgate“."]],
@@ -2852,7 +2858,7 @@ en:{title:"BalticBite – fishing tackle",metaDesc:"BalticBite – fishing tackl
    ["1. Seller","p",["The goods are sold by MB „Baltgate“, company code 308175773, VAT ID LT100021207211, registered office: Šilutės pl. 35G-36, LT-94105 Klaipėda, Lithuania. Email: info@balticbite.eu. Phone: +370 674 35027."]],
    ["2. Conclusion of the contract","p",["When you place an order on the website, you make an offer to conclude a distance sales contract with us. After ordering you receive an order number. If you pay online through Stripe (card, Apple Pay, Google Pay or PayPal), the contract is concluded after the payment succeeds; we confirm the payment by email. If you pay by bank transfer, the contract is concluded when the seller confirms the order by email; the confirmation contains the payment details."]],
    ["3. Prices","li",["Prices are in euro. They are final prices including 21% VAT.",
-    "Delivery is shown separately, before you confirm your order: Lithuania – the price depends on the chosen method and is shown in the cart, free delivery from €79. Delivery prices and the free-delivery threshold for Germany do not apply for now – we do not deliver to Germany at present.",
+    "Delivery is shown separately, before you confirm your order: Lithuania – the price depends on the chosen method and is shown in the cart, free delivery from €79 (Christmas offer: until 20 December 2026 inclusive – from €49). Delivery prices and the free-delivery threshold for Germany do not apply for now – we do not deliver to Germany at present.",
     "Minimum order value: €15 for Lithuania. Germany: not applicable for now."]],
    ["4. Payment","li",["Bank transfer. We send the payment details by email after we confirm your order.","Online through Stripe – by card, Apple Pay, Google Pay or PayPal. You enter your payment details (such as the card number) directly on Stripe's payment page; we do not receive them. Payments are processed by Stripe Payments Europe, Limited (Ireland).","We ship the goods after the payment is received."]],
    ["5. Delivery and delivery time","p",["We deliver only in Lithuania (LT market). Delivery methods: LP Express parcel locker, Omniva parcel locker, Venipak parcel locker and courier to your home. Large items (e.g. rods, tents) do not fit a parcel locker – we deliver them by courier only. You see the method and its price in the cart before you confirm the order (the price is shown in the cart). We deliver the goods within 2–5 working days after payment is received. Some goods may be sent to you directly by our supplier. MB „Baltgate“ remains the seller and responsible for your order."]],
@@ -2986,7 +2992,7 @@ ru:{title:"BalticBite – рыболовные снасти",metaDesc:"BalticBit
    ["1. Продавец","p",["Товары продаёт MB „Baltgate“, код компании 308175773, код плательщика НДС LT100021207211, адрес: Šilutės pl. 35G-36, LT-94105 Klaipėda, Литва. Эл. почта: info@balticbite.eu. Телефон: +370 674 35027."]],
    ["2. Заключение договора","p",["Оформляя заказ на сайте, вы направляете нам предложение заключить договор купли-продажи на расстоянии. После заказа вы получаете номер заказа. При онлайн-оплате через Stripe (карта, Apple Pay, Google Pay или PayPal) договор считается заключённым после успешной оплаты; оплату мы подтверждаем по эл. почте. При оплате банковским переводом договор считается заключённым, когда продавец подтверждает заказ по эл. почте; подтверждение содержит платёжные данные."]],
    ["3. Цены","li",["Цены указаны в евро. Это итоговые цены, включая НДС 21 %.",
-    "Доставка показывается отдельно до подтверждения заказа: Литва – стоимость зависит от выбранного способа и показывается в корзине, бесплатно от 79 €. Стоимость доставки и порог бесплатной доставки для Германии пока не применяются – в Германию мы пока не доставляем.",
+    "Доставка показывается отдельно до подтверждения заказа: Литва – стоимость зависит от выбранного способа и показывается в корзине, бесплатно от 79 € (рождественская акция: до 20.12.2026 включительно – от 49 €). Стоимость доставки и порог бесплатной доставки для Германии пока не применяются – в Германию мы пока не доставляем.",
     "Минимальная сумма заказа: 15 € для Литвы. Для Германии – пока не применяется."]],
    ["4. Оплата","li",["Банковским переводом. Платёжные данные присылаем по эл. почте после подтверждения заказа.","Онлайн через Stripe – картой, Apple Pay, Google Pay или PayPal. Платёжные данные (например, номер карты) вы вводите непосредственно на платёжной странице Stripe; мы их не получаем. Платежи обрабатывает Stripe Payments Europe, Limited (Ирландия).","Товар отправляем после поступления оплаты."]],
    ["5. Доставка и срок","p",["Мы доставляем только по Литве (рынок LT). Способы доставки: почтомат LP Express, почтомат Omniva, почтомат Venipak и курьер на дом. Крупные товары (напр., удилища, палатки) не помещаются в почтомат – их доставляем только курьером. Способ и его стоимость вы видите в корзине до подтверждения заказа (стоимость показывается в корзине). Доставляем товар в течение 2–5 рабочих дней после поступления оплаты. Некоторые товары может отправить вам наш поставщик. Продавцом и ответственным за заказ остаётся MB „Baltgate“."]],
@@ -3120,7 +3126,7 @@ pl:{title:"BalticBite – sprzęt wędkarski",metaDesc:"BalticBite – sprzęt w
    ["1. Sprzedawca","p",["Towary sprzedaje MB „Baltgate”, kod firmy 308175773, NIP UE LT100021207211, siedziba: Šilutės pl. 35G-36, LT-94105 Klaipėda, Litwa. E-mail: info@balticbite.eu. Telefon: +370 674 35027."]],
    ["2. Zawarcie umowy","p",["Składając zamówienie w sklepie internetowym, przesyłasz nam propozycję zawarcia umowy sprzedaży na odległość. Po złożeniu zamówienia otrzymasz numer zamówienia. Przy płatności online przez Stripe (karta, Apple Pay, Google Pay lub PayPal) umowa zostaje zawarta po udanej płatności; płatność potwierdzimy e-mailem. Przy płatności przelewem umowa zostaje zawarta, gdy sprzedawca potwierdzi zamówienie e-mailem; potwierdzenie zawiera dane do płatności."]],
    ["3. Ceny","li",["Ceny podano w euro. Są to ceny końcowe, zawierające 21% VAT.",
-    "Dostawa jest pokazana osobno, przed potwierdzeniem zamówienia: Litwa – cena zależy od wybranego sposobu i jest pokazana w koszyku, darmowa dostawa od 79 €. Ceny dostawy i próg darmowej dostawy dla Niemiec na razie nie obowiązują – do Niemiec na razie nie dostarczamy.",
+    "Dostawa jest pokazana osobno, przed potwierdzeniem zamówienia: Litwa – cena zależy od wybranego sposobu i jest pokazana w koszyku, darmowa dostawa od 79 € (akcja świąteczna: do 20.12.2026 włącznie – od 49 €). Ceny dostawy i próg darmowej dostawy dla Niemiec na razie nie obowiązują – do Niemiec na razie nie dostarczamy.",
     "Minimalna wartość zamówienia: 15 € dla Litwy. Dla Niemiec – na razie nie dotyczy."]],
    ["4. Płatność","li",["Przelewem bankowym. Dane do płatności wyślemy e-mailem po potwierdzeniu zamówienia.","Online przez Stripe – kartą, Apple Pay, Google Pay lub PayPal. Dane do płatności (np. numer karty) wpisujesz bezpośrednio na stronie płatności Stripe; my ich nie otrzymujemy. Płatności obsługuje Stripe Payments Europe, Limited (Irlandia).","Towar wysyłamy po otrzymaniu wpłaty."]],
    ["5. Dostawa i termin","p",["Dostarczamy tylko na Litwie (rynek LT). Sposoby dostawy: paczkomat LP Express, paczkomat Omniva, paczkomat Venipak i kurier do domu. Duże produkty (np. wędki, namioty) nie mieszczą się w paczkomacie – dostarczamy je tylko kurierem. Sposób dostawy i jego cenę widzisz w koszyku przed potwierdzeniem zamówienia (cena jest pokazana w koszyku). Dostarczamy towar w ciągu 2–5 dni roboczych od otrzymania wpłaty. Niektóre towary może wysłać bezpośrednio do Ciebie nasz dostawca. Sprzedawcą i odpowiedzialnym za zamówienie pozostaje MB „Baltgate”."]],
@@ -3294,6 +3300,13 @@ const mk=()=>market;
 function xmasOn(){return market!=="de"&&vilniusDay()<="2026-12-20"}
 const xmasTxt=t=>xmasOn()&&/79 €|€79/.test(t)?t.replace(/79 €/g,"49 €").replace(/€79/g,"€49"):t;
 const free=()=>xmasOn()?49:(FREE_MK[market]||FREE_MK.lt);
+/* DE orders are closed until the order app says so (/api/public/config DE.open===true; checkout.js reads it and calls
+   BB.setDeOpen). While closed, the DE shop keeps its prices but every "add to basket" button becomes a disabled
+   "coming soon" note (cards, product dialog, variants, bottom bar, kits, recommendations, lists). LT is never affected. */
+let deOpen=false;
+const deSoon=()=>market==="de"&&!deOpen;
+const DESOON={lt:"Pristatymas į Vokietiją netrukus",en:"Delivery to Germany coming soon",ru:"Доставка в Германию – скоро",pl:"Dostawa do Niemiec już wkrótce",de:"Lieferung nach Deutschland bald verfügbar"};
+const soonHTML=cls=>`<button type="button" class="btn add na soon${cls?" "+cls:""}" disabled>${ui("u-clock")}<span>${esc(DESOON[lang]||DESOON.en)}</span></button>`;
 const st={cat:-1,q:"",tok:[],sort:"rec",avail:false,shown:PAGE,res:{list:[],counts:[],total:0,base:[]},sel:{lt:new Map(),de:new Map()},cart:{lt:new Map(),de:new Map()},
   sf:{g:[],mm:[],kg:[],hook:[],cw:null},scope:null,vav:false};
 /* "Tik turimos / Nur lieferbare" is remembered for this browser session only */
@@ -3656,6 +3669,7 @@ function vslotHTML(i,j){
 function stepHTML(key,q,label){const d=D();return `<div class="step" role="group" aria-label="${esc(d.qty)}: ${esc(label)}"><button type="button" data-dec="${esc(key)}" aria-label="${esc(d.dec)}">${ui("u-minus")}</button><output aria-live="polite">${q}</output><button type="button" data-inc="${esc(key)}" aria-label="${esc(d.inc)}"${q>=99?" disabled":""}>${ui("u-plus")}</button></div>`}
 function buyHTML(i,j,compact,quiet){
   const p=P[i],v=p.v[j],s=stockOf(v),d=D(),key=p.k+"|"+v[0],q=cart().get(key)||0;
+  if(deSoon())return soonHTML();
   if(!s.ok)return `<button type="button" class="btn add na" disabled>${ui("u-plus")}<span>${esc(d.add)}</span></button>`;
   if(q>0)return stepHTML(key,q,p[lang].n+(p.v.length>1?", "+vlabel(v):""));
   return `<button type="button" class="btn ${quiet?"btn-g":"btn-p"} add" data-add="${esc(key)}"${compact?` aria-label="${esc(d.add)}: ${esc(vlabel(v))}"`:""}>${ui("u-plus")}<span>${esc(d.add)}</span></button>`;
@@ -4116,6 +4130,7 @@ function setQty(key,n){
   return r;
 }
 function addItem(key,src){
+  if(deSoon())return;
   const r=setQty(key,(cart().get(key)||0)+1);if(!r)return;const p=P[r.i],d=D();
   /* opener for the cart opened from the toast: the product card's name button (cards are re-rendered: looked up at close) */
   const card=src&&src.closest&&src.closest(".card[data-i]"),grid=card&&card.parentElement,ci=card&&card.dataset.i;
@@ -4660,6 +4675,10 @@ window.BB={version:2,
   on:(ev,fn)=>{(HANDLERS[ev]=HANDLERS[ev]||[]).push(fn)},
   slot:id=>document.getElementById("slot-"+id)
 };
+/* DE orders open/closed (see deSoon); modules use BB.deSoon() and BB.soonHTML(extra classes) for their own buttons */
+window.BB.deSoon=deSoon;window.BB.soonHTML=soonHTML;
+window.BB.setDeOpen=on=>{on=!!on;if(on===deOpen)return;deOpen=on;if(market!=="de")return;
+  const pdO=$("#pd").open,cdO=$("#cd").open;renderAll();if(pdO&&P[pdI])renderPD();if(cdO)renderCart()};
 loadCart();
 renderAll();
 renderFootMap();
@@ -6406,7 +6425,7 @@ function resHTML(kit) {
   return `<div class="kt-head"><h3 id="ktR">${esc(head)}</h3><p class="kt-meta" data-ksum>${esc(tt.n + " " + BB.word(tt.n))} · <b>${esc(BB.money(tt.s))}</b></p></div>
 <ul class="kt-list${gOpen ? "" : " kt-g1c"}" aria-labelledby="ktR">${body}</ul>${extra}
 <div class="kt-foot"><div class="kt-tot"><span>${esc(t.sum)}: <span data-kcnt>${esc(tt.n + " " + BB.word(tt.n))}</span></span><b data-ktot>${esc(BB.money(tt.s))}</b><small>${esc(BB.D().vat)}</small></div>
-<button type="button" class="btn btn-p kt-all" data-kall data-kf="all"${tt.n ? "" : " aria-disabled=\"true\""}>${BB.ui("u-bag")}<span>${esc(t.addAll)}</span></button></div>
+${BB.deSoon() ? BB.soonHTML("kt-all") : `<button type="button" class="btn btn-p kt-all" data-kall data-kf="all"${tt.n ? "" : " aria-disabled=\"true\""}>${BB.ui("u-bag")}<span>${esc(t.addAll)}</span></button>`}</div>
 <div class="kt-aft"><button type="button" class="lnk kt-reset" data-kreset data-kf="reset">${esc(t.reset)}</button>
 <p class="kt-empty" data-kempty${tt.n ? " hidden" : ""}>${esc(t.empty)}</p>
 <p class="kt-note">${BB.ui("u-info")}<span>${esc(t.hNote)}</span></p></div>`;
@@ -6480,6 +6499,7 @@ function onClick(e) {
   if (b.dataset.kreset !== undefined) { delete ED[kit.key]; renderRes("reset"); return; }
 }
 function addAll(kit) {
+  if (BB.deSoon()) return;
   const t = tx(), cart = BB.cart();
   let n = 0, s = 0;
   const todo = [];
@@ -6515,7 +6535,7 @@ function renderPD(i) {
       return `<li class="kt-rc"><button type="button" class="media" data-kopen="${o.i}" data-kj="${o.j}" tabindex="-1" aria-hidden="true">${BB.mediaInner(o.i, o.j)}</button>
 <p class="kt-rcn"><button type="button" data-kopen="${o.i}" data-kj="${o.j}" data-kf="o:${o.i}">${esc(nm)}</button></p>${vt ? `<p class="kt-rcv">${esc(vt)}</p>` : ""}
 <p class="kt-rcp"><span class="price">${esc(BB.money(price(o.i, o.j)))}</span><span class="vat">${esc(BB.D().vat)}</span>${uTxt(o.i, o.j) ? `<span class="kt-up">${BB.unitHTML(o.i, o.j)}</span>` : ""}</p>
-<div class="kt-rcb">${q ? cartStepH(key, q, lab) : `<button type="button" class="btn btn-g kt-rca" data-add="${esc(key)}" data-kf="i:${esc(key)}" aria-label="${esc(BB.D().add)}: ${esc(lab)}">${BB.ui("u-plus")}<span>${esc(BB.D().add)}</span></button>`}</div></li>`;
+<div class="kt-rcb">${BB.deSoon() ? BB.soonHTML("kt-rca") : q ? cartStepH(key, q, lab) : `<button type="button" class="btn btn-g kt-rca" data-add="${esc(key)}" data-kf="i:${esc(key)}" aria-label="${esc(BB.D().add)}: ${esc(lab)}">${BB.ui("u-plus")}<span>${esc(BB.D().add)}</span></button>`}</div></li>`;
     }).join("")}</ul></section>`;
   });
 }
@@ -6571,6 +6591,7 @@ let fsBox = null;
 function renderFS() {
   const slot = BB.slot("cart"); if (!slot) return;
   if (!fsBox) { fsBox = document.createElement("div"); fsBox.className = "kt-fs"; slot.prepend(fsBox); }
+  if (BB.deSoon()) { fsBox.hidden = true; fsBox.innerHTML = ""; return; }/* DE orders closed: no "add for free delivery" picks */
   const tt = BB.totals(), gap = Math.round((BB.FREE - tt.s) * 100) / 100;
   if (!tt.n || gap <= 0) { fsBox.hidden = true; fsBox.innerHTML = ""; return; }
   const t = tx(), list = cartPicks(gap);
@@ -7977,6 +7998,7 @@ function catName(i){const c=BB.ix()[i].cats;return c.length&&C[c[0]]?C[c[0]][L()
 function fromPrice(i){const R=BB.ix()[i],d=D();if(!R.any)return R.min>0?d.out:d.np;return(R.diff?d.priceFrom+" ":"")+money(R.min)}
 function selHTML(i,j,fid){const p=P[i],Lx=p[L()],R=BB.ix()[i];return p.v.length>1?`<label class="bbl-var"><span class="sr">${esc(Lx.vl||D().variant)}: ${esc(Lx.n)}</span><span class="selw"><select data-sel="${i}" data-bbl-fid="${fid}">${p.v.map((v,k)=>optHTML(v,k,k===j,R.diff)).join("")}</select></span></label>`:""}
 function addHTML(i,j,fid){const p=P[i],v=p.v[j],st=BB.stockOf(v),d=D(),key=BB.keyOf(i,j),lab=`${d.add}: ${p[L()].n}${p.v.length>1?", "+BB.vlabel(v):""}`;
+  if(BB.deSoon())return BB.soonHTML("bbl-add");
   return st.ok?`<button type="button" class="btn btn-p bbl-add" data-add="${esc(key)}" data-bbl-fid="${fid}" aria-label="${esc(lab)}">${BB.ui("u-plus")}<span>${esc(d.add)}</span></button>`
     :`<button type="button" class="btn bbl-add na" disabled>${BB.ui("u-plus")}<span>${esc(d.add)}</span></button>`}
 function inCartHTML(i,j){const q=BB.cart().get(BB.keyOf(i,j))||0;return q?`<span class="bbl-inc">${BB.ui("u-check")}<span>${esc(D().inCart.replace("{n}",q))}</span></span>`:""}
