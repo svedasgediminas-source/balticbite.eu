@@ -205,7 +205,9 @@ VL_LINE = {'lt': 'Storis / stiprumas', 'de': 'Stärke / Tragkraft', 'en': 'Diame
            'pl': 'Średnica / wytrzymałość'}
 
 
-def phantom(length, colour):
+def phantom(length, colour, size=None):
+    """size = (PE numeris, skersmuo mm, apkrova kg) vieno varianto prekei: tada storis ir apkrova įrašomi į pavadinimą
+    (vieno varianto prekės varianto pavadinimas = prekės pavadinimas, todėl kitaip jie dingtų)."""
     col = {'multi': {'lt': 'daugiaspalvis', 'de': 'mehrfarbig', 'en': 'multicolour', 'ru': 'многоцветный', 'pl': 'wielokolorowa'},
            'green': {'lt': 'žalias', 'de': 'grün', 'en': 'green', 'ru': 'зелёный', 'pl': 'zielona'}}[colour]
     n = {'lt': 'Pintas valas Power Phantom Boat, %d m, %s' % (length, col['lt']),
@@ -213,6 +215,8 @@ def phantom(length, colour):
          'en': 'Power Phantom Boat braided line, %d m, %s' % (length, col['en']),
          'ru': 'Плетёный шнур Power Phantom Boat, %d м, %s' % (length, col['ru']),
          'pl': 'Plecionka Power Phantom Boat, %d m, %s' % (length, col['pl'])}
+    if size:
+        n = {l: n[l] + ', #%s (%s mm, %s kg)' % (size[0], dec(size[1], l), dec(size[2], l)) for l in LANGS}
     a = {'lt': '4 gijų PE pintas valas trofėjinei jūros ir gėlo vandens žūklei: vertikaliam džigingui šiaurės ir tropikų jūrose, '
                'velkiavimui ir džerkams. Tankus pynimas – didelė trūkimo apkrova ir apvalus skerspjūvis.',
          'de': '4-fach geflochtene PE-Schnur für kapitale Fische im Meer und im Süßwasser: Vertikal-Jigging in nördlichen und '
@@ -231,6 +235,8 @@ def phantom(length, colour):
     s = {'lt': ['4 gijų PE', '%d m' % length, col['lt']], 'de': ['4-fach PE', '%d m' % length, col['de']],
          'en': ['4-strand PE', '%d m' % length, col['en']], 'ru': ['4 жилы PE', '%d м' % length, col['ru']],
          'pl': ['4 sploty PE', '%d m' % length, col['pl']]}
+    if size:
+        s = {l: s[l][:2] + ['#%s, %s mm' % (size[0], dec(size[1], l)), '%s kg' % dec(size[2], l)] + s[l][2:] for l in LANGS}
     return blk(n, a, s, VL_LINE)
 
 
@@ -476,7 +482,7 @@ LT_PRODUCTS = {
     'lt-02286': (['BSTT300L'], [0, 6, SEA], 'i-rod', troll_reel('Troll Pro 300L', True, True), None),
     # valai
     'lt-02607': (['PPBTG150060', 'PPBTG150080'], [3, SEA], 'i-spool', phantom(1500, 'multi'), None),
-    'lt-02608': (['PPBTG30010'], [3, SEA], 'i-spool', phantom(300, 'green'), None),
+    'lt-02608': (['PPBTG30010'], [3, SEA], 'i-spool', phantom(300, 'green', ('10', '0.52', '54.8')), None),
     'lt-04619': (['F0K3_F71V001'], [3, 6, SEA], 'i-spool', toray('F71V', 200, '0.8', '5', 11), None),
     'lt-04620': (['F0K3_F71V002'], [3, 6, SEA], 'i-spool', toray('F71V', 200, '1', '6', 13), None),
     'lt-04621': (['F0K3_F71V003'], [3, 6, SEA], 'i-spool', toray('F71V', 200, '1.5', '7,5', 18), None),
