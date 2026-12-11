@@ -74,7 +74,11 @@ const css=`
 .nl-msg:empty{display:none}
 .nl-msg.err{font-weight:600}
 .nl-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
-@media (max-width:759px){.nl{grid-template-columns:1fr;padding:36px 0 32px}.nl-row{flex-direction:column}.nl-row .btn{width:100%}}
+.nl [hidden]{display:none!important}
+/* phone: e-mail, consent, then the button (the box is ticked before pressing, not after an error) */
+@media (max-width:759px){.nl{grid-template-columns:1fr;padding:36px 0 32px}
+  .nl-f{display:flex;flex-direction:column}.nl-row{display:contents}
+  .nl-row input{order:1}.nl-acc{order:2}.nl-row .btn{order:3;width:100%;margin-top:16px}.nl-msg{order:4}.nl-hp{order:5}}
 `;
 
 let root=null,form=null,done=false;
