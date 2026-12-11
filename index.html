@@ -1402,6 +1402,11 @@ html[data-motion="reduce"] *,html[data-motion="reduce"] *::before,html[data-moti
 .fc-pp b{font:600 20px/1 var(--fh);color:var(--ink);letter-spacing:.01em}
 .fc-pu{display:block;margin-top:3px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums}
 .fc-all{margin-top:26px;white-space:normal;text-align:left}
+/* "Šiandien kimba …": the shop cards in one row of five (3 on small laptops, 2 on phones like the catalogue) */
+.fc-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:40px 20px;padding-top:0}
+.fc-rule{margin-top:22px;max-width:780px;font-size:13.5px;line-height:1.5;color:var(--ink-3)}
+@media (max-width:1099px){.fc-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:759px){.fc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 12px}}
 
 @media (max-width:1099px){
   .fc-prods{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2608,15 +2613,16 @@ lt:{title:"BalticBite – žvejybos reikmenys",metaDesc:"BalticBite – žvejybo
     "Mokėjimo duomenys (jei apmoki internetu per Stripe): užsakymo numeris, Stripe mokėjimo sesijos ir mokėjimo identifikatoriai, apmokėjimo suma ir data, mokėjimo būsena, taip pat Stripe įvykių žurnalas (kad to paties įvykio nebūtų apdorota pakartotinai). Mokėjimo kortelės numerio mes negauname ir nesaugome – jį tvarko Stripe.",
     "Atsisakymo formos duomenys: užsakymo numeris, el. paštas, prekių kodai ir kiekiai (jei atsisakoma ne viso užsakymo), pastaba (nebūtina); išsiuntus formą – gavimo numeris ir laikas.",
     "Apsaugai nuo piktnaudžiavimo užsakymo ir atsisakymo formose bandymų skaičius ribojamas pagal IP adresą. Svetainė talpinama GitHub Pages (GitHub, Inc., JAV); GitHub savo serverių žurnaluose tvarko lankytojų IP adresus (žr. GitHub privatumo pareiškimą). Užsakymų programa veikia Cherry Servers serveryje (Lietuva); jo žiniatinklio serveris lankytojų žurnalų nerašo. Atsisakymo formų IP neįrašomas.",
-    "Prekių nuotraukos įkeliamos iš tiekėjo svetainės (luckytackle.eu): atidarius prekės puslapį tavo naršyklė kreipiasi į tiekėjo serverį, todėl tiekėjas gali matyti tavo IP adresą ir naršyklės duomenis."]],
+    "Prekių nuotraukos įkeliamos iš tiekėjo svetainės (luckytackle.eu): atidarius prekės puslapį tavo naršyklė kreipiasi į tiekėjo serverį, todėl tiekėjas gali matyti tavo IP adresą ir naršyklės duomenis.",
+    "Naujienlaiškio prenumeratos duomenys (tik jei užsiprenumeruoji): el. paštas, svetainės kalba ir rinka, prenumeratos būsena, sutikimo teksto versija, užsiprenumeravimo, patvirtinimo ir atsisakymo laikas ir kurie naujienlaiškiai tau išsiųsti. Vardo ir IP adreso prenumeratai nesaugome."]],
    ["3. Tikslai ir teisiniai pagrindai","lp",["Užsakymui priimti, apmokėjimui patikrinti, prekei išsiųsti ir apie siuntą pranešti – sutarties vykdymas (BDAR 6 str.).",
     "Sąskaitoms išrašyti ir apskaitai tvarkyti – teisinė prievolė (BDAR 6 str.).",
     "Atsisakymo pranešimui priimti ir vykdyti bei gavimo patvirtinimui išsiųsti – teisinė prievolė ir sutarties vykdymas (BDAR 6 str. 1 d. b ir c punktai).",
     "Apsauga nuo piktnaudžiavimo užsakymo ir atsisakymo formomis – mūsų teisėtas interesas.",
-    "Reklaminių el. laiškų nesiunčiame. Jei kada nors siųsime, tai bus tik su atskiru tavo sutikimu."]],
+    "Savaitiniam naujienlaiškiui „Kas kimba šį savaitgalį“ siųsti – tavo sutikimas (BDAR 6 str. 1 d. a punktas). Užsiprenumeravus išsiunčiame laišką su patvirtinimo nuoroda; naujienlaiškį siunčiame tik paspaudus ją (dvigubas patvirtinimas). Sutikimą gali bet kada atšaukti vienu paspaudimu – nuoroda „Atsisakyti“ yra kiekvieno laiško apačioje – arba parašęs mums; atšaukimas neturi įtakos iki tol vykusiam tvarkymui. Kitų reklaminių el. laiškų nesiunčiame."]],
    ["4. Kam perduodame duomenis","li",["Siuntų vežėjams – LP Express (AB „Lietuvos paštas“, Unisend), Omniva, DPD ir Venipak (paštomatų ir kurjerio paslaugos) – ir siuntų platformai SIA Swotzy (Latvija), per kurią kuriame siuntas: vardas, telefonas, adresas arba pasirinktas paštomatas, kad galėtų pristatyti prekę. El. pašto adresą kuriant siuntą įrašome į Swotzy siuntos formą, kad pirkėjas galėtų gauti siuntos pranešimus; tolesnį jo perdavimą vežėjams nustato Swotzy paslauga ir vežėjas.",
     "Serverio ir užsakymų programos paslaugų teikėjams: svetainė – GitHub Pages (GitHub, Inc., JAV); užsakymų programa – Cherry Servers (Lietuva).",
-    "El. laiškų siuntimo paslaugai (Brevo) – el. paštas, vardas ir laiško turinys.",
+    "El. laiškų siuntimo paslaugai (Brevo, Prancūzija) – el. paštas, vardas ir laiško turinys; naujienlaiškiui – prenumeratoriaus el. paštas ir laiško turinys. Brevo duomenis tvarko mūsų vardu ir pagal mūsų nurodymus (duomenų tvarkytojas).",
     "Mokėjimų priėmimo paslaugos teikėjas Stripe Payments Europe, Limited (Airija) – el. paštas, užsakymo numeris, suma, prekių pavadinimai. Mokėjimo duomenis (pvz., kortelės numerį) tiesiogiai Stripe mokėjimo puslapyje įveda pats pirkėjas. Stripe kai kuriais savo veiksmais gali būti savarankiškas duomenų valdytojas – žr. stripe.com/privacy.",
     "Tiekėjams – prekių duomenys ir užsakymo numeris. Kai tiekėjas siunčia prekę tiesiai tau, jam perduodame tik siuntai reikalingus duomenis: vardą, adresą arba paštomatą, telefoną (arba siuntos lipduką, kuriame jie nurodyti). Kitu atveju tavo vardas ir adresas tiekėjui neperduodami.",
     "Nuotraukų tiekėjui (luckytackle.eu) – IP adresas ir naršyklės duomenys, kai naršyklė kraunasi prekių nuotraukas."]],
@@ -2624,10 +2630,11 @@ lt:{title:"BalticBite – žvejybos reikmenys",metaDesc:"BalticBite – žvejybo
    ["6. Kiek laiko saugome duomenis","li",["Užsakymo duomenys: 10 metų.",
     "Atsisakymo formos duomenys: 3 metai.",
     "Sąskaitos ir apskaitos dokumentai: 10 metų.",
-    "Mokėjimo duomenys mūsų sistemoje – kaip užsakymo duomenys (10 metų). Stripe saugo jo tvarkomus duomenis pagal savo privatumo politiką (stripe.com/privacy)."]],
+    "Mokėjimo duomenys mūsų sistemoje – kaip užsakymo duomenys (10 metų). Stripe saugo jo tvarkomus duomenis pagal savo privatumo politiką (stripe.com/privacy).",
+    "Naujienlaiškio prenumerata: kol prenumeruoji. Nepatvirtinta prenumerata ištrinama po 30 dienų. Atsisakius prenumeratos, el. paštą ir sutikimo bei atsisakymo laiką saugome 3 metus – kaip įrodymą, kad sutikimą turėjome ir kad laiškų nebesiunčiame, – po to ištriname."]],
    ["7. Tavo teisės","p",["Turi teisę susipažinti su savo duomenimis, juos ištaisyti arba ištrinti, apriboti jų tvarkymą, gauti duomenis perkeliamu formatu, nesutikti, kad jie būtų tvarkomi, o jei tvarkymas grindžiamas sutikimu – jį atšaukti. Rašyk info@balticbite.eu. Atsakysime ne vėliau kaip per 1 mėnesį."]],
    ["8. Skundas","p",["Jei manai, kad tavo duomenys tvarkomi neteisėtai, gali skųstis Valstybinei duomenų apsaugos inspekcijai (VDAI): vdai.lrv.lt."]],
-   ["9. Ar duomenys privalomi?","p",["Vardas, el. paštas, telefonas ir pristatymo adresas reikalingi užsakymui priimti ir jį pristatyti. Be jų užsakymo priimti negalime. Pastaba neprivaloma. Atsisakymo formoje užsakymo numeris ir el. paštas reikalingi užsakymui rasti ir atsisakymui priimti; prekių kodai – jei atsisakoma ne viso užsakymo; pastaba neprivaloma. Jei apmoki internetu per Stripe, mokėjimo duomenys, kuriuos įvedi Stripe puslapyje, reikalingi mokėjimui atlikti; galima rinktis bankinį pavedimą."]],
+   ["9. Ar duomenys privalomi?","p",["Vardas, el. paštas, telefonas ir pristatymo adresas reikalingi užsakymui priimti ir jį pristatyti. Be jų užsakymo priimti negalime. Pastaba neprivaloma. Atsisakymo formoje užsakymo numeris ir el. paštas reikalingi užsakymui rasti ir atsisakymui priimti; prekių kodai – jei atsisakoma ne viso užsakymo; pastaba neprivaloma. Jei apmoki internetu per Stripe, mokėjimo duomenys, kuriuos įvedi Stripe puslapyje, reikalingi mokėjimui atlikti; galima rinktis bankinį pavedimą. Naujienlaiškiui reikia tik el. pašto adreso; prenumeruoti neprivaloma, ir nuo to nepriklauso, ar galėsi pirkti."]],
    ["10. Slapukai, naršyklės saugykla ir statistika","p",["Būtina naršyklės saugykla. Krepšelis, kalba ir rinka, mėgstamos prekės, neseniai peržiūrėtos prekės, pasirinkta vaizdo tema, tavo sprendimas dėl slapukų ir kiti tavo pasirinkti nustatymai saugomi tavo naršyklės vietinėje saugykloje (localStorage), o prekių palyginimas ir filtras „tik turimos prekės“ – sesijos saugykloje (sessionStorage), kuri išvaloma uždarius skirtuką. Joje yra tik prekių raktai ir nustatymai, ne asmens duomenys. Šie įrašai mums nesiunčiami – išskyrus užsakymą ar atsisakymo formą, kurią pateiki. Mokėjimo puslapį valdo Stripe; jo slapukus reglamentuoja Stripe slapukų politika (stripe.com/cookies-policy/legal).", "Anoniminė statistika be slapukų. Kai naršai svetainėje, mūsų serveris (Cherry Servers, Lietuva) skaičiuoja tik suvestinius skaičius: kurie puslapiai, kategorijos ir prekės peržiūrėti, kiek kartų prekės dėtos į krepšelį ir pateikta užsakymų, iš kurios svetainės ar reklamos kampanijos ateinama, įrenginio tipas (telefonas, planšetė, kompiuteris), kalba ir rinka, šalis ir miestas, nustatyti pagal IP adresą. IP adresas po to atmetamas ir nesaugomas. Slapukų tam nenaudojame ir atskirų lankytojų neatpažįstame. Teisinis pagrindas – mūsų teisėtas interesas tobulinti parduotuvę (BDAR 6 str. 1 d. f punktas).", "Meta Pixel – tik su tavo sutikimu. Jei paspaudi „Priimti visus“, svetainė įkelia Meta Pixel: Meta Platforms Ireland Ltd. (Airija) gauna duomenis apie peržiūrėtus puslapius ir veiksmus (prekės peržiūra, įdėjimas į krepšelį, užsakymo pradžia, užsakymas ir jo suma), tavo IP adresą ir naršyklės duomenis, o tavo naršyklėje įrašomas slapukas _fbp (saugomas iki 90 dienų; atėjus per reklamą – ir _fbc). Tai darome, kad galėtume matuoti reklamų veiksmingumą ir rodyti aktualesnes reklamas. Teisinis pagrindas – tavo sutikimas (BDAR 6 str. 1 d. a punktas). Už duomenų surinkimą ir perdavimą Meta esame bendri valdytojai su Meta; toliau duomenis Meta tvarko kaip savarankiškas valdytojas (facebook.com/privacy/policy). Meta duomenis gali perduoti į JAV pagal ES ir JAV duomenų apsaugos sistemą (EU–U.S. Data Privacy Framework). Paspaudus „Tik būtini“, Meta Pixel neįkeliamas. Sutikimą bet kada gali atšaukti: puslapio apačioje „Slapukų nustatymai“ → „Tik būtini“."],"ck"],
    ["11. Automatizuoti sprendimai","p",["Profiliavimo nevykdome ir sprendimų, turinčių teisinių pasekmių tau, vien automatizuotai nepriimame. Užsakymo ir atsisakymo formose IP adresas naudojamas tik bandymų skaičiui riboti."]]]},
   withdraw:{lab:"BalticBite",t:"Atsisakymo informacija",sec:[
@@ -2742,15 +2749,16 @@ de:{title:"BalticBite – Angelzubehör",metaDesc:"BalticBite – Angelzubehör 
     "Zahlungsdaten (bei Online-Zahlung über Stripe): Bestellnummer, Stripe-Sitzungs- und Zahlungskennungen, Zahlungsbetrag und Zahlungsdatum, Zahlungsstatus sowie ein Protokoll der Stripe-Ereignisse (damit dasselbe Ereignis nicht doppelt verarbeitet wird). Die Kartennummer erhalten und speichern wir nicht – sie wird von Stripe verarbeitet.",
     "Daten des Widerrufsformulars: Bestellnummer, E-Mail, Artikelnummern und Mengen (wenn nicht die ganze Bestellung widerrufen wird), Anmerkung (freiwillig); nach dem Absenden – Eingangsnummer und Zeitpunkt.",
     "Zum Schutz von Bestell- und Widerrufsformular vor Missbrauch wird die Zahl der Versuche je IP-Adresse begrenzt. Die Website wird über GitHub Pages (GitHub, Inc., USA) bereitgestellt; GitHub verarbeitet in seinen Server-Protokollen die IP-Adressen der Besucher (siehe Datenschutzerklärung von GitHub). Die Bestellsoftware läuft auf einem Server von Cherry Servers (Litauen); dessen Webserver schreibt keine Besucherprotokolle. Beim Widerrufsformular wird die IP-Adresse nicht gespeichert.",
-    "Produktfotos werden von der Website des Lieferanten (luckytackle.eu) geladen: Wenn du eine Produktseite öffnest, ruft dein Browser den Server des Lieferanten ab, daher kann der Lieferant deine IP-Adresse und Browserdaten sehen."]],
+    "Produktfotos werden von der Website des Lieferanten (luckytackle.eu) geladen: Wenn du eine Produktseite öffnest, ruft dein Browser den Server des Lieferanten ab, daher kann der Lieferant deine IP-Adresse und Browserdaten sehen.",
+    "Daten des Newsletter-Abonnements (nur wenn du dich anmeldest): E-Mail-Adresse, Sprache und Markt der Website, Status des Abonnements, Version des Einwilligungstextes, Zeitpunkt der Anmeldung, der Bestätigung und der Abmeldung sowie welche Newsletter dir geschickt wurden. Name und IP-Adresse speichern wir für das Abonnement nicht."]],
    ["3. Zwecke und Rechtsgrundlagen","lp",["Annahme und Abwicklung deiner Bestellung, Zahlungsprüfung, Versand und Information über die Sendung – Erfüllung des Vertrags (Art. 6 DSGVO).",
     "Ausstellung von Rechnungen und Buchführung – rechtliche Verpflichtung (Art. 6 DSGVO).",
     "Entgegennahme und Bearbeitung der Widerrufserklärung und Versand der Eingangsbestätigung – rechtliche Verpflichtung und Erfüllung des Vertrags (Art. 6 Abs. 1 Buchst. b und c DSGVO).",
     "Schutz von Bestell- und Widerrufsformular vor Missbrauch – berechtigtes Interesse.",
-    "Wir versenden keine Werbe-E-Mails. Sollte sich das ändern, geschieht das nur mit deiner gesonderten Einwilligung."]],
+    "Versand des wöchentlichen Newsletters „Was beißt am Wochenende“ – deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Nach der Anmeldung schicken wir eine E-Mail mit einem Bestätigungslink; den Newsletter senden wir erst, wenn du ihn angeklickt hast (Double-Opt-in). Du kannst die Einwilligung jederzeit mit einem Klick widerrufen – der Link „Abmelden“ steht unten in jeder E-Mail – oder uns schreiben; der Widerruf berührt nicht die bis dahin erfolgte Verarbeitung. Andere Werbe-E-Mails versenden wir nicht."]],
    ["4. Empfänger deiner Daten","li",["Paketdienste – LP Express (AB „Lietuvos paštas“, Unisend), Omniva, DPD und Venipak (Paketautomaten und Paketdienst nach Hause) – sowie die Versandplattform SIA Swotzy (Lettland), über die wir Sendungen anlegen: Name, Telefon, Anschrift oder gewählter Paketautomat, damit die Sendung zugestellt werden kann. Deine E-Mail-Adresse tragen wir beim Anlegen der Sendung in das Swotzy-Versandformular ein, damit du Sendungsbenachrichtigungen erhalten kannst; die weitere Weitergabe an den Paketdienst regeln der Dienst Swotzy und der Paketdienst.",
     "Anbieter von Server und Bestellsoftware: Website – GitHub Pages (GitHub, Inc., USA); Bestellsoftware – Cherry Servers (Litauen).",
-    "E-Mail-Versanddienst (Brevo) – E-Mail-Adresse, Name und Inhalt der E-Mail.",
+    "E-Mail-Versanddienst (Brevo, Frankreich) – E-Mail-Adresse, Name und Inhalt der E-Mail; beim Newsletter – E-Mail-Adresse des Abonnenten und Inhalt der E-Mail. Brevo verarbeitet die Daten in unserem Auftrag und nach unseren Weisungen (Auftragsverarbeiter).",
     "Zahlungsdienstleister Stripe Payments Europe, Limited (Irland) – E-Mail-Adresse, Bestellnummer, Betrag und Artikelbezeichnungen; Zahlungsdaten gibst du direkt auf der Zahlungsseite von Stripe ein. Stripe kann für einige eigene Vorgänge selbst Verantwortlicher sein – siehe stripe.com/privacy.",
     "Lieferanten – nur Artikeldaten und Bestellnummer. Wenn ein Lieferant die Ware direkt an dich versendet, erhält er nur die für die Sendung nötigen Daten: Name, Anschrift oder Paketautomat, Telefon (oder das Versandetikett, auf dem sie stehen). Andernfalls erhält ein Lieferant deinen Namen und deine Anschrift nicht.",
     "Fotolieferant (luckytackle.eu) – IP-Adresse und Browserdaten, wenn der Browser Produktfotos lädt."]],
@@ -2758,10 +2766,11 @@ de:{title:"BalticBite – Angelzubehör",metaDesc:"BalticBite – Angelzubehör 
    ["6. Speicherdauer","li",["Bestelldaten: 10 Jahre.",
     "Daten des Widerrufsformulars: 3 Jahre.",
     "Rechnungen und Buchhaltungsunterlagen: 10 Jahre.",
-    "Zahlungsdaten bei uns: wie Bestelldaten (10 Jahre). Stripe speichert die von ihm verarbeiteten Daten nach seiner Datenschutzerklärung (stripe.com/privacy)."]],
+    "Zahlungsdaten bei uns: wie Bestelldaten (10 Jahre). Stripe speichert die von ihm verarbeiteten Daten nach seiner Datenschutzerklärung (stripe.com/privacy).",
+    "Newsletter-Abonnement: solange du es beziehst. Nicht bestätigte Anmeldungen werden nach 30 Tagen gelöscht. Nach der Abmeldung speichern wir E-Mail-Adresse sowie Zeitpunkt der Einwilligung und der Abmeldung 3 Jahre lang als Nachweis, dass die Einwilligung vorlag und wir keine E-Mails mehr senden, und löschen sie danach."]],
    ["7. Deine Rechte","p",["Du hast das Recht auf Auskunft über deine Daten, auf Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit, du kannst der Verarbeitung widersprechen und – wenn die Verarbeitung auf Einwilligung beruht – deine Einwilligung widerrufen. Schreib an info@balticbite.eu. Wir antworten innerhalb eines Monats."]],
    ["8. Beschwerde","p",["Wenn du meinst, dass wir deine Daten unrechtmäßig verarbeiten, kannst du dich bei der litauischen Datenschutzbehörde VDAI beschweren: vdai.lrv.lt."]],
-   ["9. Sind die Daten erforderlich?","p",["Name, E-Mail, Telefon und Lieferanschrift brauchen wir, um die Bestellung anzunehmen und zu liefern. Ohne sie können wir keine Bestellung annehmen. Die Anmerkung ist freiwillig. Im Widerrufsformular brauchen wir Bestellnummer und E-Mail, um die Bestellung zu finden und den Widerruf entgegenzunehmen; Artikelnummern – wenn nicht die ganze Bestellung widerrufen wird; die Anmerkung ist freiwillig. Bei Online-Zahlung über Stripe sind die Zahlungsdaten, die du auf der Stripe-Seite eingibst, für die Zahlung erforderlich. Alternativ kannst du per Banküberweisung zahlen."]],
+   ["9. Sind die Daten erforderlich?","p",["Name, E-Mail, Telefon und Lieferanschrift brauchen wir, um die Bestellung anzunehmen und zu liefern. Ohne sie können wir keine Bestellung annehmen. Die Anmerkung ist freiwillig. Im Widerrufsformular brauchen wir Bestellnummer und E-Mail, um die Bestellung zu finden und den Widerruf entgegenzunehmen; Artikelnummern – wenn nicht die ganze Bestellung widerrufen wird; die Anmerkung ist freiwillig. Bei Online-Zahlung über Stripe sind die Zahlungsdaten, die du auf der Stripe-Seite eingibst, für die Zahlung erforderlich. Alternativ kannst du per Banküberweisung zahlen. Für den Newsletter brauchen wir nur die E-Mail-Adresse; das Abonnement ist freiwillig und keine Voraussetzung für einen Kauf."]],
    ["10. Cookies, Browserspeicher und Statistik","p",["Notwendiger Browserspeicher. Warenkorb, Sprache und Markt, Merkliste, zuletzt angesehene Artikel, gewähltes Erscheinungsbild, deine Cookie-Entscheidung und weitere von dir gewählte Einstellungen werden im lokalen Speicher deines Browsers (localStorage) gespeichert, der Produktvergleich und der Filter „nur verfügbar“ im Sitzungsspeicher (sessionStorage), der beim Schließen des Tabs gelöscht wird. Er enthält nur Artikelschlüssel und Einstellungen, keine personenbezogenen Daten. Nichts davon wird an uns übertragen – außer der Bestellung oder dem Widerrufsformular, die du absendest. Die Zahlungsseite betreibt Stripe; für deren Cookies gilt die Cookie-Richtlinie von Stripe (stripe.com/cookies-policy/legal).", "Anonyme Statistik ohne Cookies. Wenn du die Website besuchst, erfasst unser Server (Cherry Servers, Litauen) nur zusammengefasste Zahlen: welche Seiten, Kategorien und Artikel aufgerufen werden, wie oft Artikel in den Warenkorb gelegt und Bestellungen aufgegeben werden, von welcher Website oder Werbekampagne Besucher kommen, Gerätetyp (Smartphone, Tablet, Computer), Sprache und Markt sowie Land und Stadt, ermittelt aus der IP-Adresse. Die IP-Adresse wird danach verworfen und nicht gespeichert. Dafür werden keine Cookies verwendet und einzelne Besucher nicht wiedererkannt. Rechtsgrundlage: unser berechtigtes Interesse an der Verbesserung des Shops (Art. 6 Abs. 1 lit. f DSGVO).", "Meta Pixel – nur mit deiner Einwilligung. Wenn du auf „Alle akzeptieren“ klickst, lädt die Website das Meta Pixel: Meta Platforms Ireland Ltd. (Irland) erhält Daten über aufgerufene Seiten und Aktionen (Artikelansicht, Warenkorb, Beginn der Bestellung, Bestellung und deren Wert), deine IP-Adresse und Browserdaten, und in deinem Browser wird das Cookie _fbp gesetzt (Speicherdauer bis zu 90 Tage; kommst du über eine Anzeige, auch _fbc). So messen wir die Wirksamkeit unserer Werbung und zeigen relevantere Anzeigen. Rechtsgrundlage: deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Für die Erhebung und Übermittlung an Meta sind wir mit Meta gemeinsam verantwortlich; die weitere Verarbeitung erfolgt durch Meta als eigenständig Verantwortlicher (facebook.com/privacy/policy). Meta kann Daten auf Grundlage des EU-US Data Privacy Framework in die USA übermitteln. Klickst du auf „Nur notwendige“, wird das Meta Pixel nicht geladen. Du kannst deine Einwilligung jederzeit widerrufen: „Cookie-Einstellungen“ unten auf der Seite → „Nur notwendige“."],"ck"],
    ["11. Automatisierte Entscheidungen","p",["Wir betreiben kein Profiling und treffen keine Entscheidungen mit rechtlichen Folgen für dich allein auf automatisierter Grundlage. In den Bestell- und Widerrufsformularen wird die IP-Adresse nur verwendet, um die Zahl der Versuche zu begrenzen."]]]},
   withdraw:{lab:"BalticBite",t:"Informationen zum Widerruf",sec:[
@@ -2876,15 +2885,16 @@ en:{title:"BalticBite – fishing tackle",metaDesc:"BalticBite – fishing tackl
     "Payment data (if you pay online through Stripe): order number, Stripe session and payment identifiers, amount paid and payment date, payment status, and a log of Stripe events (so the same event is not processed twice). We do not receive or store your card number – Stripe handles it.",
     "Withdrawal form data: order number, email, product codes and quantities (if you withdraw from part of the order only), a note (optional); once the form is sent – the receipt number and time.",
     "To protect the order and withdrawal forms against abuse, the number of attempts is limited per IP address. The website is hosted on GitHub Pages (GitHub, Inc., USA); GitHub processes visitors' IP addresses in its server logs (see GitHub's privacy statement). The order software runs on a Cherry Servers server (Lithuania); its web server does not write visitor logs. The IP address is not stored for withdrawal forms.",
-    "Product photos are loaded from the supplier's website (luckytackle.eu): when you open a product page, your browser contacts the supplier's server, so the supplier may see your IP address and browser data."]],
+    "Product photos are loaded from the supplier's website (luckytackle.eu): when you open a product page, your browser contacts the supplier's server, so the supplier may see your IP address and browser data.",
+    "Newsletter subscription data (only if you subscribe): email address, language and market of the website, subscription status, version of the consent text, time of subscribing, confirming and unsubscribing, and which newsletters were sent to you. We do not store a name or an IP address for the subscription."]],
    ["3. Purposes and legal bases","lp",["To accept and process your order, check payment, ship it and inform you about the shipment – performance of a contract (GDPR Art. 6).",
     "To issue invoices and keep accounting records – legal obligation (GDPR Art. 6).",
     "To receive and act on a withdrawal notice and send the confirmation of receipt – legal obligation and performance of a contract (GDPR Art. 6(1)(b) and (c)).",
     "To protect the order and withdrawal forms against abuse – our legitimate interest.",
-    "We do not send marketing emails. If we ever do, it will only be with your separate consent."]],
+    "To send the weekly newsletter “What's biting this weekend” – your consent (GDPR Art. 6(1)(a)). After you subscribe we send an email with a confirmation link; the newsletter is sent only after you click it (double opt-in). You can withdraw your consent at any time with one click – the “Unsubscribe” link is at the bottom of every email – or by writing to us; withdrawal does not affect processing before it. We do not send other marketing emails."]],
    ["4. Who receives your data","li",["Carriers – LP Express (AB „Lietuvos paštas“, Unisend), Omniva, DPD and Venipak (parcel locker and courier services) – and the shipping platform SIA Swotzy (Latvia), through which we create shipments: name, phone, address or the chosen parcel locker, so that they can deliver the parcel. When creating the shipment we enter your email address in the Swotzy shipment form so that you can receive shipment notifications; any further passing on to the carrier is determined by the Swotzy service and the carrier.",
     "Providers of the server and order software: website – GitHub Pages (GitHub, Inc., USA); order software – Cherry Servers (Lithuania).",
-    "Email sending service (Brevo) – email address, name and the content of the email.",
+    "Email sending service (Brevo, France) – email address, name and the content of the email; for the newsletter – the subscriber's email address and the content of the email. Brevo processes the data on our behalf and on our instructions (processor).",
     "Payment processor Stripe Payments Europe, Limited (Ireland) – email address, order number, amount, product names; you enter payment details directly on Stripe's payment page. For some of its own activities Stripe may act as an independent controller – see stripe.com/privacy.",
     "Suppliers – product details and the order number. If a supplier sends the goods directly to you, we pass on only the data needed for the shipment: name, address or parcel locker, phone (or the shipping label showing them). Otherwise your name and address are not passed to a supplier.",
     "Photo supplier (luckytackle.eu) – IP address and browser data when the browser loads product photos."]],
@@ -2892,10 +2902,11 @@ en:{title:"BalticBite – fishing tackle",metaDesc:"BalticBite – fishing tackl
    ["6. How long we keep your data","li",["Order data: 10 years.",
     "Withdrawal form data: 3 years.",
     "Invoices and accounting documents: 10 years.",
-    "Payment data in our system: the same as order data (10 years). Stripe keeps the data it processes under its own privacy policy (stripe.com/privacy)."]],
+    "Payment data in our system: the same as order data (10 years). Stripe keeps the data it processes under its own privacy policy (stripe.com/privacy).",
+    "Newsletter subscription: as long as you are subscribed. Unconfirmed subscriptions are deleted after 30 days. After you unsubscribe we keep the email address and the time of consent and of unsubscribing for 3 years as proof that we had consent and no longer send emails, then delete them."]],
    ["7. Your rights","p",["You have the right to access your data, to have it corrected or erased, to restrict its processing, to receive it in a portable format, to object to processing and, where processing is based on consent, to withdraw consent. Write to info@balticbite.eu. We will reply within one month."]],
    ["8. Complaints","p",["If you believe your data is processed unlawfully, you may complain to the State Data Protection Inspectorate of Lithuania (VDAI): vdai.lrv.lt."]],
-   ["9. Are the data mandatory?","p",["Name, email, phone and delivery address are needed to accept and deliver your order. Without them we cannot accept an order. The note is optional. In the withdrawal form we need the order number and email to find the order and accept the withdrawal; product codes – if you withdraw from part of the order only; the note is optional. If you pay online through Stripe, the payment details you enter on the Stripe page are needed to make the payment. You can choose bank transfer instead."]],
+   ["9. Are the data mandatory?","p",["Name, email, phone and delivery address are needed to accept and deliver your order. Without them we cannot accept an order. The note is optional. In the withdrawal form we need the order number and email to find the order and accept the withdrawal; product codes – if you withdraw from part of the order only; the note is optional. If you pay online through Stripe, the payment details you enter on the Stripe page are needed to make the payment. You can choose bank transfer instead. For the newsletter we only need your email address; subscribing is optional and is not a condition for buying."]],
    ["10. Cookies, browser storage and statistics","p",["Necessary browser storage. Your basket, language and market, favourite products, recently viewed products, chosen display theme, your cookie choice and other settings you have chosen are kept in your browser's local storage (localStorage); product comparison and the “in stock only” filter are kept in session storage (sessionStorage), which is cleared when you close the tab. It holds only product keys and settings, not personal data. None of this is sent to us – except the order or the withdrawal form you submit. The payment page is run by Stripe; its cookies are governed by Stripe's cookie policy (stripe.com/cookies-policy/legal).", "Anonymous statistics without cookies. When you browse the site, our server (Cherry Servers, Lithuania) records aggregate counts only: which pages, categories and products are viewed, how often products are added to the basket and orders are placed, which website or ad campaign visitors come from, device type (phone, tablet, computer), language and market, and country and city derived from the IP address. The IP address is then discarded and not stored. No cookies are used for this and individual visitors are not recognised. Legal basis: our legitimate interest in improving the shop (Art. 6(1)(f) GDPR).", "Meta Pixel – only with your consent. If you click “Accept all”, the site loads the Meta Pixel: Meta Platforms Ireland Ltd. (Ireland) receives data on the pages viewed and actions taken (product view, add to basket, checkout started, order and its value), your IP address and browser data, and the cookie _fbp is set in your browser (kept for up to 90 days; when you arrive from an ad, also _fbc). We do this to measure how well our ads work and to show more relevant ads. Legal basis: your consent (Art. 6(1)(a) GDPR). For collecting the data and passing it to Meta we are joint controllers with Meta; Meta processes the data further as an independent controller (facebook.com/privacy/policy). Meta may transfer data to the USA under the EU–U.S. Data Privacy Framework. If you click “Necessary only”, the Meta Pixel is not loaded. You can withdraw your consent at any time: “Cookie settings” at the bottom of the page → “Necessary only”."],"ck"],
    ["11. Automated decisions","p",["We do not carry out profiling and do not make decisions that have legal effects for you solely by automated means. In the order and withdrawal forms, the IP address is used only to limit the number of attempts."]]]},
   withdraw:{lab:"BalticBite",t:"Withdrawal information",sec:[
@@ -3010,15 +3021,16 @@ ru:{title:"BalticBite – рыболовные снасти",metaDesc:"BalticBit
     "Платёжные данные (при онлайн-оплате через Stripe): номер заказа, идентификаторы сессии и платежа Stripe, сумма и дата оплаты, статус платежа, а также журнал событий Stripe (чтобы одно и то же событие не обрабатывалось повторно). Номер банковской карты мы не получаем и не храним – его обрабатывает Stripe.",
     "Данные формы отказа от договора: номер заказа, эл. почта, коды товаров и количество (если отказ касается не всего заказа), примечание (по желанию); после отправки формы – номер и время получения.",
     "Для защиты форм заказа и отказа от договора от злоупотреблений количество попыток ограничивается по IP-адресу. Сайт размещён на GitHub Pages (GitHub, Inc., США); GitHub обрабатывает IP-адреса посетителей в журналах своих серверов (см. заявление GitHub о конфиденциальности). Программа для заказов работает на сервере Cherry Servers (Литва); его веб-сервер не ведёт журналы посетителей. IP-адрес для форм отказа от договора не записывается.",
-    "Фотографии товаров загружаются с сайта поставщика (luckytackle.eu): при открытии страницы товара ваш браузер обращается к серверу поставщика, поэтому поставщик может видеть ваш IP-адрес и данные браузера."]],
+    "Фотографии товаров загружаются с сайта поставщика (luckytackle.eu): при открытии страницы товара ваш браузер обращается к серверу поставщика, поэтому поставщик может видеть ваш IP-адрес и данные браузера.",
+    "Данные подписки на рассылку (только если вы подписались): эл. почта, язык и рынок сайта, статус подписки, версия текста согласия, время подписки, подтверждения и отписки, а также какие выпуски рассылки вам отправлены. Имя и IP-адрес для подписки мы не храним."]],
    ["3. Цели и правовые основания","lp",["Приём заказа, проверка оплаты, отправка и информирование об отправке – исполнение договора (статья 6 Регламента ЕС 2016/679, BDAR).",
     "Выставление счетов и бухгалтерский учёт – юридическая обязанность (статья 6 BDAR).",
     "Приём и исполнение уведомления об отказе от договора и отправка подтверждения получения – юридическая обязанность и исполнение договора (статья 6 пункт 1 подпункты b и c BDAR).",
     "Защита форм заказа и отказа от договора от злоупотреблений – наш законный интерес.",
-    "Рекламные письма не отправляем. Если когда-либо будем, то только с вашего отдельного согласия."]],
+    "Отправка еженедельной рассылки «Что клюёт в эти выходные» – ваше согласие (пункт a части 1 статьи 6 Регламента ЕС 2016/679). После подписки мы отправляем письмо со ссылкой для подтверждения; рассылку отправляем только после нажатия на неё (двойное подтверждение). Согласие можно отозвать в любое время одним нажатием – ссылка «Отписаться» есть внизу каждого письма – или написав нам; отзыв не влияет на обработку до него. Других рекламных писем не отправляем."]],
    ["4. Кто получает ваши данные","li",["Перевозчики – LP Express (AB „Lietuvos paštas“, Unisend), Omniva, DPD и Venipak (почтоматы и курьер на дом) – и платформа отправлений SIA Swotzy (Латвия), через которую мы создаём отправления: имя, телефон, адрес или выбранный почтомат для доставки посылки. Адрес эл. почты мы вносим в форму отправления Swotzy при создании отправления, чтобы вы могли получать уведомления об отправлении; дальнейшую передачу перевозчику определяют сервис Swotzy и перевозчик.",
     "Поставщики сервера и программы для заказов: сайт – GitHub Pages (GitHub, Inc., США); программа для заказов – Cherry Servers (Литва).",
-    "Сервис отправки эл. писем (Brevo) – эл. почта, имя и содержание письма.",
+    "Сервис отправки эл. писем (Brevo, Франция) – эл. почта, имя и содержание письма; для рассылки – эл. почта подписчика и содержание письма. Brevo обрабатывает данные от нашего имени и по нашим указаниям (обработчик данных).",
     "Поставщик платёжных услуг Stripe Payments Europe, Limited (Ирландия) – эл. почта, номер заказа, сумма, названия товаров; платёжные данные вы вводите непосредственно на платёжной странице Stripe. В отдельных собственных операциях Stripe может выступать самостоятельным контролёром данных – см. stripe.com/privacy.",
     "Поставщики – данные о товарах и номер заказа. Если поставщик отправляет товар вам напрямую, мы передаём ему только данные, необходимые для отправления: имя, адрес или почтомат, телефон (или этикетку отправления, на которой они указаны). В остальных случаях имя и адрес поставщику не передаются.",
     "Поставщик фотографий (luckytackle.eu) – IP-адрес и данные браузера, когда браузер загружает фотографии товаров."]],
@@ -3026,10 +3038,11 @@ ru:{title:"BalticBite – рыболовные снасти",metaDesc:"BalticBit
    ["6. Сроки хранения","li",["Данные заказа: 10 лет.",
     "Данные формы отказа от договора: 3 года.",
     "Счета и бухгалтерские документы: 10 лет.",
-    "Платёжные данные в нашей системе: как данные заказа (10 лет). Stripe хранит обрабатываемые им данные в соответствии со своей политикой конфиденциальности (stripe.com/privacy)."]],
+    "Платёжные данные в нашей системе: как данные заказа (10 лет). Stripe хранит обрабатываемые им данные в соответствии со своей политикой конфиденциальности (stripe.com/privacy).",
+    "Подписка на рассылку: пока вы подписаны. Неподтверждённые подписки удаляются через 30 дней. После отписки эл. почту и время согласия и отписки храним 3 года как доказательство того, что согласие было и что письма больше не отправляются, затем удаляем."]],
    ["7. Ваши права","p",["Вы вправе получить доступ к своим данным, исправить или удалить их, ограничить обработку, получить данные в переносимом формате, возразить против обработки, а если обработка основана на согласии – отозвать согласие. Пишите на info@balticbite.eu. Ответим в течение одного месяца."]],
    ["8. Жалобы","p",["Если вы считаете, что ваши данные обрабатываются незаконно, можете подать жалобу в Государственную инспекцию по защите данных Литвы (VDAI): vdai.lrv.lt."]],
-   ["9. Обязательны ли данные?","p",["Имя, эл. почта, телефон и адрес доставки нужны, чтобы принять и доставить заказ. Без них заказ принять нельзя. Примечание – по желанию. В форме отказа от договора номер заказа и эл. почта нужны, чтобы найти заказ и принять отказ; коды товаров – если отказ касается не всего заказа; примечание – по желанию. При онлайн-оплате через Stripe платёжные данные, которые вы вводите на странице Stripe, нужны для оплаты. Можно выбрать оплату банковским переводом."]],
+   ["9. Обязательны ли данные?","p",["Имя, эл. почта, телефон и адрес доставки нужны, чтобы принять и доставить заказ. Без них заказ принять нельзя. Примечание – по желанию. В форме отказа от договора номер заказа и эл. почта нужны, чтобы найти заказ и принять отказ; коды товаров – если отказ касается не всего заказа; примечание – по желанию. При онлайн-оплате через Stripe платёжные данные, которые вы вводите на странице Stripe, нужны для оплаты. Можно выбрать оплату банковским переводом. Для рассылки нужен только адрес эл. почты; подписка необязательна, и от неё не зависит возможность покупки."]],
    ["10. Файлы cookie, хранилище браузера и статистика","p",["Необходимое хранилище браузера. Корзина, язык и рынок, избранные товары, недавно просмотренные товары, выбранная тема оформления, ваш выбор по cookie и другие выбранные вами настройки хранятся в локальном хранилище вашего браузера (localStorage), а сравнение товаров и фильтр «только в наличии» – в хранилище сеанса (sessionStorage), которое очищается при закрытии вкладки. В нём только ключи товаров и настройки, без персональных данных. Ничего из этого нам не передаётся – кроме заказа или формы отказа, которые вы отправляете. Платёжную страницу ведёт Stripe; его cookie регулируются политикой Stripe по cookie (stripe.com/cookies-policy/legal).", "Анонимная статистика без cookie. Когда вы просматриваете сайт, наш сервер (Cherry Servers, Литва) записывает только сводные числа: какие страницы, категории и товары просматривают, как часто товары добавляют в корзину и оформляют заказы, с какого сайта или рекламной кампании приходят посетители, тип устройства (телефон, планшет, компьютер), язык и рынок, а также страну и город, определённые по IP-адресу. После этого IP-адрес отбрасывается и не хранится. Cookie для этого не используются, отдельных посетителей мы не распознаём. Правовое основание – наш законный интерес в улучшении магазина (ст. 6(1)(f) GDPR).", "Meta Pixel – только с вашего согласия. Если вы нажмёте «Принять все», сайт загрузит Meta Pixel: Meta Platforms Ireland Ltd. (Ирландия) получит данные о просмотренных страницах и действиях (просмотр товара, добавление в корзину, начало оформления, заказ и его сумма), ваш IP-адрес и данные браузера, а в вашем браузере будет сохранён файл cookie _fbp (хранится до 90 дней; при переходе по рекламе – также _fbc). Это нужно, чтобы измерять эффективность рекламы и показывать более подходящую рекламу. Правовое основание – ваше согласие (ст. 6(1)(a) GDPR). За сбор данных и их передачу Meta мы отвечаем совместно с Meta; дальнейшую обработку Meta ведёт как самостоятельный контролёр (facebook.com/privacy/policy). Meta может передавать данные в США на основании EU–U.S. Data Privacy Framework. Если вы нажмёте «Только необходимые», Meta Pixel не загружается. Согласие можно отозвать в любое время: «Настройки cookie» внизу страницы → «Только необходимые»."],"ck"],
    ["11. Автоматизированные решения","p",["Профилирование мы не проводим и решения, имеющие для вас юридические последствия, исключительно автоматизированно не принимаем. В формах заказа и отказа от договора IP-адрес используется только для ограничения количества попыток."]]]},
   withdraw:{lab:"BalticBite",t:"Информация об отказе от договора",sec:[
@@ -3144,15 +3157,16 @@ pl:{title:"BalticBite – sprzęt wędkarski",metaDesc:"BalticBite – sprzęt w
     "Dane płatności (przy płatności online przez Stripe): numer zamówienia, identyfikatory sesji i płatności Stripe, kwota i data płatności, status płatności oraz dziennik zdarzeń Stripe (aby to samo zdarzenie nie było przetwarzane ponownie). Numeru karty nie otrzymujemy i nie przechowujemy – obsługuje go Stripe.",
     "Dane formularza odstąpienia od umowy: numer zamówienia, e-mail, kody produktów i ilości (jeśli odstępujesz od części zamówienia), uwaga (dobrowolna); po wysłaniu formularza – numer i czas potwierdzenia odbioru.",
     "Aby chronić formularze zamówienia i odstąpienia od umowy przed nadużyciami, liczba prób jest ograniczana według adresu IP. Strona jest hostowana w GitHub Pages (GitHub, Inc., USA); GitHub przetwarza adresy IP odwiedzających w logach swoich serwerów (zob. oświadczenie GitHub o prywatności). Aplikacja zamówień działa na serwerze Cherry Servers (Litwa); jego serwer WWW nie zapisuje logów odwiedzających. Adres IP formularzy odstąpienia od umowy nie jest zapisywany.",
-    "Zdjęcia produktów są ładowane ze strony dostawcy (luckytackle.eu): po otwarciu strony produktu Twoja przeglądarka łączy się z serwerem dostawcy, dlatego dostawca może widzieć Twój adres IP i dane przeglądarki."]],
+    "Zdjęcia produktów są ładowane ze strony dostawcy (luckytackle.eu): po otwarciu strony produktu Twoja przeglądarka łączy się z serwerem dostawcy, dlatego dostawca może widzieć Twój adres IP i dane przeglądarki.",
+    "Dane subskrypcji newslettera (tylko jeśli się zapiszesz): adres e-mail, język i rynek strony, status subskrypcji, wersja tekstu zgody, czas zapisu, potwierdzenia i wypisania oraz które wydania newslettera zostały Ci wysłane. Imienia ani adresu IP do subskrypcji nie przechowujemy."]],
    ["3. Cele i podstawy prawne","lp",["Przyjęcie i realizacja zamówienia, sprawdzenie płatności, wysyłka i informacja o przesyłce – wykonanie umowy (art. 6 RODO).",
     "Wystawianie faktur i prowadzenie ksiąg – obowiązek prawny (art. 6 RODO).",
     "Przyjęcie i realizacja oświadczenia o odstąpieniu od umowy oraz wysłanie potwierdzenia odbioru – obowiązek prawny i wykonanie umowy (art. 6 ust. 1 lit. b i c RODO).",
     "Ochrona formularzy zamówienia i odstąpienia od umowy przed nadużyciami – nasz prawnie uzasadniony interes.",
-    "Nie wysyłamy e-maili marketingowych. Jeśli kiedyś będziemy, to wyłącznie za Twoją odrębną zgodą."]],
+    "Wysyłka cotygodniowego newslettera „Co bierze w ten weekend” – Twoja zgoda (art. 6 ust. 1 lit. a RODO). Po zapisie wysyłamy e-mail z linkiem potwierdzającym; newsletter wysyłamy dopiero po jego kliknięciu (podwójna zgoda, double opt-in). Zgodę możesz wycofać w każdej chwili jednym kliknięciem – link „Wypisz się” jest na dole każdej wiadomości – lub pisząc do nas; wycofanie nie wpływa na przetwarzanie przed nim. Innych e-maili marketingowych nie wysyłamy."]],
    ["4. Kto otrzymuje dane","li",["Przewoźnicy – LP Express (AB „Lietuvos paštas“, Unisend), Omniva, DPD i Venipak (paczkomaty i kurier do domu) – oraz platforma wysyłkowa SIA Swotzy (Łotwa), przez którą tworzymy przesyłki: imię, telefon, adres lub wybrany paczkomat, aby mogli dostarczyć przesyłkę. Adres e-mail wpisujemy do formularza przesyłki Swotzy przy tworzeniu przesyłki, abyś mógł otrzymywać powiadomienia o przesyłce; dalsze przekazanie przewoźnikowi określają usługa Swotzy i przewoźnik.",
     "Dostawcy serwera i oprogramowania do zamówień: strona – GitHub Pages (GitHub, Inc., USA); aplikacja zamówień – Cherry Servers (Litwa).",
-    "Usługa wysyłki e-maili (Brevo) – adres e-mail, imię i treść wiadomości.",
+    "Usługa wysyłki e-maili (Brevo, Francja) – adres e-mail, imię i treść wiadomości; przy newsletterze – adres e-mail subskrybenta i treść wiadomości. Brevo przetwarza dane w naszym imieniu i na nasze polecenie (podmiot przetwarzający).",
     "Dostawca usług płatniczych Stripe Payments Europe, Limited (Irlandia) – adres e-mail, numer zamówienia, kwota, nazwy produktów; dane płatności wpisujesz bezpośrednio na stronie płatności Stripe. W niektórych swoich czynnościach Stripe może być samodzielnym administratorem danych – zob. stripe.com/privacy.",
     "Dostawcy – dane o towarach i numer zamówienia. Jeśli dostawca wysyła towar bezpośrednio do Ciebie, przekazujemy mu tylko dane potrzebne do przesyłki: imię, adres lub paczkomat, telefon (albo etykietę przesyłki, na której są wskazane). W pozostałych przypadkach imię i adres nie trafiają do dostawcy.",
     "Dostawca zdjęć (luckytackle.eu) – adres IP i dane przeglądarki, gdy przeglądarka ładuje zdjęcia produktów."]],
@@ -3160,10 +3174,11 @@ pl:{title:"BalticBite – sprzęt wędkarski",metaDesc:"BalticBite – sprzęt w
    ["6. Jak długo przechowujemy dane","li",["Dane zamówienia: 10 lat.",
     "Dane formularza odstąpienia od umowy: 3 lata.",
     "Faktury i dokumenty księgowe: 10 lat.",
-    "Dane płatności w naszym systemie: tak jak dane zamówienia (10 lat). Stripe przechowuje przetwarzane dane zgodnie z własną polityką prywatności (stripe.com/privacy)."]],
+    "Dane płatności w naszym systemie: tak jak dane zamówienia (10 lat). Stripe przechowuje przetwarzane dane zgodnie z własną polityką prywatności (stripe.com/privacy).",
+    "Subskrypcja newslettera: dopóki ją masz. Niepotwierdzone zapisy usuwamy po 30 dniach. Po wypisaniu się przechowujemy adres e-mail oraz czas zgody i wypisania przez 3 lata jako dowód, że zgoda była i że nie wysyłamy już wiadomości, a potem je usuwamy."]],
    ["7. Twoje prawa","p",["Masz prawo dostępu do swoich danych, ich sprostowania lub usunięcia, ograniczenia przetwarzania, przenoszenia danych, wniesienia sprzeciwu wobec przetwarzania, a jeśli przetwarzanie opiera się na zgodzie – jej cofnięcia. Napisz na info@balticbite.eu. Odpowiemy w ciągu jednego miesiąca."]],
    ["8. Skarga","p",["Jeśli uważasz, że Twoje dane są przetwarzane niezgodnie z prawem, możesz złożyć skargę do litewskiego Państwowego Inspektoratu Ochrony Danych (VDAI): vdai.lrv.lt."]],
-   ["9. Czy dane są obowiązkowe?","p",["Imię i nazwisko, e-mail, telefon oraz adres dostawy są potrzebne do przyjęcia i dostarczenia zamówienia. Bez nich nie możemy przyjąć zamówienia. Uwaga jest dobrowolna. W formularzu odstąpienia od umowy numer zamówienia i e-mail są potrzebne, aby znaleźć zamówienie i przyjąć odstąpienie; kody produktów – jeśli odstępujesz od części zamówienia; uwaga jest dobrowolna. Przy płatności online przez Stripe dane płatności, które wpisujesz na stronie Stripe, są potrzebne do dokonania płatności. Możesz wybrać przelew bankowy."]],
+   ["9. Czy dane są obowiązkowe?","p",["Imię i nazwisko, e-mail, telefon oraz adres dostawy są potrzebne do przyjęcia i dostarczenia zamówienia. Bez nich nie możemy przyjąć zamówienia. Uwaga jest dobrowolna. W formularzu odstąpienia od umowy numer zamówienia i e-mail są potrzebne, aby znaleźć zamówienie i przyjąć odstąpienie; kody produktów – jeśli odstępujesz od części zamówienia; uwaga jest dobrowolna. Przy płatności online przez Stripe dane płatności, które wpisujesz na stronie Stripe, są potrzebne do dokonania płatności. Możesz wybrać przelew bankowy. Do newslettera potrzebny jest tylko adres e-mail; zapis jest dobrowolny i nie jest warunkiem zakupu."]],
    ["10. Pliki cookie, pamięć przeglądarki i statystyki","p",["Niezbędna pamięć przeglądarki. Koszyk, język i rynek, ulubione produkty, ostatnio oglądane produkty, wybrany motyw wyglądu, Twoja decyzja dotycząca plików cookie i inne wybrane przez Ciebie ustawienia są przechowywane w lokalnej pamięci Twojej przeglądarki (localStorage), a porównanie produktów i filtr „tylko dostępne” – w pamięci sesji (sessionStorage), która jest czyszczona po zamknięciu karty. Zawiera tylko klucze produktów i ustawienia, bez danych osobowych. Nic z tego nie jest nam przesyłane – z wyjątkiem zamówienia lub formularza odstąpienia, które wysyłasz. Stronę płatności prowadzi Stripe; jego pliki cookie reguluje polityka Stripe dotycząca plików cookie (stripe.com/cookies-policy/legal).", "Anonimowe statystyki bez plików cookie. Gdy przeglądasz stronę, nasz serwer (Cherry Servers, Litwa) zapisuje tylko zbiorcze liczby: jakie strony, kategorie i produkty są oglądane, jak często produkty trafiają do koszyka i składane są zamówienia, z jakiej strony lub kampanii reklamowej przychodzą odwiedzający, typ urządzenia (telefon, tablet, komputer), język i rynek oraz kraj i miasto ustalone na podstawie adresu IP. Adres IP jest następnie odrzucany i nie jest przechowywany. Nie używamy do tego plików cookie i nie rozpoznajemy poszczególnych odwiedzających. Podstawa prawna: nasz prawnie uzasadniony interes w ulepszaniu sklepu (art. 6 ust. 1 lit. f RODO).", "Meta Pixel – tylko za Twoją zgodą. Jeśli klikniesz „Akceptuj wszystkie”, strona wczyta Meta Pixel: Meta Platforms Ireland Ltd. (Irlandia) otrzymuje dane o oglądanych stronach i działaniach (wyświetlenie produktu, dodanie do koszyka, rozpoczęcie zamówienia, zamówienie i jego wartość), Twój adres IP i dane przeglądarki, a w Twojej przeglądarce zapisywany jest plik cookie _fbp (przechowywany do 90 dni; po wejściu z reklamy – także _fbc). Robimy to, aby mierzyć skuteczność reklam i wyświetlać trafniejsze reklamy. Podstawa prawna: Twoja zgoda (art. 6 ust. 1 lit. a RODO). Za zbieranie danych i ich przekazanie Meta odpowiadamy wspólnie z Meta; dalsze przetwarzanie Meta prowadzi jako samodzielny administrator (facebook.com/privacy/policy). Meta może przekazywać dane do USA na podstawie EU–U.S. Data Privacy Framework. Po kliknięciu „Tylko niezbędne” Meta Pixel nie jest wczytywany. Zgodę możesz w każdej chwili wycofać: „Ustawienia plików cookie” na dole strony → „Tylko niezbędne”."],"ck"],
    ["11. Zautomatyzowane decyzje","p",["Nie prowadzimy profilowania i nie podejmujemy wyłącznie w sposób zautomatyzowany decyzji wywołujących wobec Ciebie skutki prawne. W formularzach zamówienia i odstąpienia od umowy adres IP jest wykorzystywany wyłącznie do ograniczania liczby prób."]]]},
   withdraw:{lab:"BalticBite",t:"Informacja o odstąpieniu od umowy",sec:[
@@ -4657,6 +4672,10 @@ window.BB={version:2,
   scope:(o,go)=>setScope(o,go),openAkc:(id,go)=>openAkc(id,go),scopeId:()=>st.scope?st.scope.id:null,unscope:()=>scopeOff(),
   listOrder:()=>st.res.list.map(o=>o.i),pdList:()=>seqIds(),safety:i=>safetyOf(i),variantCols:i=>vcols(i),
   goCatalog,refresh:()=>renderAll(),refreshProduct,renderCart,
+  /* a shop card (same markup and buttons as the catalogue) for module rows; cardsChanged() after inserting them (hearts …) */
+  card:i=>cardHTML(i),cardsChanged:()=>emit("cards"),
+  /* a module's suggested variant (e.g. hook size for the fish) unless the visitor already picked one; no re-render */
+  suggest:(i,j)=>{const m=st.sel[mk()];if(P[i]&&P[i].v[j]&&!m.has(i)&&stockOf(P[i].v[j]).ok)m.set(i,j)},
   on:(ev,fn)=>{(HANDLERS[ev]=HANDLERS[ev]||[]).push(fn)},
   slot:id=>document.getElementById("slot-"+id)
 };
@@ -5123,8 +5142,247 @@ const ASTRO=(function(){
   return{jdOf,msOf,sun,moon,gast,alt,sunAlt,moonAlt,moonHA,events,phase,phases,illum,h0moon,H0SUN,H0CIV};
 })();
 /*ASTRO_END*/
+/*MODEL_START*/
+/* the forecast model without DOM (the admin server's weekly newsletter uses a copy of ASTRO + MODEL + FISH:
+   balticbite-admin scripts/sync-fishcast.mjs; keep these blocks free of BB / window / document) */
+const H=36e5,DAY=864e5;
+/* orientation season factor by month (0..1) and water kind */
+const SEASON={
+  fresh:[.55,.55,.6,.7,.9,.9,.7,.7,.9,1,.8,.55],
+  coast:[.6,.6,.75,.9,.9,.75,.65,.7,.85,.95,.85,.65],
+  norway:[.5,.55,.75,.9,1,.95,.85,.85,.95,.8,.6,.5]
+};
+/* ---------- time zones (Intl.DateTimeFormat timeZone, DST-safe) ---------- */
+const TZF={};
+function euOff(ms,tz){const y=new Date(ms).getUTCFullYear(),ls=m=>{const d=new Date(Date.UTC(y,m+1,0,1));return d.getTime()-d.getUTCDay()*DAY};return((tz==="Europe/Vilnius"?2:1)+(ms>=ls(2)&&ms<ls(9)?1:0))*H}
+function parts(ms,tz){
+  let f=TZF[tz];
+  if(f===undefined){try{f=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"})}catch(e){f=null}TZF[tz]=f}
+  if(f){try{const o={};f.formatToParts(new Date(ms)).forEach(p=>{if(p.type!=="literal")o[p.type]=+p.value});if(o.hour===24)o.hour=0;if(o.year)return o}catch(e){}}
+  const d=new Date(ms+euOff(ms,tz));return{year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate(),hour:d.getUTCHours(),minute:d.getUTCMinutes(),second:d.getUTCSeconds()};
+}
+function tzOff(ms,tz){const o=parts(ms,tz);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ms/1000)*1000}
+function midnight(y,m,d,tz){const g=Date.UTC(y,m-1,d);let x=g-tzOff(g,tz);x=g-tzOff(x,tz);return x}
+/* ---------- forecast model ---------- */
+const AS=ASTRO;
+const ovl=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
+function makeDay(loc,a,b,ev,ph){
+  const lat=loc.lat,lon=loc.lon,inD=x=>x>=a&&x<b,inW=(x,m)=>x>=a-m&&x<b+m,mid=(a+b)/2;
+  const sr=ev.sr.find(inD),ss=ev.ss.find(inD),cd=ev.cd.find(inD),ck=ev.ck.find(inD);
+  let polar="";if(sr==null&&ss==null)polar=AS.sunAlt(mid,lat,lon)>AS.H0SUN?"day":"night";
+  const mr=ev.mr.filter(inD),ms=ev.ms.filter(inD),per=[];
+  ev.up.forEach(x=>{if(inW(x,H))per.push({k:"mj",e:"up",c:x,a:x-H,b:x+H})});
+  ev.lo.forEach(x=>{if(inW(x,H))per.push({k:"mj",e:"lo",c:x,a:x-H,b:x+H})});
+  ev.mr.forEach(x=>{if(inW(x,H/2))per.push({k:"mn",e:"mr",c:x,a:x-H/2,b:x+H/2})});
+  ev.ms.forEach(x=>{if(inW(x,H/2))per.push({k:"mn",e:"ms",c:x,a:x-H/2,b:x+H/2})});
+  let note="";
+  if(!mr.length&&!ms.length){
+    /* the Moon stays up (or down) all day: minor periods midway between the transits */
+    note=AS.moonAlt(mid,lat,lon)>0?"up":"down";
+    const tr=ev.up.concat(ev.lo).sort((x,y)=>x-y);
+    for(let i=1;i<tr.length;i++){const c=(tr[i-1]+tr[i])/2;if(inW(c,H/2))per.push({k:"mn",e:"mid",c,a:c-H/2,b:c+H/2})}
+  }else if(!mr.length)note="noRise";else if(!ms.length)note="noSet";
+  per.sort((x,y)=>x.c-y.c);
+  const own=per.filter(p=>inD(p.a));
+  /* dawn/dusk windows: sunrise/sunset ±1 h (civil dawn/dusk in polar night) */
+  const tw=[];
+  if(sr!=null)tw.push([sr-H,sr+H]);if(ss!=null)tw.push([ss-H,ss+H]);
+  if(!tw.length){if(cd!=null)tw.push([cd-H,cd+H]);if(ck!=null)tw.push([ck-H,ck+H])}
+  let la=cd!=null?cd:(AS.sunAlt(a,lat,lon)>AS.H0CIV?a:null),lb=ck!=null?ck:(AS.sunAlt(b-1,lat,lon)>AS.H0CIV?b:null);
+  if(la!=null&&lb!=null&&lb<la){la=a;lb=b}
+  own.forEach(p=>{
+    const len=p.b-p.a;let o=0;tw.forEach(w=>{o+=ovl(p.a,p.b,w[0],w[1])});
+    p.ov=Math.min(1,o/len);p.light=la!=null&&lb!=null?ovl(p.a,p.b,la,lb)/len:0;
+    p.score=(p.k==="mj"?1:.6)+p.ov+.35*p.light;
+  });
+  let best=null;own.forEach(p=>{if(!best||p.score>best.score+1e-9)best=p});
+  const w=own.map(p=>(p.k==="mj"?1:.7)*p.ov).sort((x,y)=>y-x);
+  const O=Math.min(1,(w[0]||0)+.5*(w[1]||0));
+  /* moon phase: name, illumination, nearest new/full moon */
+  const prin=ph.find(p=>inD(p.t)),il=AS.illum(mid);
+  const pi=prin?prin.q*2:(il.elong<90?1:il.elong<180?3:il.elong<270?5:7);
+  let near=null;ph.forEach(p=>{if((p.q===0||p.q===2)&&(!near||Math.abs(p.t-mid)<Math.abs(near.t-mid)))near=p});
+  const dd=(near.t-mid)/DAY,P=Math.max(0,1-Math.abs(dd)/6);
+  const o=parts(mid,loc.tz),Sx=SEASON[loc.kind][o.month-1];
+  const idx=Math.max(1,Math.min(5,Math.round(1+4*(.5*P+.3*O+.2*Sx))));
+  /* timeline: sky state and moon-up segments */
+  const segs=(pts,state)=>{const xs=[a].concat(pts.filter(inD).sort((x,y)=>x-y),[b]),out=[];for(let i=1;i<xs.length;i++){if(xs[i]-xs[i-1]<1)continue;const s=state((xs[i-1]+xs[i])/2),l=out[out.length-1];if(l&&l[2]===s)l[1]=xs[i];else out.push([xs[i-1],xs[i],s])}return out};
+  const sky=segs(ev.sr.concat(ev.ss,ev.cd,ev.ck),x=>{const h=AS.sunAlt(x,lat,lon);return h>=AS.H0SUN?"d":h>=AS.H0CIV?"t":"n"});
+  const mup=segs(ev.mr.concat(ev.ms),x=>AS.moonAlt(x,lat,lon)>0?"u":"").filter(s=>s[2]);
+  return{a,b,mid,sr,ss,cd,ck,polar,mr,ms,up:ev.up.filter(inD),lo:ev.lo.filter(inD),per:per.filter(p=>p.b>a&&p.a<b),own,best,note,
+    P,O,S:Sx,idx,ph:{i:pi,k:il.k,wax:il.waxing,near:{q:near.q,dd,on:inD(near.t)}},sky,mup};
+}
+/* the 7 days from the local date of `now` (the section's table): same event window and phase range for every caller */
+function week(loc,now,N){
+  const o=parts(now,loc.tz),B=[];for(let k=0;k<=N;k++)B.push(midnight(o.year,o.month,o.day+k,loc.tz));
+  const ev=AS.events(B[0]-14*H,B[N]+14*H,loc.lat,loc.lon),ph=AS.phases(B[0]-20*DAY,B[N]+30*DAY),days=[];
+  for(let k=0;k<N;k++)days.push(makeDay(loc,B[k],B[k+1],ev,ph));
+  return{days,ph};
+}
+/*MODEL_END*/
+/*FISH_START*/
+/* "Šiandien kimba …": which fish to suggest with the forecast and which products suit it. Pure data + functions (no DOM);
+   the admin server's weekly newsletter uses a copy of this block (see MODEL_START).
+   The rule, stated honestly: the bite index (Moon and Sun, 1–5) is the same for every fish – it says how good the day is, not
+   which fish bites. The fish comes from the calendar: month + water kind of the place (+ country: ice fishing is suggested in
+   Lithuania only), i.e. the species that is the usual main target in such water at that time of year. Not based on catches or
+   sales; closed seasons are not checked (the text asks anglers to check the rules). Products: rules on the diacritics-free
+   Lithuanian name (+ weight / length / line Ø of the in-stock variant), at most 5, one per model, only in stock. */
+const FISHCAST=(function(){
+  const norm=s=>String(s==null?"":s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+  /* month 1–12 → fish; "coast" = Baltic coast, harbours and lagoons (spring herring run, autumn zander in the lagoon) */
+  const BY_MONTH={
+    fresh:[null,"esery","esery","esery","kuoja","karsis","karsis","karpis","karpis","esery","lydeka","lydeka","esery"],
+    coast:[null,"esery","esery","esery","strimele","strimele","karsis","karsis","karsis","esery","starkis","starkis","esery"],
+    norway:[null,"menke","menke","menke","menke","menke","skumbre","skumbre","skumbre","menke","menke","menke","menke"]
+  };
+  const METHOD={esery:"spin",lydeka:"spin",starkis:"spin",karsis:"feeder",kuoja:"float",karpis:"carp",menke:"sea",skumbre:"sea",strimele:"sea"};
+  const ICE=[12,1,2,3];
+  /* {f: fish, m: method, id: "fish-method"} for a place ({kind, c}) and a month 1–12 */
+  function fishOf(loc,month){
+    const f=(BY_MONTH[loc.kind]||BY_MONTH.fresh)[month];
+    const m=f==="esery"&&loc.c==="lt"&&ICE.indexOf(month)>=0?"ice":METHOD[f];
+    return{f,m,id:f+"-"+m};
+  }
+  /* product rules, in order of importance; n = how many products a rule may add. inc/exc: regex on the diacritics-free LT
+     name; cats: catalogue categories; g / mm / nr: allowed range of the variant (or name) weight in g / length or line Ø in
+     mm / hook size, pg / pmm / pnr: the preferred value (closest first). cat: the category of the "all products" button. */
+  const RULES={
+    "esery-ice":{cat:8,r:[{inc:"balansyr",n:1},{inc:"vertikali blizge|blizge vertikali",exc:"starkin|sudach",g:[1.5,6],mm:[30,55],pg:4,n:3},{inc:"^zieminis valas",mm:[.12,.16],pmm:.14,n:1}]},
+    "esery-spin":{cat:6,r:[{inc:"^vobleris",exc:"jurin",mm:[30,55],g:[2,6],pg:3,n:2},{inc:"^blizge ",exc:"vertikal|starkin|jurin",g:[3,8],pg:5,n:2},{inc:"^silikoninis masalas",mm:[40,65],pmm:50,n:1}]},
+    "lydeka-spin":{cat:6,r:[{inc:"^vobleris",mm:[90,140],pmm:110,n:2},{inc:"^blizge ",exc:"vertikal|starkin",g:[14,30],pg:18,n:1},{inc:"^silikoninis masalas|^vib masalas",mm:[90,150],pmm:110,n:1},{inc:"titaninis pavadelis|volframiniai pavadeliai|volframo ir titano",cats:[4,6],n:1}]},
+    "starkis-spin":{cat:6,r:[{inc:"^silikoninis masalas|^vib masalas",mm:[70,110],pmm:90,n:2},{inc:"starkine",exc:"vertikal",n:1},{inc:"jig-rig svarelis",g:[8,14],pg:12,n:1},{inc:"^stingeris",n:1}]},
+    "karsis-feeder":{cat:1,r:[{inc:"seryk",exc:"method|ziemine|tolimojo|spyruoklin|formel|sparnel|vamzdel|pradiniam|ø",cats:[1],g:[40,80],pg:60,n:1},{inc:"^jaukas.*kars",n:1},{inc:"suristi .*kabliukai",nr:[10,14],pnr:12,n:1},{inc:"kukuruzai marlin",n:1},{inc:"^aromatas.*kars",n:1}]},
+    "kuoja-float":{cat:2,r:[{inc:"^plude ",exc:"samams|ziemine|lydekine|vandeniu|deklas|led",cats:[2],g:[1,3],pg:2,n:2},{inc:"^jaukas.*kuoj",n:1},{inc:"suristi .*kabliukai",nr:[14,18],pnr:16,n:1},{inc:"puffi",n:1}]},
+    "karpis-carp":{cat:1,r:[{inc:"method (feeder |flat )?seryk",exc:"tolimiems|formel|rinkinys",n:1},{inc:"pop-up",exc:"kabliuk",n:1},{inc:"^jaukas.*karp",n:1},{inc:"pinti pavadeliai su masalo",n:1},{inc:"vafteri",n:1}]},
+    "menke-sea":{cat:7,r:[{inc:"^pilkeris",exc:"kalmar",g:[150,400],pg:250,n:2},{inc:"sistemele menkems",n:1},{inc:"pilkeris su kalmaru",n:1}]},
+    "skumbre-sea":{cat:7,r:[{inc:"sistemele skumbrems",n:1},{inc:"^pilkeris",exc:"kalmar",g:[30,100],pg:60,n:2}]},
+    "strimele-sea":{cat:7,r:[{inc:"sistemele skumbrems",n:1},{inc:"^pilkeris",exc:"kalmar",g:[20,60],pg:30,n:1}]}
+  };
+  const num=x=>+String(x).replace(",",".");
+  /* [low, high] in g or mm found in a text ("4,2g", "250–400 g", "0,16mm", "3cm", "3 inches"), or null */
+  function meas(kind,t){
+    let m;
+    if(kind==="g"){m=/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*(?:g|gr)(?![a-z])/.exec(t);return m?[num(m[1]),num(m[2]||m[1])]:null}
+    if(kind==="nr"){m=/\bnr\.?\s*(\d+)(\/0)?/.exec(t);return m&&!m[2]?[+m[1],+m[1]]:null}
+    if((m=/(\d+(?:[.,]\d+)?)(?:\s*[–-]\s*(\d+(?:[.,]\d+)?))?\s*mm(?![a-z])/.exec(t)))return[num(m[1]),num(m[2]||m[1])];
+    if((m=/(\d+(?:[.,]\d+)?)\s*cm(?![a-z])/.exec(t)))return[num(m[1])*10,num(m[1])*10];
+    if((m=/(\d+(?:[.,]\d+)?)\s*(?:inch|")/.exec(t)))return[num(m[1])*25.4,num(m[1])*25.4];
+    return null;
+  }
+  /* stock as the shop shows it: price set; "out" / "soon:…" not sellable; "lt" = LT shop only */
+  const inStock=(v,mk)=>(+v[3]>0||+v[4]>0)&&v[5]!=="out"&&String(v[5]||"").indexOf("soon:")!==0&&!(v[5]==="lt"&&mk==="de");
+  /* one product per model: the name before its first comma / bracket / number, without the words every spoon shares */
+  const model=n=>n.split(/[,(]|\d/)[0].replace(/\b(vertikali|blizge)\b/g,"").replace(/[^a-z]+/g,"");
+  /* P: catalogue products ({k, c, r, lt:{n}, v:[[code, label, labelDE, priceLT, priceDE, stock]]}); → [{i, j}] (product, variant) */
+  function pick(P,id,mk,max){
+    const R=RULES[id],out=[];if(!R)return out;
+    const usedK=new Set(),usedM=new Set();max=max||5;
+    for(const r of R.r){
+      const inc=new RegExp(r.inc),exc=r.exc?new RegExp(r.exc):null,c=[];
+      P.forEach((p,i)=>{
+        if(usedK.has(p.k)||!p.lt||!Array.isArray(p.v))return;
+        const n=norm(p.lt.n);if(!inc.test(n)||(exc&&exc.test(n)))return;
+        if(r.cats&&!(p.c||[]).some(x=>r.cats.indexOf(x)>=0))return;
+        let bj=-1,bd=Infinity;
+        p.v.forEach((v,j)=>{
+          if(!inStock(v,mk))return;
+          const lab=norm(v[1]);let d=0;
+          for(const kind of ["g","mm","nr"]){
+            if(!r[kind])continue;
+            const x=meas(kind,lab)||meas(kind,n);if(!x||x[0]>r[kind][1]||x[1]<r[kind][0]){d=Infinity;break}
+            const pr=r["p"+kind];if(pr!=null)d+=Math.max(0,x[0]-pr,pr-x[1])/pr;
+          }
+          if(d<bd){bd=d;bj=j}
+        });
+        if(bj>=0)c.push({i,j:bj,d:bd,r:+p.r||2,m:model(n)});
+      });
+      c.sort((a,b)=>a.d-b.d||a.r-b.r||a.i-b.i);
+      let k=0;
+      for(const x of c){if(k>=r.n||out.length>=max)break;if(usedM.has(x.m))continue;usedM.add(x.m);usedK.add(P[x.i].k);out.push({i:x.i,j:x.j});k++}
+    }
+    return out;
+  }
+  /* texts: fish (headline form), headline (good day / weak day), why this fish and gear, the rule, count of products */
+  const TX={
+    lt:{fish:{esery:"ešeriai",lydeka:"lydekos",starkis:"starkiai",karsis:"karšiai",kuoja:"kuojos",karpis:"karpiai",menke:"menkės",skumbre:"skumbrės",strimele:"strimelės"},
+      good:"Šiandien kimba {f}",weak:"Šiandien {f} kimba vangiau",
+      n:n=>n===1?"tinkamiausia prekė":n+" tinkamiausios prekės",
+      rule:"Žuvį parenkame pagal metų laiką ir vandenį (ne pagal pardavimus), kibimo indeksą – pagal Mėnulį ir Saulę. Prieš žūklę pasitikrink galiojančius draudimus.",
+      why:{"esery-ice":"Žiemą ežeruose ir mariose aktyviausi ešeriai. Poledinei žūklei tinka balansyrai ir mažos (3–6 g) vertikalios blizgės. Ant ledo eik tik tada, kai jis tvirtas.",
+        "esery-spin":"Ešeriai dabar gerai kimba ant mažų masalų: nedidelių vobleriukų, blizgių ir 4–6 cm silikoninių masalų.",
+        "lydeka-spin":"Rudenį lydekos aktyviai maitinasi prieš žiemą – metas stambesniems vobleriams, blizgėms ir silikoniniams masalams. Pavadėlis nuo dantų būtinas.",
+        "starkis-spin":"Rudenį mariose kimba starkiai – geriausiai ant 7–11 cm silikoninių masalų su jig galvele arba jig-rig svareliu.",
+        "karsis-feeder":"Vasarą šiltame vandenyje kimba karšiai – feeder žūklei reikia šėryklėlės, jauko ir surištų kabliukų.",
+        "kuoja-float":"Pavasarį pirmosios suaktyvėja kuojos – plūdinei žūklei tinka lengvos 1–3 g plūdės, smulkūs kabliukai ir jaukas.",
+        "karpis-carp":"Vidurvasarį šiltame vandenyje kimba karpiai – Method feeder šėrykla, pop-up masalai ir jaukas.",
+        "menke-sea":"Norvegijos jūroje menkės kimba ištisus metus – pilkeriai 150–400 g ir menkių sistemėlės.",
+        "skumbre-sea":"Vasarą prie Norvegijos krantų atplaukia skumbrės – sistemėlės ir lengvi pilkeriai.",
+        "strimele-sea":"Pavasarį prie kranto ir į uostus atplaukia strimelės (silkės) – sistemėlė su keliais kabliukais ir lengvas pilkeris."}},
+    de:{fish:{esery:"Barsche",lydeka:"Hechte",starkis:"Zander",karsis:"Brassen",kuoja:"Rotaugen",karpis:"Karpfen",menke:"Dorsche",skumbre:"Makrelen",strimele:"Heringe"},
+      good:"Heute beißen {f}",weak:"Heute beißen {f} eher zögerlich",
+      n:n=>n===1?"der passendste Artikel":"die "+n+" passendsten Artikel",
+      rule:"Den Fisch wählen wir nach Jahreszeit und Gewässer (nicht nach Verkaufszahlen), den Beißindex nach Mond und Sonne. Schonzeiten bitte vor dem Angeln prüfen.",
+      why:{"esery-ice":"Im Winter sind Barsche in Seen und im Haff am aktivsten. Zum Eisangeln passen Balance-Jigs und kleine Eisblinker (3–6 g). Aufs Eis nur, wenn es sicher trägt.",
+        "esery-spin":"Barsche beißen jetzt gut auf kleine Köder: kleine Wobbler, Blinker und Gummiköder mit 4–6 cm.",
+        "lydeka-spin":"Im Herbst fressen sich Hechte für den Winter satt – Zeit für größere Wobbler, Blinker und Gummiköder. Ein bissfestes Vorfach ist Pflicht.",
+        "starkis-spin":"Im Herbst beißen im Haff die Zander – am besten auf Gummiköder mit 7–11 cm am Jigkopf oder am Jig-Rig.",
+        "karsis-feeder":"Im Sommer beißen Brassen im warmen Wasser – fürs Feederangeln braucht es Futterkorb, Futter und gebundene Haken.",
+        "kuoja-float":"Im Frühjahr werden Rotaugen als Erste aktiv – zum Posenangeln passen leichte Posen (1–3 g), kleine Haken und Futter.",
+        "karpis-carp":"Im Hochsommer beißen Karpfen im warmen Wasser – Method-Feeder-Korb, Pop-ups und Futter.",
+        "menke-sea":"Im norwegischen Meer beißen Dorsche das ganze Jahr – Pilker mit 150–400 g und Dorschsysteme.",
+        "skumbre-sea":"Im Sommer ziehen Makrelen an die norwegische Küste – Paternoster und leichte Pilker.",
+        "strimele-sea":"Im Frühjahr ziehen Heringe an die Küste und in die Häfen – Heringsvorfach mit mehreren Haken und ein leichter Pilker."}},
+    en:{fish:{esery:"perch",lydeka:"pike",starkis:"zander",karsis:"bream",kuoja:"roach",karpis:"carp",menke:"cod",skumbre:"mackerel",strimele:"herring"},
+      good:"{F} are biting today",weak:"{F} are biting slowly today",
+      n:n=>n===1?"the best-suited product":"the "+n+" best-suited products",
+      rule:"The fish is picked by season and type of water (not by sales); the bite index comes from the Moon and Sun. Check the closed seasons before you go.",
+      why:{"esery-ice":"In winter perch are the most active fish in lakes and the lagoon. For ice fishing, use balance jigs and small vertical spoons (3–6 g). Only go onto the ice when it is safe.",
+        "esery-spin":"Perch now take small lures well: small crankbaits, spoons and 4–6 cm soft baits.",
+        "lydeka-spin":"In autumn pike feed hard before winter – time for bigger crankbaits, spoons and soft baits. A bite-proof leader is a must.",
+        "starkis-spin":"In autumn zander bite in the lagoon – best on 7–11 cm soft baits on a jig head or a jig rig.",
+        "karsis-feeder":"In summer bream bite in the warm water – for feeder fishing you need a feeder, groundbait and tied hooks.",
+        "kuoja-float":"In spring roach are the first to wake up – for float fishing use light 1–3 g floats, small hooks and groundbait.",
+        "karpis-carp":"In high summer carp bite in the warm water – method feeder, pop-ups and groundbait.",
+        "menke-sea":"In Norwegian waters cod bite all year round – 150–400 g pirks and cod rigs.",
+        "skumbre-sea":"In summer mackerel come close to the Norwegian coast – rigs and light pirks.",
+        "strimele-sea":"In spring herring come to the coast and into the harbours – a multi-hook rig and a light pirk."}},
+    ru:{fish:{esery:"окунь",lydeka:"щука",starkis:"судак",karsis:"лещ",kuoja:"плотва",karpis:"карп",menke:"треска",skumbre:"скумбрия",strimele:"салака"},
+      good:"Сегодня клюёт {f}",weak:"Сегодня {f} клюёт вяло",
+      n:n=>n===1?"самый подходящий товар":n+(n<5?" самых подходящих товара":" самых подходящих товаров"),
+      rule:"Рыбу подбираем по сезону и типу водоёма (а не по продажам), индекс клёва – по Луне и Солнцу. Перед рыбалкой проверьте действующие запреты.",
+      why:{"esery-ice":"Зимой в озёрах и заливе активнее всего окунь. Для подлёдной ловли подходят балансиры и небольшие вертикальные блёсны (3–6 г). Выходите на лёд, только когда он крепкий.",
+        "esery-spin":"Окунь сейчас хорошо берёт на мелкие приманки: небольшие воблеры, блёсны и силиконовые приманки 4–6 см.",
+        "lydeka-spin":"Осенью щука активно жирует перед зимой – время крупных воблеров, блёсен и силиконовых приманок. Поводок от зубов обязателен.",
+        "starkis-spin":"Осенью в заливе клюёт судак – лучше всего на силиконовые приманки 7–11 см с джиг-головкой или на джиг-риг.",
+        "karsis-feeder":"Летом в тёплой воде клюёт лещ – для фидерной ловли нужны кормушка, прикормка и готовые поводки с крючками.",
+        "kuoja-float":"Весной первой активизируется плотва – для поплавочной ловли подойдут лёгкие поплавки 1–3 г, мелкие крючки и прикормка.",
+        "karpis-carp":"В разгар лета в тёплой воде клюёт карп – кормушка Method feeder, плавающие бойлы и прикормка.",
+        "menke-sea":"В Норвегии треска клюёт круглый год – пилькеры 150–400 г и оснастки на треску.",
+        "skumbre-sea":"Летом к берегам Норвегии подходит скумбрия – оснастки и лёгкие пилькеры.",
+        "strimele-sea":"Весной к берегу и в порты подходит салака (сельдь) – оснастка с несколькими крючками и лёгкий пилькер."}},
+    pl:{fish:{esery:"okonie",lydeka:"szczupaki",starkis:"sandacze",karsis:"leszcze",kuoja:"płocie",karpis:"karpie",menke:"dorsze",skumbre:"makrele",strimele:"śledzie"},
+      good:"Dziś biorą {f}",weak:"Dziś {f} biorą słabiej",
+      n:n=>n===1?"najlepiej dopasowany produkt":n+(n<5?" najlepiej dopasowane produkty":" najlepiej dopasowanych produktów"),
+      rule:"Rybę dobieramy według pory roku i rodzaju wody (nie według sprzedaży), indeks brań – według Księżyca i Słońca. Przed wyjazdem sprawdź obowiązujące okresy ochronne.",
+      why:{"esery-ice":"Zimą w jeziorach i zalewie najaktywniejsze są okonie. Do łowienia spod lodu pasują balansery i małe błystki podlodowe (3–6 g). Na lód wchodź tylko wtedy, gdy jest bezpieczny.",
+        "esery-spin":"Okonie dobrze biorą teraz na małe przynęty: małe woblery, błystki i gumy 4–6 cm.",
+        "lydeka-spin":"Jesienią szczupaki intensywnie żerują przed zimą – czas na większe woblery, błystki i gumy. Przypon odporny na zęby jest konieczny.",
+        "starkis-spin":"Jesienią w zalewie biorą sandacze – najlepiej na gumy 7–11 cm z główką jigową lub na jig-rig.",
+        "karsis-feeder":"Latem w ciepłej wodzie biorą leszcze – do feedera potrzebny jest koszyk, zanęta i gotowe przypony z haczykami.",
+        "kuoja-float":"Wiosną jako pierwsze uaktywniają się płocie – do spławika pasują lekkie spławiki 1–3 g, małe haczyki i zanęta.",
+        "karpis-carp":"W środku lata w ciepłej wodzie biorą karpie – koszyk method feeder, pop-upy i zanęta.",
+        "menke-sea":"W Norwegii dorsze biorą przez cały rok – pilkery 150–400 g i zestawy na dorsza.",
+        "skumbre-sea":"Latem do wybrzeży Norwegii podchodzą makrele – zestawy i lekkie pilkery.",
+        "strimele-sea":"Wiosną do brzegu i portów podchodzą śledzie – zestaw z kilkoma haczykami i lekki pilker."}}
+  };
+  /* headline for a day: index 3–5 "… bite today", 1–2 "… bite slowly today" */
+  function headline(l,f,idx){const t=TX[l]||TX.lt,x=t.fish[f]||f;return(idx>=3?t.good:t.weak).replace("{f}",x).replace("{F}",x.charAt(0).toUpperCase()+x.slice(1))}
+  return{norm,fishOf,pick,meas,inStock,headline,RULES,TX,BY_MONTH};
+})();
+/*FISH_END*/
 if(typeof window==="undefined"||!window.BB)return;
-const BB=window.BB,H=36e5,DAY=864e5,SK="bb-fc";
+const BB=window.BB,SK="bb-fc";
 const $=(s,r)=>(r||document).querySelector(s);
 
 /* ---------- locations ---------- */
@@ -5151,12 +5409,6 @@ const LOCS=[
 const LOC={};LOCS.forEach(l=>{LOC[l.id]=l});
 const DEF={lt:"klaipeda",de:"berlin"};
 const GROUPS={lt:["lt","de","no"],de:["de","no","lt"]};
-/* orientation season factor by month (0..1) and water kind */
-const SEASON={
-  fresh:[.55,.55,.6,.7,.9,.9,.7,.7,.9,1,.8,.55],
-  coast:[.6,.6,.75,.9,.9,.75,.65,.7,.85,.95,.85,.65],
-  norway:[.5,.55,.75,.9,1,.95,.85,.85,.95,.8,.6,.5]
-};
 
 /* ---------- strings ---------- */
 const S={
@@ -5337,17 +5589,6 @@ const dec2=n=>dc(n.toFixed(2));
 /* [1, few, many]: de/en 1 vs other; ru, pl */
 const plural=(n,f)=>{const l=L(),a=n%10,b=n%100;if(l==="de"||l==="en")return n===1?f[0]:f[1];if(l==="ru"?a===1&&b!==11:n===1)return f[0];return a>=2&&a<=4&&(b<12||b>14)?f[1]:f[2]};
 
-/* ---------- time zones (Intl.DateTimeFormat timeZone, DST-safe) ---------- */
-const TZF={};
-function euOff(ms,tz){const y=new Date(ms).getUTCFullYear(),ls=m=>{const d=new Date(Date.UTC(y,m+1,0,1));return d.getTime()-d.getUTCDay()*DAY};return((tz==="Europe/Vilnius"?2:1)+(ms>=ls(2)&&ms<ls(9)?1:0))*H}
-function parts(ms,tz){
-  let f=TZF[tz];
-  if(f===undefined){try{f=new Intl.DateTimeFormat("en-GB",{timeZone:tz,hourCycle:"h23",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",second:"numeric"})}catch(e){f=null}TZF[tz]=f}
-  if(f){try{const o={};f.formatToParts(new Date(ms)).forEach(p=>{if(p.type!=="literal")o[p.type]=+p.value});if(o.hour===24)o.hour=0;if(o.year)return o}catch(e){}}
-  const d=new Date(ms+euOff(ms,tz));return{year:d.getUTCFullYear(),month:d.getUTCMonth()+1,day:d.getUTCDate(),hour:d.getUTCHours(),minute:d.getUTCMinutes(),second:d.getUTCSeconds()};
-}
-function tzOff(ms,tz){const o=parts(ms,tz);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(ms/1000)*1000}
-function midnight(y,m,d,tz){const g=Date.UTC(y,m-1,d);let x=g-tzOff(g,tz);x=g-tzOff(x,tz);return x}
 /* local hour h of the day starting at a; an hour skipped by the spring change lands on the moment the clocks jump */
 const atHour=(a,h,tz)=>{const x=a+h*H,y=x-(tzOff(x,tz)-tzOff(a,tz));return h===24||parts(y,tz).hour===h%24?y:x};
 /* HH:MM; with the day end b, an event at 23:59:36 reads 23:59, not 00:00 */
@@ -5367,63 +5608,12 @@ const wdL=(ms,tz)=>dfmt(ms,tz,{weekday:"long"},"wd");
 const fullL=(ms,tz)=>{const x=dfmt(ms,tz,{weekday:"long",month:"long",day:"numeric"},"wmd");return L()==="lt"?x:cap(x)};
 const utc=ms=>{const o=Math.round(ms/6e4),h=Math.floor(Math.abs(o)/60),m=Math.abs(o)%60;return(o<0?"−":"+")+h+(m?":"+pad(m):"")};
 
-/* ---------- forecast model ---------- */
-const AS=ASTRO;
-const ovl=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c));
-function makeDay(loc,a,b,ev,ph){
-  const lat=loc.lat,lon=loc.lon,inD=x=>x>=a&&x<b,inW=(x,m)=>x>=a-m&&x<b+m,mid=(a+b)/2;
-  const sr=ev.sr.find(inD),ss=ev.ss.find(inD),cd=ev.cd.find(inD),ck=ev.ck.find(inD);
-  let polar="";if(sr==null&&ss==null)polar=AS.sunAlt(mid,lat,lon)>AS.H0SUN?"day":"night";
-  const mr=ev.mr.filter(inD),ms=ev.ms.filter(inD),per=[];
-  ev.up.forEach(x=>{if(inW(x,H))per.push({k:"mj",e:"up",c:x,a:x-H,b:x+H})});
-  ev.lo.forEach(x=>{if(inW(x,H))per.push({k:"mj",e:"lo",c:x,a:x-H,b:x+H})});
-  ev.mr.forEach(x=>{if(inW(x,H/2))per.push({k:"mn",e:"mr",c:x,a:x-H/2,b:x+H/2})});
-  ev.ms.forEach(x=>{if(inW(x,H/2))per.push({k:"mn",e:"ms",c:x,a:x-H/2,b:x+H/2})});
-  let note="";
-  if(!mr.length&&!ms.length){
-    /* the Moon stays up (or down) all day: minor periods midway between the transits */
-    note=AS.moonAlt(mid,lat,lon)>0?"up":"down";
-    const tr=ev.up.concat(ev.lo).sort((x,y)=>x-y);
-    for(let i=1;i<tr.length;i++){const c=(tr[i-1]+tr[i])/2;if(inW(c,H/2))per.push({k:"mn",e:"mid",c,a:c-H/2,b:c+H/2})}
-  }else if(!mr.length)note="noRise";else if(!ms.length)note="noSet";
-  per.sort((x,y)=>x.c-y.c);
-  const own=per.filter(p=>inD(p.a));
-  /* dawn/dusk windows: sunrise/sunset ±1 h (civil dawn/dusk in polar night) */
-  const tw=[];
-  if(sr!=null)tw.push([sr-H,sr+H]);if(ss!=null)tw.push([ss-H,ss+H]);
-  if(!tw.length){if(cd!=null)tw.push([cd-H,cd+H]);if(ck!=null)tw.push([ck-H,ck+H])}
-  let la=cd!=null?cd:(AS.sunAlt(a,lat,lon)>AS.H0CIV?a:null),lb=ck!=null?ck:(AS.sunAlt(b-1,lat,lon)>AS.H0CIV?b:null);
-  if(la!=null&&lb!=null&&lb<la){la=a;lb=b}
-  own.forEach(p=>{
-    const len=p.b-p.a;let o=0;tw.forEach(w=>{o+=ovl(p.a,p.b,w[0],w[1])});
-    p.ov=Math.min(1,o/len);p.light=la!=null&&lb!=null?ovl(p.a,p.b,la,lb)/len:0;
-    p.score=(p.k==="mj"?1:.6)+p.ov+.35*p.light;
-  });
-  let best=null;own.forEach(p=>{if(!best||p.score>best.score+1e-9)best=p});
-  const w=own.map(p=>(p.k==="mj"?1:.7)*p.ov).sort((x,y)=>y-x);
-  const O=Math.min(1,(w[0]||0)+.5*(w[1]||0));
-  /* moon phase: name, illumination, nearest new/full moon */
-  const prin=ph.find(p=>inD(p.t)),il=AS.illum(mid);
-  const pi=prin?prin.q*2:(il.elong<90?1:il.elong<180?3:il.elong<270?5:7);
-  let near=null;ph.forEach(p=>{if((p.q===0||p.q===2)&&(!near||Math.abs(p.t-mid)<Math.abs(near.t-mid)))near=p});
-  const dd=(near.t-mid)/DAY,P=Math.max(0,1-Math.abs(dd)/6);
-  const o=parts(mid,loc.tz),Sx=SEASON[loc.kind][o.month-1];
-  const idx=Math.max(1,Math.min(5,Math.round(1+4*(.5*P+.3*O+.2*Sx))));
-  /* timeline: sky state and moon-up segments */
-  const segs=(pts,state)=>{const xs=[a].concat(pts.filter(inD).sort((x,y)=>x-y),[b]),out=[];for(let i=1;i<xs.length;i++){if(xs[i]-xs[i-1]<1)continue;const s=state((xs[i-1]+xs[i])/2),l=out[out.length-1];if(l&&l[2]===s)l[1]=xs[i];else out.push([xs[i-1],xs[i],s])}return out};
-  const sky=segs(ev.sr.concat(ev.ss,ev.cd,ev.ck),x=>{const h=AS.sunAlt(x,lat,lon);return h>=AS.H0SUN?"d":h>=AS.H0CIV?"t":"n"});
-  const mup=segs(ev.mr.concat(ev.ms),x=>AS.moonAlt(x,lat,lon)>0?"u":"").filter(s=>s[2]);
-  return{a,b,mid,sr,ss,cd,ck,polar,mr,ms,up:ev.up.filter(inD),lo:ev.lo.filter(inD),per:per.filter(p=>p.b>a&&p.a<b),own,best,note,
-    P,O,S:Sx,idx,ph:{i:pi,k:il.k,wax:il.waxing,near:{q:near.q,dd,on:inD(near.t)}},sky,mup};
-}
 const CACHE=new Map();
 function data(loc){
   const now=Date.now(),o=parts(now,loc.tz),key=loc.id+"|"+o.year+"-"+o.month+"-"+o.day;
   let r=CACHE.get(key);if(r)return r;
-  const N=7,B=[];for(let k=0;k<=N;k++)B.push(midnight(o.year,o.month,o.day+k,loc.tz));
-  const ev=AS.events(B[0]-14*H,B[N]+14*H,loc.lat,loc.lon),ph=AS.phases(B[0]-20*DAY,B[N]+30*DAY),days=[];
-  for(let k=0;k<N;k++)days.push(makeDay(loc,B[k],B[k+1],ev,ph));
-  r={loc,key,days,ph};
+  const w=week(loc,now,7);
+  r={loc,key,days:w.days,ph:w.ph};
   if(CACHE.size>12)CACHE.clear();
   CACHE.set(key,r);return r;
 }
@@ -5570,34 +5760,24 @@ function updateNow(){
   lab.textContent=t().now+" "+hm(now,cur().tz);
   lab.className=x<12?"l":x>88?"r":"";
 }
-/* season + market suggestions from the real catalogue */
-/* Norwegian coast and the German Baltic coast → sea fishing; lakes, rivers and the Curonian Lagoon → by the season */
-function prepCat(loc){const m=new Date().getMonth();if(loc.kind==="norway"||(loc.kind==="coast"&&loc.c==="de"))return 7;if([11,0,1,2].indexOf(m)>=0)return 8;if([3,6,7].indexOf(m)>=0)return 1;return 6}
-function picks(cat){
-  const R=BB.ix(),P=BB.P,seen=new Set(),out=[],skip=new Set();
-  document.querySelectorAll("#picksGrid .card[data-i]").forEach(c=>skip.add(+c.dataset.i));
-  /* in stock, in the category; products whose main category it is first; no ice-fishing items outside the ice season */
-  const ids=[];R.forEach((r,i)=>{if(r.any&&r.cats.indexOf(cat)>=0&&(cat===8||r.cats.indexOf(8)<0))ids.push(i)});
-  const prim=i=>R[i].cats[0]===cat?0:1;
-  ids.sort((a,b)=>prim(a)-prim(b)||R[a].rank-R[b].rank||a-b);
-  const pool=ids.filter(i=>!skip.has(i)).length>=3?ids.filter(i=>!skip.has(i)):ids;
-  pool.forEach(i=>{if(out.length<4&&!seen.has(P[i].i)){seen.add(P[i].i);out.push(i)}});
-  pool.forEach(i=>{if(out.length<4&&out.indexOf(i)<0)out.push(i)});
-  return out;
+/* "Šiandien kimba …": the season's fish for the chosen place (FISHCAST: month + water kind, see FISH_START) and up to 5
+   products for it as ordinary shop cards – "Į krepšelį", the variant list and the product dialog work as in the catalogue
+   (the page's card markup and click handling). The headline follows today's bite index of the place. */
+const FPK=new Map();
+function fishNow(loc){
+  const fo=FISHCAST.fishOf(loc,parts(Date.now(),loc.tz).month),key=fo.id+"|"+M();
+  let list=FPK.get(key);if(!list){list=FISHCAST.pick(BB.P,fo.id,M(),5);FPK.set(key,list)}
+  return{fo,list};
 }
 function prepHTML(D,loc){
-  const s=t(),l=L(),cat=prepCat(loc),ids=picks(cat),R=BB.ix(),C=BB.C,tz=loc.tz,mo=new Date().getMonth();
-  /* LT October–November: spinning now, the ice season (the page's hero) comes next */
-  const txt=cat===6&&M()==="lt"&&(mo===9||mo===10)&&loc.c==="lt"?s.prep.late:s.prep[cat];
+  const s=t(),l=L(),x=FISHCAST.TX[l]||FISHCAST.TX.lt,C=BB.C,tz=loc.tz,d0=D.days[0],o=fishNow(loc),cat=FISHCAST.RULES[o.fo.id].cat,n=o.list.length;
   let bi=0;D.days.forEach((d,k)=>{if(d.idx>D.days[bi].idx)bi=k});
   const bd=D.days[bi],bdn=bi===0?s.bestToday:wdL(bd.mid,tz)+", "+dateL(bd.mid,tz);
-  const items=ids.map(i=>{
-    const p=BB.P[i],r=R[i],j=BB.selOf(i),cn=r.cats.length?C[r.cats[0]][l][0]:"";
-    const media=BB.mediaInner(i,j).replace(/ alt="[^"]*"/,' alt=""');
-    return `<li><button type="button" class="fc-pb" data-fc-open="${i}"><span class="media fc-media">${media}</span><span class="fc-pt">${cn?`<span class="fc-pc">${esc(cn)}</span>`:""}<span class="fc-pn">${esc(p[l].n)}</span><span class="fc-pp">${r.diff?esc(s.from)+" ":""}<b class="num">${esc(BB.money(r.min))}</b>${(()=>{const u=BB.unitFrom?BB.unitFrom(i):null;return u?`<span class="fc-pu">${u.from?esc(s.from)+" ":""}${u.html}</span>`:""})()}</span></span></button></li>`;
-  }).join("");
-  return `<div class="fc-prep-h"><div><span class="lab">${esc(s.prepLab)}</span><h3>${esc(s.prepT)}</h3></div><p>${esc(txt)} ${esc(fill(s.bestDay,{d:bdn,n:bd.idx}))}</p></div>
-${ids.length?`<ul class="fc-prods">${items}</ul>`:""}
+  const h=FISHCAST.headline(l,o.fo.f,d0.idx)+(n?" – "+x.n(n):"");
+  return `<div class="fc-prep-h"><div><span class="lab">${esc(s.prepLab)}</span><h3 id="fcFishT">${esc(h)}</h3></div>
+<p>${esc(x.why[o.fo.id]||"")} ${esc(fill(s.today,{loc:loc[l].in}))} ${esc(s.index)} <b class="num">${d0.idx}/5</b>. ${esc(fill(s.bestDay,{d:bdn,n:bd.idx}))}</p></div>
+${n?`<div class="grid fc-grid" aria-labelledby="fcFishT">${o.list.map(p=>{BB.suggest(p.i,p.j);return BB.card(p.i)}).join("")}</div>`:""}
+<p class="fc-rule">${esc(x.rule)}</p>
 <button type="button" class="btn btn-g fc-all" data-fc-cat="${cat}"><span>${esc(fill(s.allIn,{c:C[cat]?C[cat][l][0]:""}))}</span></button>`;
 }
 function mountSection(){
@@ -5627,6 +5807,7 @@ function renderSection(){
 <div class="fc-prep">${prepHTML(D,loc)}</div>
 </div>`;
   updateNow();
+  if(sec.querySelector(".fc-grid .card"))BB.cardsChanged();
 }
 function selectDay(k,focus){
   const D=data(cur());if(!(k>=0&&k<D.days.length)||!sec)return;
@@ -8447,6 +8628,7 @@ requestAnimationFrame(()=>{renderRec();readHash();renderDock()});
 <script src="checkout.js"></script>
 <script src="stats.js" defer></script>
 <script src="pasiulymas.js" defer></script>
+<script src="naujienlaiskis.js" defer></script>
 <style id="bb-design">
 /* ===== design pass (2026-10): fewer labels, quieter cards, float-orange accent, phone header in one row =====
    Section labels above headings say nothing the heading doesn't; the hero season line and card categories stay, in sentence case. */
