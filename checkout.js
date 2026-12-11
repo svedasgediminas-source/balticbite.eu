@@ -630,6 +630,7 @@ $("#coF").addEventListener("submit",async e=>{
   if(draft.promo)body.promo_code=draft.promo.code;
   const cov=!!draft.gift&&formCov;
   const wantOnline=!cov&&online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
+  body.lang=BB.lang();/* the order app keeps the language for the "rate your purchase" e-mail */
   if(cfg&&cfg.stripe){body.pay=wantOnline?"stripe":"transfer";body.lang=BB.lang()}
   busy=true;const go=$("#coGo");go.disabled=true;go.textContent=t.sending;
   let r,data={};
