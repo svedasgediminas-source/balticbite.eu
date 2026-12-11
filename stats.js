@@ -301,6 +301,8 @@ window.BBstats={
     if(t==="checkout"){try{const s=BB.totals();px=withValue({num_items:s.n},eur(s.s))}catch(e){}}
     hit(t,data,px);
   },
+  /* favourites heart (index.html "lists" module): Meta Pixel AddToWishlist only – with consent; not sent to our own statistics */
+  wish:(k,price)=>{if(!pixelOn||typeof window.fbq!=="function")return;const p={content_type:"product",currency:"EUR"};if(k)p.content_ids=[String(k)];window.fbq("track","AddToWishlist",withValue(p,eur(price)))},
   open:()=>show(true),
   consent:()=>consent()
 };

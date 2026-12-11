@@ -690,6 +690,7 @@ dialog[open]::backdrop{animation:fade-in 180ms var(--ease)}
 .hm-btn.has-n::after{content:"";position:absolute;top:9px;right:8px;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--bg)}
 @media (max-width:759px){
   #slot-hdr{display:none}
+  .hdr-r:has(.hm-btn:not([hidden])) #bblHb{width:40px}
   .hm-btn{display:grid}
   .hm-btn[hidden]{display:none}
   /* five controls on a 360 px phone: slightly narrower icon buttons, LT/DE and cart; the cart always stays */
@@ -4649,7 +4650,8 @@ function renderSecLinks(){
   nav.hidden=!ids.length;
   refreshMore();
 }
-const slotBtns=()=>$$("#slot-hdr button").filter(b=>!b.hidden);
+const mqPhone=()=>matchMedia("(max-width:1099px)").matches;
+const slotBtns=()=>$$("#slot-hdr button").filter(b=>!b.hidden&&!(b.id==="bblHb"&&mqPhone()));/* on a phone the heart stays in the bar, not in the "…" menu */
 function refreshMore(){const m=$("#hdrMore"),off=!slotBtns().length&&!secsHere().length;if(m.hidden!==off)m.hidden=off;
   const n=slotBtns().some(b=>b.dataset.count&&b.dataset.count!=="0");if(m.classList.contains("has-n")!==n)m.classList.toggle("has-n",n);qPh()}
 function menuHTML(){
@@ -4663,6 +4665,7 @@ function openMenu(btn){const m=$("#hdrMenu");if(m.open){closeDlg(m);return}menuH
 $("#hdrMenu").addEventListener("close",()=>$("#hdrMore").setAttribute("aria-expanded","false"));
 new MutationObserver(()=>{orderMain();renderSecLinks()}).observe(slotMain,{childList:true});
 new MutationObserver(refreshMore).observe(slotHdr,{childList:true,subtree:true,attributes:true,attributeFilter:["hidden","data-count"]});
+try{matchMedia("(max-width:1099px)").addEventListener("change",refreshMore)}catch(e){}
 
 /* ---------- hero: extra content (quick links, BB.slot("hero")) never rescales the depth map ----------
    The map is an SVG "slice" over the whole hero, so a taller hero would zoom it. The SVG is shortened by exactly the extra
@@ -8270,6 +8273,7 @@ function setFav(i,on,quiet){
   if(favDlg&&favDlg.open)renderFav();
   if(quiet)return;
   const d=s();
+  if(on&&window.BBstats&&BBstats.wish){try{const v=P[i].v&&P[i].v[0];BBstats.wish(k,v?+v[BB.market()==="de"?4:3]:undefined)}catch(e){}}/* Meta Pixel AddToWishlist – only with consent (stats.js) */
   if(on)BB.toast(d.favAdded,nm(i),{label:d.favView,short:D().view,fn:()=>openFav(null)});
   else BB.toast(d.favRemoved,nm(i),null,"info");
 }
@@ -8726,7 +8730,9 @@ html body .card .btn.add:focus-visible{outline:2px solid var(--focus);outline-of
 /* tablets and small laptops (760–1099 px): the phone header – languages, look and saved items move into the "…" menu,
    so the search box keeps its width; the returns note leaves the delivery bar where it would overlap */
 @media (max-width:1099px){
-  html body #slot-hdr{display:none}
+  /* …except the saved-items heart with its count: it stays in the bar (any other header add-on button goes to the menu) */
+  html body #slot-hdr{display:flex;gap:0}
+  html body #slot-hdr>:not(#bblHb){display:none}
   html body .hm-btn{display:grid}
   html body .hm-btn[hidden]{display:none}
   html body #seg{display:none}
