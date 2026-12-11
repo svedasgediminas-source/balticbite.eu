@@ -838,11 +838,14 @@ function setButton(){
   else{b.setAttribute("aria-disabled","true");if(n){n.hidden=false;const sp=n.querySelector("span");
     if(sp){if(deOff()){sp.removeAttribute("data-t");sp.textContent=xs().deClosed}else{sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}}
 }
+let offerFilled=false;/* the offered code is filled in once per page load (removed by the buyer – not put back) */
 BB.checkout=function(opener){
   const t=BB.D();
   if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
   mode="order";ret=null;
+  /* pasiulymas.js: the visitor chose "Naudoti kodą" – the code is filled into the discount field (applied with "Pritaikyti") */
+  if(!offerFilled&&!draft.promo&&!draft.gift&&!draft.gcode){try{const o=JSON.parse(localStorage.getItem("bb_offer")||"null");if(o&&o.use&&typeof o.code==="string"&&GC_RE.test(o.code)){draft.gcode=o.code;draft.gcOpen=true;offerFilled=true}}catch(e){}}
   draft.lfail=false;loadShip();/* refresh the methods and prices; the form below is drawn at once from what is known */
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
