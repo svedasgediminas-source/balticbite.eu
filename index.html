@@ -4660,7 +4660,7 @@ window.BB={version:2,
   stockOf,stockText:(s,short)=>stockText(s||{},short),vprice,moneyP,vlabel,selOf,select,photos,photoIdx,phHTML,mediaInner,fbIcon,
   keyOf:(i,j)=>P[i].k+"|"+P[i].v[j][0],indexOfKey:k=>KEY.get(k),resolve,
   cart:()=>new Map(cart()),cartOf:m=>new Map(st.cart[m==="lt"||m==="de"?m:market]),totals,qtyProduct,
-  addItem,setQty:(key,n)=>setQty(key,n),openPD:(i,opener,j)=>openPD(i,opener,j),openCart:o=>openCart(o),closeDialogs:()=>$$("dialog").forEach(d=>closeDlg(d,true)),
+  addItem,setQty:(key,n)=>deSoon()&&n>(cart().get(key)||0)?undefined:setQty(key,n),/* DE orders closed: modules may lower or remove, not add */openPD:(i,opener,j)=>openPD(i,opener,j),openCart:o=>openCart(o),closeDialogs:()=>$$("dialog").forEach(d=>closeDlg(d,true)),
   openDlg,closeDlg,topDialog:topDlg,toast,goSection,openInfo:(topic,opener)=>openInfo(topic,opener),
   unit:(i,j)=>unitOf(i,j==null?selOf(i):j),unitTxt:(i,j)=>unitTxt(i,j==null?selOf(i):j),unitHTML:(i,j)=>unitHTML(i,j==null?selOf(i):j),unitQty:i=>unitQty(i),
   unitFrom:i=>{const j=fromJ(i),u=j>=0?unitOf(i,j):null;return u?{txt:u.txt,html:unitHTML(i,j),from:ix(lang)[i].diff}:null},
@@ -8120,12 +8120,13 @@ function renderFav(){
     :`<div class="bbl-empty">${svg("bbl-heart","bbl-big")}<h3>${esc(d.favEmptyT)}</h3><p>${esc(d.favEmptyP)}</p><p class="bbl-note">${esc(d.local)}</p><button type="button" class="btn btn-g" data-bbl-shop data-bbl-fid="shop">${esc(dd.shop)}</button></div>`,dl.open);
   const avail=items.filter(i=>BB.stockOf(P[i].v[BB.selOf(i)]).ok).length;
   f.hidden=!n;
-  keepFocus(f,n?`<button type="button" class="btn btn-p bbl-wide" data-bbl-addall data-bbl-fid="all"${avail?"":" disabled"}>${BB.ui("u-bag")}<span>${esc(d.addAll)}</span></button>
+  keepFocus(f,n?`${BB.deSoon()?BB.soonHTML("bbl-wide"):`<button type="button" class="btn btn-p bbl-wide" data-bbl-addall data-bbl-fid="all"${avail?"":" disabled"}>${BB.ui("u-bag")}<span>${esc(d.addAll)}</span></button>`}
 <div class="bbl-fl"><button type="button" class="bbl-cb" data-bbl-share="fav" data-bbl-fid="sh">${svg("bbl-share")}<span>${esc(d.share)}</span></button>${cmp.length?`<button type="button" class="bbl-cb" data-bbl-opencmp data-bbl-fid="oc">${svg("bbl-cmp")}<span>${esc(fmt(d.cmpGo,{n:cmp.length}))}</span></button>`:""}</div>
 <p class="bbl-note">${esc(d.local)}</p>`:"");
   if(dl.open)setFootH(dl);
 }
 function addAllFav(btn){
+  if(BB.deSoon())return;/* DE orders closed */
   const d=s(),dd=D(),c=BB.cart();let added=0,had=0,out=0;
   busy=true;
   try{fav.forEach(k=>{const i=idx(k);if(i===undefined)return;const j=BB.selOf(i);if(!BB.stockOf(P[i].v[j]).ok){out++;return}const key=BB.keyOf(i,j);if(c.get(key)){had++;return}if(BB.setQty(key,1))added++;else out++})}
@@ -8285,12 +8286,13 @@ function preview(explicit){
   const all=units(r.ok)+units(r.out)+r.unknown.length;
   const li=(e,cls,label)=>{const p=P[e.i],v=p.v[e.j],vt=varText(e.i,e.j);return `<li class="${cls}"><span class="bbl-pn">${esc(p[L()].n)}${vt?` <span>· ${esc(vt)}</span>`:""}</span><span class="bbl-pq">${e.q} × ${esc(moneyP(BB.vprice(v)))}</span><span class="bbl-ps">${BB.ui(cls==="ok"?"u-ok":"u-out")}${esc(label)}</span></li>`};
   box.innerHTML=`<ul class="bbl-prev">${r.ok.map(e=>li(e,"ok",d.stOk)).join("")}${r.out.map(e=>li(e,"no",d.stOut)).join("")}${r.unknown.map(id=>`<li class="no"><span class="bbl-pn">${esc(dd.code)} ${esc(id)}</span><span class="bbl-pq"></span><span class="bbl-ps">${BB.ui("u-out")}${esc(d.stUnk)}</span></li>`).join("")}</ul>
-<div class="bbl-acts">${r.ok.length?`<button type="button" class="btn btn-p" data-bbl-doimport>${BB.ui("u-bag")}<span>${esc(fmt(d.impAdd,{n:units(r.ok)}))}</span></button>`:""}</div>`;
+<div class="bbl-acts">${r.ok.length&&BB.deSoon()?BB.soonHTML():r.ok.length?`<button type="button" class="btn btn-p" data-bbl-doimport>${BB.ui("u-bag")}<span>${esc(fmt(d.impAdd,{n:units(r.ok)}))}</span></button>`:""}</div>`;
   const msg=[fmt(d.impSum,{n:all,w:BB.word(all)})];if(r.out.length)msg.push(fmt(d.impOut,{n:units(r.out)}));if(r.unknown.length)msg.push(fmt(d.impUnk,{n:r.unknown.length}));if(!r.ok.length)msg.push(d.impNoAdd);
   setStatus(msg.join(" "),!r.ok.length);
 }
 let busy=false;
 function importList(r){
+  if(BB.deSoon())return{n:0,skip:units(r.ok)+units(r.out)+r.unknown.length};/* DE orders closed */
   let n=0;busy=true;
   try{r.ok.forEach(e=>{const cur=BB.cart().get(e.key)||0,want=Math.min(MAXQ,cur+e.q);if(want>cur&&BB.setQty(e.key,want))n+=want-cur})}finally{busy=false}
   onCart();
@@ -8345,7 +8347,7 @@ function renderDock(){
     if(!r)ban=`<div class="bbl-ban" role="region" aria-label="${esc(d.banT)}">${svg("bbl-list")}<p class="bbl-bt">${esc(d.banBad)}</p><div class="bbl-bb"><button type="button" class="ibtn bbl-bx" data-bbl-ban="x" data-bbl-fid="bx" aria-label="${esc(d.banX)}">${BB.ui("u-close")}</button></div></div>`;
     else{const k=units(r.ok),skip=units(r.out)+r.unknown.length;
       ban=`<div class="bbl-ban" role="region" aria-labelledby="bblBanT">${svg("bbl-list")}<p class="bbl-bt" id="bblBanT">${k?`<b>${esc(d.banT)}:</b> ${esc(fmt(d.banN,{n:k,w:BB.word(k)}))}${skip?` · ${esc(fmt(d.banSkip,{n:skip}))}`:""}`:esc(d.banNone)}</p>
-<div class="bbl-bb"><button type="button" class="btn btn-q" data-bbl-ban="view" data-bbl-fid="bv">${esc(d.banView)}</button>${k?`<button type="button" class="btn btn-p" data-bbl-ban="add" data-bbl-fid="ba">${BB.ui("u-bag")}<span>${esc(d.banAdd)}</span></button>`:""}<button type="button" class="ibtn bbl-bx" data-bbl-ban="x" data-bbl-fid="bx" aria-label="${esc(d.banX)}">${BB.ui("u-close")}</button></div></div>`}}
+<div class="bbl-bb"><button type="button" class="btn btn-q" data-bbl-ban="view" data-bbl-fid="bv">${esc(d.banView)}</button>${k&&!BB.deSoon()?`<button type="button" class="btn btn-p" data-bbl-ban="add" data-bbl-fid="ba">${BB.ui("u-bag")}<span>${esc(d.banAdd)}</span></button>`:""}<button type="button" class="ibtn bbl-bx" data-bbl-ban="x" data-bbl-fid="bx" aria-label="${esc(d.banX)}">${BB.ui("u-close")}</button></div></div>`}}
   let tray="";
   if(n){
     const items=cmp.map(idx).filter(i=>i!==undefined);

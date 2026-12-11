@@ -510,7 +510,7 @@ async function promoApply(code){
   else if(r.status===429)err=s().e.rate;
   else if(r.ok&&d&&d.valid===true&&Number.isInteger(d.discount_cents)&&d.discount_cents>0){
     draft.promo={code:typeof d.code==="string"&&d.code?d.code.toUpperCase():code,cents:d.discount_cents,skip:Array.isArray(d.skipped)&&d.skipped.length>0,sig:cartSig(ls)};draft.gcErr="";draft.gcode=""}
-  else if(r.ok&&d&&d.valid===false)err=(p.e[d.reason]||p.e.unknown).replace("{m}",Number.isInteger(d.min_cents)?eur(d.min_cents):"");
+  else if(r.ok&&d&&d.valid===false){err=(p.e[d.reason]||p.e.unknown).replace("{m}",Number.isInteger(d.min_cents)?eur(d.min_cents):"");if(d.reason==="used_by_you")kalMark(code)}
   else err=g.e.fail;
   if(err){draft.gcErr=err}
   renderForm();
@@ -645,7 +645,7 @@ $("#coF").addEventListener("submit",async e=>{
   busy=false;
   if(r.ok&&data.number){
     if(window.BBstats)BBstats.hit("order",{val:data.total_cents});
-    if(body.promo_code)try{localStorage.setItem("bb_promo_used",String(body.promo_code))}catch(x){}/* the cart's code reminder (paintGoal) stops */
+    if(body.promo_code)kalMark(body.promo_code);/* the cart's code reminder (paintGoal) stops */
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
@@ -669,7 +669,7 @@ $("#coF").addEventListener("submit",async e=>{
     renderForm();gcFocus();return}
   if(typeof code==="string"&&code.indexOf("promo_")===0){
     const p=pt(),k={promo_invalid:"unknown",promo_expired:"expired",promo_used:"used_by_you",promo_min:"min",promo_none:"none",promo_not_started:"not_started"}[code]||"unknown";
-    draft.gcode=body.promo_code||"";draft.promo=null;draft.gcOpen=true;
+    draft.gcode=body.promo_code||"";draft.promo=null;draft.gcOpen=true;if(k==="used_by_you")kalMark(body.promo_code);
     draft.gcErr=(BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||p.e[k].replace("{m}","");
     renderForm();gcFocus();return}
   if(code==="closed"){cfg&&(cfg.open=false);setButton()}
@@ -916,7 +916,9 @@ const GT={lt:{min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −1
 /* a variant on a price promotion now (catalog-lt.js akc, same dates as index.html akcList and the order app's "sale") */
 function akcSku(sku){const a=window.CATALOG_LT&&window.CATALOG_LT.akc,l=Array.isArray(a)?a:a?[a]:[],t=vDay();
   return l.some(x=>x&&x.sku&&Object.prototype.hasOwnProperty.call(x.sku,sku)&&!(x.iki&&t>x.iki)&&!(x.nuo&&t<x.nuo))}
-function kalUsed(){if(draft.promo&&draft.promo.code===KAL.code)return true;try{return localStorage.getItem("bb_promo_used")===KAL.code}catch(e){return false}}
+function kalUsed(){if(draft.promo&&draft.promo.code===KAL.code&&draft.promo.sig===cartSig(lines()))return true;try{return localStorage.getItem("bb_promo_used")===KAL.code}catch(e){return false}}
+/* this browser's buyer has used the code (order sent with it, or the order app said "already used by you"): no more reminders */
+function kalMark(c){try{localStorage.setItem("bb_promo_used",String(c||"").toUpperCase())}catch(e){}}
 function goalEl(){let e=document.getElementById("coGoal");if(e)return e;
   const sh=document.querySelector("#cd .c-ship");if(!sh)return null;
   e=document.createElement("div");e.id="coGoal";e.hidden=true;sh.insertBefore(e,sh.querySelector("small"));return e}
@@ -929,9 +931,9 @@ function paintGoal(){
   if(ls.length){
     if(min&&items<min)h=row("u-info",fill(g.min,eur(min-items)));/* below the minimum: only this line (the cart stays short) */
     else if(vDay()<=KAL.end&&!kalUsed()){
-      if(items<KAL.min)h=row("u-tag",fill(g.left,eur(KAL.min-items)));
-      else{const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
-        if(z>0)h=row("u-tag",`${fill(g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`)}
+      /* only promotion items in the cart: the code gives nothing – no line */
+      const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
+      if(z>0)h=items<KAL.min?row("u-tag",fill(g.left,eur(KAL.min-items))):row("u-tag",`${fill(g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`);
     }
   }
   if(e.innerHTML!==h)e.innerHTML=h;e.hidden=!h;
