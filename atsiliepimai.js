@@ -26,7 +26,7 @@ const TX={
     stars:["Labai blogai","Blogai","Vidutiniškai","Gerai","Puikiai"],of:"{n} iš 5",txt:"Atsiliepimas (nebūtina)",ph:"Kuo prekė patiko ar nepatiko? Kaip ją naudojai?",left:"Liko simbolių: {n}",
     done:"Jau įvertinta – ačiū!",as:"Atsiliepimas bus rodomas su vardu „{n}“.",pub:"Paskelbsime jį prie prekės, kai patikrinsime. Skelbiame ir teigiamus, ir neigiamus atsiliepimus; neskelbiame tik tokių, kuriuose yra asmens duomenų, įžeidimų ar reklamos.",
     priv:"Privatumo politika",send:"Siųsti įvertinimą",sending:"Siunčiama…",need:"Pažymėk bent vienos prekės žvaigždutes.",
-    thanks:"Ačiū! Atsiliepimą gavome.",thanksP:"Patikrinę jį paskelbsime prie prekės. Sėkmingos žūklės!",close:"Uždaryti",ok:"Gerai",
+    thanks:"Ačiū! Atsiliepimą gavome.",rest:"Įvertinti kitas prekes",thanksP:"Patikrinę jį paskelbsime prie prekės. Sėkmingos žūklės!",close:"Uždaryti",ok:"Gerai",
     err:"Nepavyko išsiųsti. Patikrink ryšį ir bandyk dar kartą.",bad:"Ši nuoroda negalioja arba jos laikas baigėsi.",load:"Kraunama…",allDone:"Visas šio užsakymo prekes jau įvertinai – ačiū!",
     outH:"Atsisakyti prašymų įvertinti",outP:"Daugiau nebesiųsime laiškų su prašymu įvertinti pirktas prekes šiuo el. pašto adresu. Kiti laiškai apie užsakymus (patvirtinimai, siuntos) bus siunčiami kaip įprasta.",outB:"Atsisakyti",outOk:"Atsisakyta. Prašymų įvertinti daugiau nesiųsime.",outRate:"Vis tiek noriu įvertinti",
     rvH:"Pirkėjų atsiliepimai",rvW:["atsiliepimas","atsiliepimai","atsiliepimų"],avg:"Vidutinis įvertinimas {a} iš 5",more:"Rodyti daugiau",
@@ -35,7 +35,7 @@ const TX={
     stars:["Very bad","Bad","OK","Good","Excellent"],of:"{n} of 5",txt:"Review (optional)",ph:"What did you like or dislike? How did you use it?",left:"Characters left: {n}",
     done:"Already rated – thank you!",as:"Your review will be shown with the name “{n}”.",pub:"We will publish it next to the product after checking it. We publish positive and negative reviews alike; we only leave out reviews with personal data, insults or advertising.",
     priv:"Privacy policy",send:"Send rating",sending:"Sending…",need:"Choose the stars for at least one product.",
-    thanks:"Thank you! We have received your review.",thanksP:"We will publish it next to the product after checking it. Tight lines!",close:"Close",ok:"OK",
+    thanks:"Thank you! We have received your review.",rest:"Rate the other products",thanksP:"We will publish it next to the product after checking it. Tight lines!",close:"Close",ok:"OK",
     err:"Could not send. Check your connection and try again.",bad:"This link is not valid or has expired.",load:"Loading…",allDone:"You have already rated all products of this order – thank you!",
     outH:"Stop requests to rate products",outP:"We will no longer send e-mails asking you to rate purchased products to this e-mail address. Other e-mails about your orders (confirmations, shipping) are sent as usual.",outB:"Unsubscribe",outOk:"Done. We will not send you requests to rate products any more.",outRate:"I still want to rate",
     rvH:"Customer reviews",rvW:["review","reviews","reviews"],avg:"Average rating {a} of 5",more:"Show more",
@@ -44,7 +44,7 @@ const TX={
     stars:["Очень плохо","Плохо","Средне","Хорошо","Отлично"],of:"{n} из 5",txt:"Отзыв (необязательно)",ph:"Что понравилось или не понравилось? Как вы использовали товар?",left:"Осталось символов: {n}",
     done:"Уже оценено – спасибо!",as:"Отзыв будет показан с именем «{n}».",pub:"Мы опубликуем его у товара после проверки. Публикуем как положительные, так и отрицательные отзывы; не публикуем только отзывы с персональными данными, оскорблениями или рекламой.",
     priv:"Политика конфиденциальности",send:"Отправить оценку",sending:"Отправка…",need:"Выберите звёзды хотя бы для одного товара.",
-    thanks:"Спасибо! Отзыв получен.",thanksP:"После проверки мы опубликуем его у товара. Ни хвоста, ни чешуи!",close:"Закрыть",ok:"Хорошо",
+    thanks:"Спасибо! Отзыв получен.",rest:"Оценить другие товары",thanksP:"После проверки мы опубликуем его у товара. Ни хвоста, ни чешуи!",close:"Закрыть",ok:"Хорошо",
     err:"Не удалось отправить. Проверьте соединение и попробуйте ещё раз.",bad:"Эта ссылка недействительна или срок её действия истёк.",load:"Загрузка…",allDone:"Вы уже оценили все товары этого заказа – спасибо!",
     outH:"Отказаться от просьб оценить товары",outP:"Мы больше не будем отправлять на этот адрес письма с просьбой оценить купленные товары. Другие письма о заказах (подтверждения, отправка) приходят как обычно.",outB:"Отказаться",outOk:"Готово. Больше не будем просить оценить товары.",outRate:"Всё же хочу оценить",
     rvH:"Отзывы покупателей",rvW:["отзыв","отзыва","отзывов"],avg:"Средняя оценка {a} из 5",more:"Показать ещё",
@@ -53,7 +53,7 @@ const TX={
     stars:["Bardzo źle","Źle","Średnio","Dobrze","Doskonale"],of:"{n} z 5",txt:"Opinia (opcjonalnie)",ph:"Co Ci się podobało lub nie? Jak używałeś produktu?",left:"Pozostało znaków: {n}",
     done:"Już ocenione – dziękujemy!",as:"Opinia będzie widoczna z podpisem „{n}”.",pub:"Opublikujemy ją przy produkcie po sprawdzeniu. Publikujemy zarówno pozytywne, jak i negatywne opinie; pomijamy tylko te z danymi osobowymi, obelgami lub reklamą.",
     priv:"Polityka prywatności",send:"Wyślij ocenę",sending:"Wysyłanie…",need:"Wybierz gwiazdki dla co najmniej jednego produktu.",
-    thanks:"Dziękujemy! Otrzymaliśmy Twoją opinię.",thanksP:"Po sprawdzeniu opublikujemy ją przy produkcie. Połamania kija!",close:"Zamknij",ok:"OK",
+    thanks:"Dziękujemy! Otrzymaliśmy Twoją opinię.",rest:"Oceń pozostałe produkty",thanksP:"Po sprawdzeniu opublikujemy ją przy produkcie. Połamania kija!",close:"Zamknij",ok:"OK",
     err:"Nie udało się wysłać. Sprawdź połączenie i spróbuj ponownie.",bad:"Ten link jest nieprawidłowy lub wygasł.",load:"Ładowanie…",allDone:"Oceniłeś już wszystkie produkty z tego zamówienia – dziękujemy!",
     outH:"Rezygnacja z próśb o ocenę",outP:"Nie będziemy już wysyłać na ten adres e-mail próśb o ocenę kupionych produktów. Inne wiadomości o zamówieniach (potwierdzenia, wysyłka) będą wysyłane jak zwykle.",outB:"Zrezygnuj",outOk:"Gotowe. Nie będziemy już prosić o ocenę produktów.",outRate:"Mimo to chcę ocenić",
     rvH:"Opinie klientów",rvW:["opinia","opinie","opinii"],avg:"Średnia ocena {a} z 5",more:"Pokaż więcej",
@@ -62,7 +62,7 @@ const TX={
     stars:["Sehr schlecht","Schlecht","Mittel","Gut","Ausgezeichnet"],of:"{n} von 5",txt:"Bewertung (freiwillig)",ph:"Was hat dir gefallen oder nicht? Wie hast du den Artikel benutzt?",left:"Verbleibende Zeichen: {n}",
     done:"Bereits bewertet – danke!",as:"Die Bewertung wird mit dem Namen „{n}“ angezeigt.",pub:"Wir veröffentlichen sie nach einer Prüfung beim Artikel. Wir veröffentlichen positive wie negative Bewertungen; ausgenommen sind nur Bewertungen mit personenbezogenen Daten, Beleidigungen oder Werbung.",
     priv:"Datenschutzerklärung",send:"Bewertung senden",sending:"Wird gesendet…",need:"Wähle die Sterne für mindestens einen Artikel.",
-    thanks:"Danke! Deine Bewertung ist eingegangen.",thanksP:"Nach der Prüfung veröffentlichen wir sie beim Artikel. Petri Heil!",close:"Schließen",ok:"OK",
+    thanks:"Danke! Deine Bewertung ist eingegangen.",rest:"Weitere Artikel bewerten",thanksP:"Nach der Prüfung veröffentlichen wir sie beim Artikel. Petri Heil!",close:"Schließen",ok:"OK",
     err:"Senden fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.",bad:"Dieser Link ist ungültig oder abgelaufen.",load:"Wird geladen…",allDone:"Du hast bereits alle Artikel dieser Bestellung bewertet – danke!",
     outH:"Keine Bewertungsanfragen mehr",outP:"Wir senden an diese E-Mail-Adresse keine Bitten mehr, gekaufte Artikel zu bewerten. Andere E-Mails zu Bestellungen (Bestätigungen, Versand) erhältst du wie gewohnt.",outB:"Abmelden",outOk:"Erledigt. Wir bitten dich nicht mehr um Bewertungen.",outRate:"Ich möchte trotzdem bewerten",
     rvH:"Kundenbewertungen",rvW:["Bewertung","Bewertungen","Bewertungen"],avg:"Durchschnittliche Bewertung {a} von 5",more:"Mehr anzeigen",
@@ -227,7 +227,7 @@ function paint(msg){
   const head=(h)=>`<p class="lab">${esc(t.lab)}</p><h2 id="rvT">${esc(h)}</h2>`;
   if(view==="load"){b.innerHTML=head(t.h)+`<p class="rv-intro" role="status">${esc(t.load)}</p>`;return}
   if(view==="bad"){b.innerHTML=head(t.h)+`<p class="rv-intro">${esc(netErr?t.errL:t.bad)}</p><div class="rv-act"><button type="button" class="btn btn-p" data-close>${esc(t.ok)}</button></div>`;return}
-  if(view==="thanks"){b.innerHTML=head(t.thanks)+`<p class="rv-ok" role="status">${esc(t.thanksP)}</p><div class="rv-act"><button type="button" class="btn btn-p" data-close>${esc(t.ok)}</button></div>`;return}
+  if(view==="thanks"){b.innerHTML=head(t.thanks)+`<p class="rv-ok" role="status">${esc(t.thanksP)}</p><div class="rv-act"><button type="button" class="btn btn-p" data-close>${esc(t.ok)}</button>${REQ.items.some(x=>!x.done)?`<button type="button" class="btn btn-q" data-rvrate>${esc(t.rest)}</button>`:""}</div>`;return}
   if(view==="out"){b.innerHTML=head(t.outH)+(REQ.optout?`<p class="rv-ok" role="status">${esc(t.outOk)}</p><div class="rv-act"><button type="button" class="btn btn-p" data-close>${esc(t.ok)}</button>${REQ.items.some(x=>!x.done)?`<button type="button" class="btn btn-q" data-rvrate>${esc(t.outRate)}</button>`:""}</div>`
     :`<p class="rv-intro">${esc(t.outP)}</p><div class="rv-act"><button type="button" class="btn btn-p" data-rvout>${esc(t.outB)}</button><button type="button" class="btn btn-q" data-rvrate>${esc(t.outRate)}</button></div><p class="rv-msg" role="alert">${esc(msg||"")}</p>`);return}
   /* form */
@@ -273,7 +273,7 @@ async function submit(){
   const msg=dlg.querySelector(".rv-msg");
   if(!items.length){msg.textContent=t.need;focusFirst();return}
   const btn=dlg.querySelector("[data-rvsend]");btn.disabled=true;btn.textContent=t.sending;
-  const r=await getJSON("/api/public/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:TOKEN,items})});
+  const r=await getJSON("/api/public/reviews",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({t:TOKEN,lang:lang(),items})});
   if(r.ok){items.forEach(x=>{const it=REQ.items.find(y=>y.k===x.k);if(it)it.done=true});view="thanks";paint();const b=dlg.querySelector(".rv-act .btn");if(b)b.focus();return}
   btn.disabled=false;btn.textContent=t.send;
   if(r.status===404||r.status===410){view="bad";paint();return}
