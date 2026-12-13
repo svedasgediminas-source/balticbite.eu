@@ -72,7 +72,7 @@ lt:{sendB:"Užsakyti",pendT:"Užsakymas gautas",legend:"Apmokėjimo būdas",onli
   paidT:"Ačiū!",paidP:"Mokėjimą gavome – sutartis sudaryta. Patvirtinimą atsiųsime el. paštu.",
   pendP:"Mokėjimo patvirtinimo dar nesulaukėme (paprastai užtrunka kelias minutes). Jei mokėjimas pavyko, patvirtinimą atsiųsime el. paštu.",
   cancT:"Mokėjimas nebaigtas",cancP:"Užsakymas išsaugotas, bet mokėjimas internetu nebaigtas. Galite sumokėti bankiniu pavedimu žemiau nurodytais duomenimis; sutartis sudaroma, kai užsakymą patvirtinsime el. paštu.",
-  cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį. Neapmokėtas užsakymas po maždaug valandos atšaukiamas automatiškai.",
+  cancNo:"Jei norite sumokėti bankiniu pavedimu, parašykite info@balticbite.eu nurodydami užsakymo numerį. Neapmokėtą užsakymą laikome {h} val.: el. paštu atsiųsime priminimą su nauja mokėjimo nuoroda, o po to neapmokėtas užsakymas atšaukiamas automatiškai.",
   cancPend:"Dar nepavyko patvirtinti, ar mokėjimas nutrauktas – galbūt jis vis dar vyksta. Kol nežinome, kuo tai baigėsi, bankiniu pavedimu nemokėkite. Jei mokėjimas pavyko, atsiųsime patvirtinimą el. paštu; jei abejojate, rašykite info@balticbite.eu nurodydami užsakymo numerį.",cancDone:"Šis užsakymas atšauktas. Jei mokėjimas vis dėlto buvo atliktas, rašykite info@balticbite.eu nurodydami užsakymo numerį. Jei vis dar norite pirkti, pateikite naują užsakymą.",deClosed:"Užsakymai į Vokietiją laikinai nepriimami. Prekes ir kainas galima peržiūrėti."},
 de:{sendB:"Zahlungspflichtig bestellen",pendT:"Bestellung erhalten",legend:"Zahlungsart",online:"Online bezahlen (Karte, Apple Pay, Google Pay, PayPal)",bank:"Banküberweisung",
   noteOnline:"Sie werden zur sicheren Zahlungsseite von Stripe weitergeleitet. Der Vertrag kommt nach erfolgreicher Zahlung zustande; die Zahlung bestätigen wir per E-Mail.",redir:"Weiterleitung zur Zahlungsseite…",
@@ -81,7 +81,7 @@ de:{sendB:"Zahlungspflichtig bestellen",pendT:"Bestellung erhalten",legend:"Zahl
   paidT:"Danke!",paidP:"Wir haben Ihre Zahlung erhalten – der Vertrag ist zustande gekommen. Die Bestätigung senden wir per E-Mail.",
   pendP:"Die Zahlungsbestätigung steht noch aus (dauert meist wenige Minuten). Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail.",
   cancT:"Zahlung nicht abgeschlossen",cancP:"Ihre Bestellung ist gespeichert, aber die Online-Zahlung wurde nicht abgeschlossen. Sie können per Banküberweisung mit den unten stehenden Daten zahlen; der Vertrag kommt zustande, wenn wir die Bestellung per E-Mail bestätigen.",
-  cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer. Eine unbezahlte Bestellung wird nach etwa einer Stunde automatisch storniert.",
+  cancNo:"Wenn Sie per Banküberweisung zahlen möchten, schreiben Sie uns an info@balticbite.eu mit der Bestellnummer. Eine unbezahlte Bestellung halten wir {h} Stunden bereit: Wir senden Ihnen per E-Mail eine Erinnerung mit einem neuen Zahlungslink, danach wird die unbezahlte Bestellung automatisch storniert.",
   cancPend:"Die Zahlungsseite konnte noch nicht geschlossen werden – möglicherweise läuft die Zahlung noch. Bitte zahlen Sie in der Zwischenzeit nicht per Banküberweisung. Wenn die Zahlung erfolgreich war, senden wir die Bestätigung per E-Mail; bei Zweifeln schreiben Sie an info@balticbite.eu mit der Bestellnummer.",cancDone:"Diese Bestellung wurde storniert. Falls die Zahlung dennoch erfolgt ist, schreiben Sie an info@balticbite.eu mit der Bestellnummer. Wenn Sie weiterhin kaufen möchten, geben Sie bitte eine neue Bestellung auf.",deClosed:"Bestellungen nach Deutschland nehmen wir vorübergehend nicht an. Artikel und Preise können Sie weiterhin ansehen."},
 en:{sendB:"Place order",pendT:"Order received",legend:"Payment method",online:"Pay online (card, Apple Pay, Google Pay, PayPal)",bank:"Bank transfer",
   noteOnline:"You will be redirected to Stripe's secure payment page. The contract is concluded after the payment succeeds; we will confirm the payment by email.",redir:"Redirecting to the payment page…",
@@ -90,7 +90,7 @@ en:{sendB:"Place order",pendT:"Order received",legend:"Payment method",online:"P
   paidT:"Thank you!",paidP:"We have received your payment – the contract is concluded. We will send a confirmation by email.",
   pendP:"We are still waiting for the payment confirmation (usually a few minutes). If the payment went through, we will send a confirmation by email.",
   cancT:"Payment not completed",cancP:"Your order is saved, but the online payment was not completed. You can pay by bank transfer using the details below; the contract is concluded when we confirm the order by email.",
-  cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number. An unpaid order is cancelled automatically after about an hour.",
+  cancNo:"To pay by bank transfer, email info@balticbite.eu with your order number. We keep an unpaid order for {h} hours: we will email you a reminder with a new payment link, after which the unpaid order is cancelled automatically.",
   cancPend:"We couldn't close the payment page yet – the payment may still be in progress. Please don't pay by bank transfer for now. If the payment went through, we will send a confirmation by email; if in doubt, write to info@balticbite.eu with your order number.",cancDone:"This order was cancelled. If a payment was made after all, write to info@balticbite.eu with your order number. If you still want to buy, please place a new order.",deClosed:"Orders to Germany are temporarily not accepted. You can still browse products and prices."},
 ru:{sendB:"Оформить заказ",pendT:"Заказ получен",legend:"Способ оплаты",online:"Оплатить онлайн (карта, Apple Pay, Google Pay, PayPal)",bank:"Банковский перевод",
   noteOnline:"Вы будете перенаправлены на защищённую страницу оплаты Stripe. Договор заключается после успешной оплаты; оплату подтвердим по эл. почте.",redir:"Переходим на страницу оплаты…",
@@ -99,7 +99,7 @@ ru:{sendB:"Оформить заказ",pendT:"Заказ получен",legend
   paidT:"Спасибо!",paidP:"Мы получили вашу оплату – договор заключён. Подтверждение пришлём по эл. почте.",
   pendP:"Подтверждения оплаты пока нет (обычно это занимает несколько минут). Если оплата прошла, мы пришлём подтверждение по эл. почте.",
   cancT:"Оплата не завершена",cancP:"Заказ сохранён, но онлайн-оплата не завершена. Вы можете оплатить банковским переводом по данным ниже; договор заключается, когда мы подтвердим заказ по эл. почте.",
-  cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа. Неоплаченный заказ автоматически отменяется примерно через час.",
+  cancNo:"Чтобы оплатить банковским переводом, напишите на info@balticbite.eu, указав номер заказа. Неоплаченный заказ мы храним {h} ч: пришлём напоминание по эл. почте с новой ссылкой для оплаты, после чего неоплаченный заказ отменяется автоматически.",
   cancPend:"Не удалось закрыть страницу оплаты – возможно, платёж ещё обрабатывается. Пока не оплачивайте банковским переводом. Если оплата прошла, мы пришлём подтверждение по эл. почте; при сомнениях напишите на info@balticbite.eu, указав номер заказа.",cancDone:"Этот заказ отменён. Если оплата всё же была произведена, напишите на info@balticbite.eu, указав номер заказа. Если вы всё ещё хотите купить, оформите новый заказ.",deClosed:"Заказы в Германию временно не принимаются. Товары и цены можно смотреть."},
 pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",online:"Zapłać online (karta, Apple Pay, Google Pay, PayPal)",bank:"Przelew bankowy",
   noteOnline:"Zostaniesz przekierowany na bezpieczną stronę płatności Stripe. Umowa zostaje zawarta po udanej płatności; płatność potwierdzimy e-mailem.",redir:"Przekierowanie do strony płatności…",
@@ -108,7 +108,7 @@ pl:{sendB:"Zamów",pendT:"Zamówienie przyjęte",legend:"Sposób płatności",on
   paidT:"Dziękujemy!",paidP:"Otrzymaliśmy płatność – umowa została zawarta. Potwierdzenie wyślemy e-mailem.",
   pendP:"Wciąż czekamy na potwierdzenie płatności (zwykle kilka minut). Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem.",
   cancT:"Płatność niezakończona",cancP:"Zamówienie zostało zapisane, ale płatność online nie została zakończona. Możesz zapłacić przelewem bankowym według danych poniżej; umowa zostaje zawarta, gdy potwierdzimy zamówienie e-mailem.",
-  cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia. Nieopłacone zamówienie jest automatycznie anulowane po około godzinie.",
+  cancNo:"Aby zapłacić przelewem, napisz na info@balticbite.eu, podając numer zamówienia. Nieopłacone zamówienie przechowujemy przez {h} godz.: wyślemy e-mailem przypomnienie z nowym linkiem do płatności, a potem nieopłacone zamówienie jest automatycznie anulowane.",
   cancPend:"Nie udało się jeszcze zamknąć strony płatności – płatność może być w toku. Na razie nie płać przelewem. Jeśli płatność się powiodła, wyślemy potwierdzenie e-mailem; w razie wątpliwości napisz na info@balticbite.eu, podając numer zamówienia.",cancDone:"To zamówienie zostało anulowane. Jeśli płatność została jednak dokonana, napisz na info@balticbite.eu, podając numer zamówienia. Jeśli nadal chcesz kupić, złóż nowe zamówienie.",deClosed:"Zamówienia do Niemiec są tymczasowo wstrzymane. Produkty i ceny można nadal przeglądać."}
 };
 /* Shipping methods for the LT market (LP Express / Omniva / DPD Pickup / Venipak parcel lockers, courier). Shown only when the order app answers
@@ -257,6 +257,15 @@ const bx=()=>B[BB.lang()]||B.en;
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
+/* "Remind me once" checkbox under the e-mail field (unticked by default). The admin keeps its own copy of these texts as the consent record
+   (server/reminders.js CART_CONSENT) – change both together. */
+const REMT={
+lt:{cb:"Priminkite man vieną kartą el. paštu, jei nebaigsiu užsakymo",priv:"Privatumo politika"},
+de:{cb:"Erinnern Sie mich einmal per E-Mail, falls ich die Bestellung nicht abschließe",priv:"Datenschutzerklärung"},
+en:{cb:"Remind me once by email if I don’t finish my order",priv:"Privacy policy"},
+ru:{cb:"Напомните мне один раз по эл. почте, если я не завершу заказ",priv:"Политика конфиденциальности"},
+pl:{cb:"Przypomnijcie mi raz e-mailem, jeśli nie dokończę zamówienia",priv:"Polityka prywatności"}};
+const rt=()=>REMT[BB.lang()]||REMT.en;
 const sendTxt=()=>online()?s().send:xs().sendB;
 const MK=()=>BB.market()==="de"?"DE":"LT";
 /* DE užsakymus savininkas įjungia admin nustatymuose (orders_de_open) – iki LUCID registracijos jie sustabdyti: DE rinkoje prekes ir kainas matyti galima, užsakyti – ne.
@@ -309,6 +318,8 @@ css.textContent=`
 #co .sum li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #co .sum li.tot{border-bottom:0;font-size:18px}#co .sum li.tot span{color:var(--ink)}
 #co .acc{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:14.5px;line-height:1.45;cursor:pointer}
+#co .acc.rem{margin:-4px 0 14px;font-size:14px;color:var(--ink-2)}
+#co .acc.rem .nw{white-space:nowrap}
 #co .note{font-size:13.5px;color:var(--ink-3);margin:8px 0 0}
 #co .note.only{margin:4px 0 14px}
 #co .err{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg-2);font-size:14.5px}
@@ -424,6 +435,7 @@ function renderForm(err){
   <fieldset><legend>${esc(t.contact)}</legend>
     <label class="f"><span>${esc(t.name)}</span><input type="text" name="name" autocomplete="name" required maxlength="120" value="${v("name")}"></label>
     <label class="f"><span>${esc(t.email)}</span><input type="email" name="email" autocomplete="email" required maxlength="160" value="${v("email")}"></label>
+    ${cfg&&cfg.remind_cart?`<label class="acc rem"><input type="checkbox" name="remind"${rem.on?" checked":""}><span>${esc(rt().cb)} <span class="nw">(<button type="button" class="lnk" data-info="priv">${esc(rt().priv)}</button>)</span></span></label>`:""}
     <label class="f"><span>${esc(t.phone)}</span><input type="tel" name="phone" autocomplete="tel" required maxlength="40" value="${v("phone")}"></label>
   </fieldset>
   <fieldset><legend>${esc(t.dlv)}</legend>
@@ -589,6 +601,7 @@ function lockerSearch(car,q){
 }
 $("#coF").addEventListener("input",e=>{
   if(mode==="gift"){giftInput(e);return}
+  if(e.target.name==="email"){remLater();return}
   if(e.target.name!=="lq")return;
   const car=draft.delivery,q=e.target.value.trim();draft.lq=e.target.value;clearTimeout(lkTimer);
   if(q.length<2){lkSeq++;draft.lbusy=false;draft.lres=null;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML();return}
@@ -596,6 +609,7 @@ $("#coF").addEventListener("input",e=>{
 });
 $("#coF").addEventListener("change",e=>{
   if(mode==="gift"){giftChange(e);return}
+  if(e.target.name==="remind"){remToggle(e.target.checked);return}
   if(e.target.name==="locker"){const x=(draft.lres||[]).find(y=>y.id===e.target.value);if(x){draft.locker=x;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML()}return}
   if(e.target.name==="delivery"){
     const prev=draft.delivery;keep();
@@ -647,6 +661,7 @@ $("#coF").addEventListener("submit",async e=>{
   if(r.ok&&data.number){
     if(window.BBstats)BBstats.hit("order",{val:data.total_cents});
     if(body.promo_code)kalMark(body.promo_code);/* the cart's code reminder (paintGoal) stops */
+    remDone();/* the order app marks this e-mail's unfinished-order draft as ordered: no reminder */
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
@@ -659,6 +674,7 @@ $("#coF").addEventListener("submit",async e=>{
     draft={};renderOk(data);return}
   if(r.status===502&&data.error==="stripe_failed"&&data.number){
     /* online payment could not be started, but the order is saved: show it with the bank details */
+    remDone();
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     draft={};renderOk(data,xs().failed);return}
   const code=r.status===429?"rate":data.error;
@@ -956,6 +972,47 @@ function load(){
   loadShip();
 }
 load();
+
+/* ---------- unfinished order: "Remind me once by e-mail if I don't finish my order" ----------
+   Nothing is sent without the tick. Only while the box is ticked and the e-mail is valid, the order app (POST /api/public/cart-drafts) gets:
+   e-mail, language, market and the basket's item keys and quantities – no name, phone or address. Updated (debounced) when the basket or the
+   e-mail changes; an empty basket or unticking deletes the server record (unticking also forgets it here). A random browser ID (localStorage
+   bb_rem) is created only when the box is ticked. After an order the state is cleared (the order app stops the reminder itself). */
+const REM_K="bb_rem",REM_EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+let rem=(()=>{try{const o=JSON.parse(localStorage.getItem(REM_K)||"null");if(o&&o.on===true&&typeof o.bid==="string"&&/^[\w-]{16,64}$/.test(o.bid))return{on:true,bid:o.bid,email:typeof o.email==="string"?o.email:""}}catch(x){}return{on:false,bid:"",email:""}})();
+let remT=0,remSig="";
+function remSave(){try{if(rem.on)localStorage.setItem(REM_K,JSON.stringify({on:true,bid:rem.bid,email:rem.email}));else localStorage.removeItem(REM_K)}catch(x){}}
+function remBid(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>("0"+b.toString(16)).slice(-2)).join("")}
+function remPost(path,body){return fetch(API+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),keepalive:true})}
+function remSend(){
+  clearTimeout(remT);if(!rem.on||!cfg||!cfg.remind_cart)return;
+  const f=$("#coF"),inp=dl.open&&mode==="order"&&f&&f.elements&&f.elements.email;
+  const email=String(inp?inp.value:(draft.email||rem.email||"")).trim().toLowerCase();
+  const items=Array.from(BB.cart()).filter(([k,q])=>q>0&&BB.resolve(k)).slice(0,100).map(([k,q])=>({k,q:Math.min(99,q)}));
+  if(!items.length){if(remSig!=="-"){remSig="-";remPost("/api/public/cart-drafts/delete",{bid:rem.bid}).catch(()=>{remSig=""})}return}
+  if(!REM_EM.test(email)||email.length>160)return;
+  if(rem.email!==email){rem.email=email;remSave()}
+  const lang=BB.lang(),market=BB.market()==="de"?"de":"lt",sig=JSON.stringify([email,lang,market,items]);if(sig===remSig)return;remSig=sig;
+  remPost("/api/public/cart-drafts",{bid:rem.bid,email,lang,market,consent:true,items}).then(r=>{if(!r.ok)remSig=""}).catch(()=>{remSig=""});
+}
+function remLater(){clearTimeout(remT);if(rem.on)remT=setTimeout(remSend,1500)}
+function remToggle(on){
+  clearTimeout(remT);remSig="";
+  if(on){rem={on:true,bid:rem.bid||remBid(),email:""};remSave();remSend();return}
+  const bid=rem.bid;rem={on:false,bid:"",email:""};remSave();
+  if(bid)remPost("/api/public/cart-drafts/delete",{bid}).catch(()=>{});
+}
+function remDone(){clearTimeout(remT);remSig="";rem={on:false,bid:"",email:""};remSave()}
+BB.on("cart",remLater);BB.on("market",remLater);BB.on("lang",remLater);
+/* the reminder e-mail's link ?krepselis=<token>: the basket is restored from the order app and opened; the token leaves the address bar at once */
+function cartRestore(tok){
+  fetch(API+"/api/public/cart-drafts/restore?t="+encodeURIComponent(tok),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{
+    if(!d||!Array.isArray(d.items))return;
+    d.items.forEach(x=>{if(!x||typeof x.k!=="string"||!BB.resolve(x.k))return;const q=Math.max(1,Math.min(99,x.q|0)),cur=BB.cart().get(x.k)||0;if(q>cur)BB.setQty(x.k,q)});
+    const go=()=>setTimeout(()=>{if(!document.querySelector("dialog[open]"))BB.openCart()},300);
+    if(document.readyState==="complete")go();else addEventListener("load",go);
+  }).catch(()=>{});
+}
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){if(mode==="gift"){keepGift();renderGift()}else{keep();renderForm()}}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
 BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setButton()});BB.on("cart",rerender);
 
@@ -975,7 +1032,7 @@ function renderRet(){
       (cards.length?cardsHTML(cards):isG?`<p class="note">${esc(g.cardsWait)}</p>`:"");
   }else{
     const bank=st&&st.found&&st.pay&&st.pay.iban?bankHTML(st.pay,st.total_cents):"";
-    const msg=bank?xt.cancP:st&&st.found&&st.cancelled?xt.cancDone:st&&st.found&&st.pending?xt.cancPend:xt.cancNo;
+    const msg=bank?xt.cancP:st&&st.found&&st.cancelled?xt.cancDone:st&&st.found&&st.pending?xt.cancPend:xt.cancNo.replace("{h}",String((cfg&&cfg.unpaid_cancel_h)||72));
     h=`<h3>${esc(xt.cancT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(ret.nr)}</p><p>${esc(msg)}</p>${part}${bank&&isG?`<p class="note">${esc(g.cardsWait)}</p>`:""}${bank}`;
   }
   $("#coT").textContent=isG?g.t:t.t;$("#coBack").hidden=isG;
@@ -1016,6 +1073,11 @@ addEventListener("pageshow",e=>{
 (function(){
   try{
     const u=new URLSearchParams(location.search),nr=(u.get("order")||"").toUpperCase(),flag=u.get("paid");
+    if(u.has("krepselis")){/* runs before the deferred scripts (stats.js): the token never reaches statistics or a bookmark */
+      const tok=u.get("krepselis")||"";u.delete("krepselis");const q=u.toString();
+      history.replaceState(history.state,"",location.pathname+(q?"?"+q:"")+location.hash);
+      if(/^[\w-]{20,64}$/.test(tok))cartRestore(tok);
+    }
     /* order numbers BB-2026-001; a voucher purchase may use its own prefix (e.g. DK-2026-001) – a voucher CODE (BB-7K3P-Q9XM) never matches */
     if(/^[A-Z]{2,4}-\d{4}-\d{3,}$/.test(nr)&&(flag==="0"||flag==="1")){
       u.delete("order");u.delete("paid");const q=u.toString();
