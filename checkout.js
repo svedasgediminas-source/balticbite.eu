@@ -977,11 +977,12 @@ load();
    Nothing is sent without the tick. Only while the box is ticked and the e-mail is valid, the order app (POST /api/public/cart-drafts) gets:
    e-mail, language, market and the basket's item keys and quantities – no name, phone or address. Updated (debounced) when the basket or the
    e-mail changes; an empty basket or unticking deletes the server record (unticking also forgets it here). A random browser ID (localStorage
-   bb_rem) is created only when the box is ticked. After an order the state is cleared (the order app stops the reminder itself). */
-const REM_K="bb_rem",REM_EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-let rem=(()=>{try{const o=JSON.parse(localStorage.getItem(REM_K)||"null");if(o&&o.on===true&&typeof o.bid==="string"&&/^[\w-]{16,64}$/.test(o.bid))return{on:true,bid:o.bid,email:typeof o.email==="string"?o.email:""}}catch(x){}return{on:false,bid:"",email:""}})();
+   bb_rem) is created only when the box is ticked. After an order the state is cleared (the order app stops the reminder itself). The tick is
+   remembered here for 7 days at most (then the box is unticked again), so one tick never keeps producing reminders. */
+const REM_K="bb_rem",REM_EM=/^[^\s@]+@[^\s@]+\.[^\s@]+$/,REM_TTL=7*864e5;
+let rem=(()=>{try{const o=JSON.parse(localStorage.getItem(REM_K)||"null");if(o&&o.on===true&&typeof o.bid==="string"&&/^[\w-]{16,64}$/.test(o.bid)&&typeof o.at==="number"&&Date.now()-o.at<REM_TTL)return{on:true,bid:o.bid,email:typeof o.email==="string"?o.email:"",at:o.at};localStorage.removeItem(REM_K)}catch(x){}return{on:false,bid:"",email:""}})();
 let remT=0,remSig="";
-function remSave(){try{if(rem.on)localStorage.setItem(REM_K,JSON.stringify({on:true,bid:rem.bid,email:rem.email}));else localStorage.removeItem(REM_K)}catch(x){}}
+function remSave(){try{if(rem.on)localStorage.setItem(REM_K,JSON.stringify({on:true,bid:rem.bid,email:rem.email,at:rem.at}));else localStorage.removeItem(REM_K)}catch(x){}}
 function remBid(){const a=new Uint8Array(18);crypto.getRandomValues(a);return Array.from(a,b=>("0"+b.toString(16)).slice(-2)).join("")}
 function remPost(path,body){return fetch(API+path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body),keepalive:true})}
 function remSend(){
@@ -998,7 +999,7 @@ function remSend(){
 function remLater(){clearTimeout(remT);if(rem.on)remT=setTimeout(remSend,1500)}
 function remToggle(on){
   clearTimeout(remT);remSig="";
-  if(on){rem={on:true,bid:rem.bid||remBid(),email:""};remSave();remSend();return}
+  if(on){rem={on:true,bid:rem.bid||remBid(),email:"",at:Date.now()};remSave();remSend();return}
   const bid=rem.bid;rem={on:false,bid:"",email:""};remSave();
   if(bid)remPost("/api/public/cart-drafts/delete",{bid}).catch(()=>{});
 }
