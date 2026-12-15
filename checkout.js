@@ -254,6 +254,19 @@ const pt=()=>P[BB.lang()]||P.en;
 const cartSig=ls=>ls.map(l=>l.sku+"*"+l.qty).join(",");
 const promoPartHTML=c=>Number.isInteger(c)&&c>0?`<p class="note">${esc(pt().part.replace("{x}",eur(c)))}</p>`:"";
 const bx=()=>B[BB.lang()]||B.en;
+/* small cart (LT): items below small_lt_cents -> + small_fee_cents on delivery (no order minimum). BS – product line suffix, BN – order form note */
+const BS={lt:"užsakymui iki {m} +{f}",de:"Bestellung unter {m}: +{f}",en:"orders under {m}: +{f}",ru:"заказ до {m}: +{f}",pl:"zamówienie poniżej {m}: +{f}"};
+const BN={lt:"Užsakymui iki {m} prie pristatymo pridedama {f}. Pridėk prekių dar už {x} – pristatymas atpigs.",
+  de:"Bei Bestellungen unter {m} kommen {f} zum Versand hinzu. Noch {x} – dann entfällt der Aufschlag.",
+  en:"Orders under {m} add {f} to delivery. Add {x} more and delivery gets cheaper.",
+  ru:"Для заказа до {m} к доставке добавляется {f}. Добавьте ещё {x} – и доставка подешевеет.",
+  pl:"Przy zamówieniu poniżej {m} do dostawy doliczamy {f}. Dodaj jeszcze {x}, a dostawa stanieje."};
+/* {lim, fee} from /api/public/shipping (or /api/public/config LT); null = not used */
+function smallCfg(){if(MK()!=="LT")return null;
+  const lt=cfg&&cfg.LT,lim=ship&&Number.isInteger(ship.smallC)?ship.smallC:lt&&Number.isInteger(lt.small_cents)?lt.small_cents:0,
+    fee=ship&&Number.isInteger(ship.smallFee)?ship.smallFee:lt&&Number.isInteger(lt.small_fee_cents)?lt.small_fee_cents:0;
+  return lim>0&&fee>0?{lim,fee}:null}
+const smallFee=items=>{const c=smallCfg();return c&&items<c.lim?c.fee:0};
 const hs=()=>H[BB.lang()]||H.en;
 const s=()=>S[BB.lang()]||S.en;
 const xs=()=>X[BB.lang()]||X.en;
@@ -399,7 +412,8 @@ function cleanShip(d){
   if(!ms.length)return null;
   const l=d.lockers&&typeof d.lockers==="object"?d.lockers:{};
   return{methods:ms,lockers:{lpexpress:l.lpexpress===true,omniva:l.omniva===true,dpd:l.dpd===true,venipak:l.venipak===true},freeSet:Number.isInteger(d.free_lt_cents)&&d.free_lt_cents>=0,free:d.free_lt_cents,
-    bulky:new Set(Array.isArray(d.bulky)?d.bulky.filter(k=>typeof k==="string"):[]),bulkyC:Number.isInteger(d.bulky_cents)&&d.bulky_cents>=0?d.bulky_cents:null};
+    bulky:new Set(Array.isArray(d.bulky)?d.bulky.filter(k=>typeof k==="string"):[]),bulkyC:Number.isInteger(d.bulky_cents)&&d.bulky_cents>=0?d.bulky_cents:null,
+    smallC:Number.isInteger(d.small_lt_cents)&&d.small_lt_cents>=0?d.small_lt_cents:null,smallFee:Number.isInteger(d.small_fee_cents)&&d.small_fee_cents>=0?d.small_fee_cents:null};
 }
 function loadShip(){
   return fetch(API+"/api/public/shipping").then(r=>r.ok?r.json():null).then(d=>{
@@ -417,8 +431,8 @@ const cartBulky=()=>shipNew()&&Array.from(BB.cart().keys()).some(keyBulky);
 /* null = this method is not possible (a big item and a parcel locker) */
 function shipCents(items,dlv,bulky){
   if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;if(bulky&&isLocker(dlv))return null;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */
-    if(fr&&items>=fr)return 0;return bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents}
-  const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents}
+    if(fr&&items>=fr)return 0;return (bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents)+smallFee(items)}
+  const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents+smallFee(items)}
 function keep(){const f=$("#coF");if(mode!=="order"||!f||!f.elements.name||f.querySelector(".ok"))return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value;
   if(f.elements.accept)draft.accept=f.elements.accept.checked;if(f.elements.gcode)draft.gcode=f.elements.gcode.value;const gc=f.querySelector("details.gc");if(gc)draft.gcOpen=gc.open}
 const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
@@ -453,6 +467,7 @@ function renderForm(err){
   <fieldset><legend>${esc(t.dlv)}</legend>
     ${opts.map(o=>{const p=shipCents(items,o,bulky),off=p===null;return `<label class="opt${off?" off":""}"><input type="radio" name="delivery" value="${o}"${o===dlv?" checked":""}${off?" disabled":""}><span>${esc(nw?h.m[o]:t[o])}</span><b>${off?esc(bx().noFit):p?eur(p):esc(t.free)}</b></label>`}).join("")}
     ${bulky?`<p class="note">${esc(bx().note)}</p>`:""}
+    ${sh&&smallFee(items)?`<p class="note">${esc((BN[BB.lang()]||BN.en).replace("{m}",eur0(smallCfg().lim)).replace("{f}",eur0(smallCfg().fee)).replace("{x}",eur(smallCfg().lim-items)))}</p>`:""}
     ${nw?`<p class="note only">${esc(h.onlyLt)}</p>`:""}
     <div id="coAddr"></div>
   </fieldset>
@@ -935,12 +950,15 @@ BB.checkout=function(opener){
 /* ---------- delivery price line under the product and in the cart (LT market; prices and the big-item list from the order app) ---------- */
 function priceLine(bulky,kind){
   if(!shipNew())return"";
+  /* cart: the prices for this cart (+ the small-cart fee while it applies); product: the base prices and the fee as a note */
+  const add=kind==="cart"?smallFee(lines().reduce((a,l)=>a+l.cents*l.qty,0)):0;
   const b=bx(),lk=ship.methods.filter(m=>isLocker(m.id)),co=ship.methods.find(m=>!isLocker(m.id));
-  const c=co?(bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,co.price_cents):co.price_cents):null;
+  const c=co?(bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,co.price_cents):co.price_cents)+add:null;
   let t="";
   if(bulky){if(c==null)return"";t=b[kind+"Big"].replace("{c}",eur(c))}
-  else{const l=lk.length?Math.min(...lk.map(m=>m.price_cents)):null;if(l==null||c==null)return"";t=b[kind].replace("{l}",eur(l)).replace("{c}",eur(c))}
-  const fr=ship.freeSet?ship.free:0;
+  else{const l=lk.length?Math.min(...lk.map(m=>m.price_cents))+add:null;if(l==null||c==null)return"";t=b[kind].replace("{l}",eur(l)).replace("{c}",eur(c))}
+  const fr=ship.freeSet?ship.free:0,sc=smallCfg();
+  if(kind==="pd"&&sc)t+=" · "+(BS[BB.lang()]||BS.en).replace("{m}",eur0(sc.lim)).replace("{f}",eur0(sc.fee));
   if(kind==="pd"&&fr)t+=" · "+b.free.replace("{f}",fr%100?eur(fr):eur(fr).replace(/[.,]00(?!\d)/,""));/* "79 €" like the rest of the site */
   return t;
 }
@@ -977,11 +995,11 @@ function xmasEl(id,after){let e=document.getElementById(id);if(e)return e;
    Only texts: the discount itself is checked by the order app. Hidden once the code is applied in the order form or an order with it
    was sent from this browser (localStorage bb_promo_used). Keep KAL equal to the code's settings in admin ("Kodai") and pasiulymas.js. */
 const KAL={code:"KALEDOS",pct:10,min:4000,end:"2026-12-24"};
-const GT={lt:{min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −10 % su kodu {c} liko {x}",ok:"Atsiskaitydamas įvesk {c} – sutaupysi iki {x}",no:"akcijinėms prekėms netaikoma"},
-  en:{min:"{x} left to the minimum order value ({m})",left:"{x} more for −10% with code {c}",ok:"Enter {c} at checkout – save up to {x}",no:"not valid on sale items"},
-  ru:{min:"До минимальной суммы заказа ({m}) осталось {x}",left:"До −10 % по коду {c} осталось {x}",ok:"При оформлении введите {c} – сэкономите до {x}",no:"на товары по акции не распространяется"},
-  pl:{min:"Do minimalnej wartości zamówienia ({m}) brakuje {x}",left:"Do −10% z kodem {c} brakuje {x}",ok:"Przy zamówieniu wpisz {c} – zaoszczędzisz do {x}",no:"nie dotyczy produktów w promocji"},
-  de:{min:"Bis zum Mindestbestellwert ({m}) fehlen noch {x}",left:"Noch {x} bis −10 % mit dem Code {c}",ok:"Gib an der Kasse {c} ein – du sparst bis zu {x}",no:"nicht für reduzierte Artikel"}};
+const GT={lt:{small:"Pridėk dar {x} – pristatymas atpigs {f}",min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −10 % su kodu {c} liko {x}",ok:"Atsiskaitydamas įvesk {c} – sutaupysi iki {x}",no:"akcijinėms prekėms netaikoma"},
+  en:{small:"Add {x} more – delivery gets {f} cheaper",min:"{x} left to the minimum order value ({m})",left:"{x} more for −10% with code {c}",ok:"Enter {c} at checkout – save up to {x}",no:"not valid on sale items"},
+  ru:{small:"Добавьте ещё {x} – доставка подешевеет на {f}",min:"До минимальной суммы заказа ({m}) осталось {x}",left:"До −10 % по коду {c} осталось {x}",ok:"При оформлении введите {c} – сэкономите до {x}",no:"на товары по акции не распространяется"},
+  pl:{small:"Dodaj jeszcze {x} – dostawa stanieje o {f}",min:"Do minimalnej wartości zamówienia ({m}) brakuje {x}",left:"Do −10% z kodem {c} brakuje {x}",ok:"Przy zamówieniu wpisz {c} – zaoszczędzisz do {x}",no:"nie dotyczy produktów w promocji"},
+  de:{small:"Noch {x} – der Versand wird {f} günstiger",min:"Bis zum Mindestbestellwert ({m}) fehlen noch {x}",left:"Noch {x} bis −10 % mit dem Code {c}",ok:"Gib an der Kasse {c} ein – du sparst bis zu {x}",no:"nicht für reduzierte Artikel"}};
 /* a variant on a price promotion now (catalog-lt.js akc, same dates as index.html akcList and the order app's "sale") */
 function akcSku(sku){const a=window.CATALOG_LT&&window.CATALOG_LT.akc,l=Array.isArray(a)?a:a?[a]:[],t=vDay();
   return l.some(x=>x&&x.sku&&Object.prototype.hasOwnProperty.call(x.sku,sku)&&!(x.iki&&t>x.iki)&&!(x.nuo&&t<x.nuo))}
@@ -998,7 +1016,9 @@ function paintGoal(){
   const items=ls.reduce((a,l)=>a+l.cents*l.qty,0),min=cfg&&cfg.LT&&Number.isInteger(cfg.LT.min_cents)?cfg.LT.min_cents:0;
   let h="";
   if(ls.length){
+    const sc=smallCfg();
     if(min&&items<min)h=row("u-info",fill(g.min,eur(min-items)));/* below the minimum: only this line (the cart stays short) */
+    else if(sc&&items<sc.lim)h=row("u-truck",fill(g.small,eur(sc.lim-items)).replace("{f}",`<b>${esc(eur0(sc.fee))}</b>`));/* small cart: how much is left to the cheaper delivery */
     else if(vDay()<=KAL.end&&!kalUsed()){
       /* only promotion items in the cart: the code gives nothing – no line */
       const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
