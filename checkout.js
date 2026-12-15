@@ -327,6 +327,18 @@ css.textContent=`
 #co .co-foot .btn{width:100%;min-height:50px}
 #co .hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 #co .ok{padding-top:18px}
+#co .sv{margin:22px 0 4px;padding:16px 0 0;border-top:1px solid var(--line)}
+#co .sv h4{font:600 16px/1.3 var(--fb);margin:0}
+#co .sv .q{margin:12px 0 6px;font-size:14.5px;color:var(--ink-2)}
+#co .sv .ch{display:flex;flex-wrap:wrap;gap:6px}
+#co .sv .ch button{min-height:40px;padding:6px 12px;border:1px solid var(--line-2);border-radius:3px;background:var(--surface);color:var(--ink);font:500 14px/1.2 var(--fb);cursor:pointer}
+#co .sv .ch button[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);background:var(--bg-2)}
+#co .sv .st{display:flex;gap:2px}
+#co .sv .st button{width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;color:var(--line-2);font-size:30px;line-height:1}
+#co .sv .st button.on{color:var(--accent)}
+#co .sv .go{margin-top:14px}
+#co .sv .m{margin:10px 0 0;font-size:14px;color:var(--ink-2)}
+#co .sv .m:empty{display:none}
 #co .ok .nr{font:600 34px/1.1 var(--fh);margin:6px 0 14px;font-variant-numeric:tabular-nums}
 #co dl.pay{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14.5px}
 #co dl.pay dt{color:var(--ink-2)}#co dl.pay dd{margin:0;font-weight:600;word-break:break-word}
@@ -564,6 +576,42 @@ function bankHTML(pay,total){
   const t=s();
   return pay&&pay.iban?`<h3>${esc(t.payT)}</h3><dl class="pay"><dt>${esc(t.recv)}</dt><dd>${esc(pay.receiver||"")}</dd><dt>IBAN</dt><dd>${esc(pay.iban)}</dd>${pay.bank?`<dt>${esc(t.bankL||"Bank")}</dt><dd>${esc(pay.bank)}</dd>`:""}<dt>${esc(t.purpose)}</dt><dd>${esc(pay.purpose)}</dd><dt>${esc(t.amount)}</dt><dd>${eur(total)}</dd></dl>`:"";
 }
+/* ---------- short survey on the thank-you screen (optional; 2 questions; one answer per order) ----------
+   POST /api/public/survey {number, email, source, ease, lang} – the order app checks the order no. + e-mail. Nothing is sent unless the buyer presses "Send". */
+const SVT={
+  lt:{h:"Du trumpi klausimai (nebūtina)",q1:"Kaip sužinojai apie BalticBite?",q2:"Kaip lengva buvo užsisakyti?",src:{facebook:"Facebook",instagram:"Instagram",google:"Google",kainos:"Kainų palyginimas",draugai:"Draugai, pažįstami",kita:"Kita"},of:"{n} iš 5",send:"Siųsti atsakymus",need:"Pasirink bent vieną atsakymą.",ok:"Ačiū už atsakymus!",err:"Nepavyko išsiųsti. Bandyk dar kartą."},
+  en:{h:"Two quick questions (optional)",q1:"How did you hear about BalticBite?",q2:"How easy was it to order?",src:{facebook:"Facebook",instagram:"Instagram",google:"Google",kainos:"Price comparison",draugai:"Friends",kita:"Other"},of:"{n} of 5",send:"Send answers",need:"Choose at least one answer.",ok:"Thank you for your answers!",err:"Could not send. Try again."},
+  ru:{h:"Два коротких вопроса (необязательно)",q1:"Как вы узнали о BalticBite?",q2:"Насколько легко было оформить заказ?",src:{facebook:"Facebook",instagram:"Instagram",google:"Google",kainos:"Сравнение цен",draugai:"Друзья, знакомые",kita:"Другое"},of:"{n} из 5",send:"Отправить ответы",need:"Выберите хотя бы один ответ.",ok:"Спасибо за ответы!",err:"Не удалось отправить. Попробуйте ещё раз."},
+  pl:{h:"Dwa krótkie pytania (opcjonalnie)",q1:"Skąd wiesz o BalticBite?",q2:"Jak łatwo było złożyć zamówienie?",src:{facebook:"Facebook",instagram:"Instagram",google:"Google",kainos:"Porównywarka cen",draugai:"Znajomi",kita:"Inne"},of:"{n} z 5",send:"Wyślij odpowiedzi",need:"Wybierz co najmniej jedną odpowiedź.",ok:"Dziękujemy za odpowiedzi!",err:"Nie udało się wysłać. Spróbuj ponownie."},
+  de:{h:"Zwei kurze Fragen (freiwillig)",q1:"Wie bist du auf BalticBite aufmerksam geworden?",q2:"Wie einfach war die Bestellung?",src:{facebook:"Facebook",instagram:"Instagram",google:"Google",kainos:"Preisvergleich",draugai:"Freunde, Bekannte",kita:"Sonstiges"},of:"{n} von 5",send:"Antworten senden",need:"Wähle mindestens eine Antwort.",ok:"Danke für deine Antworten!",err:"Senden fehlgeschlagen. Versuche es erneut."}
+};
+const svt=()=>SVT[BB.lang()]||SVT.en;
+let SV={nr:"",e:"",src:"",ease:0};
+function svOrder(nr,e){if(typeof nr==="string"&&typeof e==="string"&&e)SV={nr,e,src:"",ease:0}}
+function svDone(nr){try{return sessionStorage.getItem("bbSv:"+nr)==="1"}catch(x){return false}}
+function svMount(nr){
+  const box=$("#coF .ok");if(!box||!nr||SV.nr!==nr||!SV.e||svDone(nr)||box.querySelector(".sv"))return;
+  const t=svt(),d=document.createElement("div");d.className="sv";d.setAttribute("role","group");d.setAttribute("aria-labelledby","svH");
+  d.innerHTML=`<h4 id="svH">${esc(t.h)}</h4><p class="q" id="svQ1">${esc(t.q1)}</p><div class="ch" role="group" aria-labelledby="svQ1">${Object.keys(t.src).map(k=>`<button type="button" data-svs="${k}" aria-pressed="${SV.src===k}">${esc(t.src[k])}</button>`).join("")}</div>
+<p class="q" id="svQ2">${esc(t.q2)}</p><div class="st" role="group" aria-labelledby="svQ2">${[1,2,3,4,5].map(v=>`<button type="button" data-sve="${v}" class="${v<=SV.ease?"on":""}" aria-pressed="${v===SV.ease}" aria-label="${esc(t.of.replace("{n}",v))}">★</button>`).join("")}</div>
+<button type="button" class="btn btn-q go" data-svsend>${esc(t.send)}</button><p class="m" role="status"></p>`;
+  box.appendChild(d);
+}
+document.addEventListener("click",async e=>{
+  const sv=e.target.closest&&e.target.closest("#coF .sv");if(!sv)return;
+  const s1=e.target.closest("[data-svs]"),s2=e.target.closest("[data-sve]"),go=e.target.closest("[data-svsend]"),m=sv.querySelector(".m");
+  if(s1){SV.src=SV.src===s1.dataset.svs?"":s1.dataset.svs;sv.querySelectorAll("[data-svs]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.svs===SV.src)));m.textContent="";return}
+  if(s2){SV.ease=+s2.dataset.sve;sv.querySelectorAll("[data-sve]").forEach(b=>{const v=+b.dataset.sve;b.classList.toggle("on",v<=SV.ease);b.setAttribute("aria-pressed",String(v===SV.ease))});m.textContent="";return}
+  if(!go)return;
+  const t=svt();if(!SV.src&&!SV.ease){m.textContent=t.need;return}
+  go.disabled=true;
+  try{
+    const r=await fetch(API+"/api/public/survey",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({number:SV.nr,email:SV.e,source:SV.src||undefined,ease:SV.ease||undefined,lang:BB.lang()})});
+    if(!r.ok)throw 0;
+    try{sessionStorage.setItem("bbSv:"+SV.nr,"1")}catch(x){}
+    sv.innerHTML=`<p class="m" role="status" tabindex="-1">${esc(t.ok)}</p>`;const p=sv.querySelector(".m");if(p)p.focus();
+  }catch(x){go.disabled=false;m.textContent=t.err}
+});
 function renderOk(r,warn){
   const t=s();
   $("#coT").textContent=t.t;
@@ -575,6 +623,7 @@ function renderOk(r,warn){
     ${promoPartHTML(r.promo_cents)}${giftPartHTML(r.gift_cents)}
     ${bankHTML(pay,r.total_cents)}
   </div>`;
+  svMount(r.number);
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
 const giftPartHTML=c=>Number.isInteger(c)&&c>0?`<p class="note">${esc(gt().giftPart.replace("{x}",eur(c)))}</p>`:"";
@@ -586,6 +635,7 @@ function renderGiftPaid(r){
     <h3>${esc(xs().paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     <p>${esc(gt().paidGiftP)}</p>${giftPartHTML(r.gift_cents)}
   </div>`;
+  svMount(r.number);
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
@@ -663,6 +713,7 @@ $("#coF").addEventListener("submit",async e=>{
     if(body.promo_code)kalMark(body.promo_code);/* the cart's code reminder (paintGoal) stops */
     remDone();/* the order app marks this e-mail's unfinished-order draft as ordered: no reminder */
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
+    svOrder(data.number,body.email);/* the thank-you survey (optional) needs the order no. + e-mail */
     if(data.pay_method==="gift"||(data.total_cents===0&&data.paid===true)){draft={};renderGiftPaid(data);return}
     if(wantOnline&&typeof data.url==="string"&&/^https:\/\//.test(data.url)){
       /* the order exists (status "new") until the webhook confirms the payment; the return page needs the e-mail to ask for its status */
@@ -676,6 +727,7 @@ $("#coF").addEventListener("submit",async e=>{
     /* online payment could not be started, but the order is saved: show it with the bank details */
     remDone();
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
+    svOrder(data.number,body.email);
     draft={};renderOk(data,xs().failed);return}
   const code=r.status===429?"rate":data.error;
   /* the voucher was refused (gift_invalid | gift_expired | gift_used): the message goes next to the code field, the code stays typed in */
@@ -1038,6 +1090,7 @@ function renderRet(){
   }
   $("#coT").textContent=isG?g.t:t.t;$("#coBack").hidden=isG;
   $("#coF").innerHTML=`<div class="ok" role="status" data-ret="${esc(ret.nr)}">${h}</div>`;
+  if(!isG&&(confirmed||ret.flag==="1"))svMount(ret.nr);
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
@@ -1052,7 +1105,7 @@ async function orderStatus(nr,email){
 }
 async function showReturn(nr,flag){
   let email="",gift=false;
-  try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string"){email=o.e;gift=!!o.g}}catch(x){}
+  try{const o=JSON.parse(sessionStorage.getItem("bbOrder")||"null");if(o&&o.n===nr&&typeof o.e==="string"){email=o.e;gift=!!o.g;if(!gift)svOrder(nr,email)}}catch(x){}
   const ask=async()=>{if(!email)return null;try{return await (flag==="0"?payCancel:orderStatus)(nr,email)}catch(x){return null}};
   ret={nr,flag,st:await ask(),g:gift};
   renderRet();

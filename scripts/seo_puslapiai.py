@@ -9,6 +9,10 @@ catalog-lt.js) sugeneruoja:
   sitemap.xml             – pagrindinis + kategorijos + prekės
 Prekė, kurios nė vienas variantas neturi kainos („Kaina netrukus“), nededama. Kainų akcija (catalog-lt.js `akc`)
 rodoma perbraukta buvusia kaina, kol galioja.
+Pirkėjų atsiliepimai (tik paskelbti, iš admin.balticbite.eu viešo API): prekės puslapyje matomas vidurkis ir iki 10
+naujausių atsiliepimų su žyme „Patvirtintas pirkimas“, o Product JSON-LD – aggregateRating + review (Google žvaigždutės).
+Jei API nepasiekiamas – puslapiai sugeneruojami be atsiliepimų (įspėjama). Paleisti ir paskelbus naujus atsiliepimus.
+Kitas API (vietinis bandymas): BB_API=http://localhost:3100 python -I -X utf8 scripts/seo_puslapiai.py
 
 PALEISTI KASKART pakeitus katalogą (kainas, likučius, prekes), kitaip puslapiuose liks senos kainos:
   python -I -X utf8 scripts/seo_puslapiai.py
@@ -21,6 +25,8 @@ import re
 import shutil
 import sys
 import unicodedata
+import urllib.parse
+import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://balticbite.eu'
@@ -95,8 +101,69 @@ CSS = ('*{box-sizing:border-box}body{margin:0;font:16px/1.55 "Segoe UI",system-u
        '.ok{color:#2E6B3A}.no{color:#8A3B12}.vat{font-size:13px;color:#46534F}'
        '.btn{display:inline-block;background:#F26A1B;color:#14211D;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:4px;margin:14px 0}'
        'table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}td,th{border-bottom:1px solid #E2E5E1;padding:8px 6px;text-align:left;vertical-align:top}'
+       '.rv h2{margin:0 0 6px}.rv .st{color:#F26A1B;letter-spacing:1px}.rv ul{list-style:none;padding:0;margin:8px 0 0}.rv li{padding:10px 0;border-top:1px solid #E2E5E1}.rv li p{margin:4px 0 0}.rv .vf{color:#2E7D4F;font-weight:600}.rv .note{font-size:13px;color:#5A6B66}'
        'td.n{white-space:nowrap;text-align:right}ul.pl{list-style:none;padding:0;margin:0;columns:2 320px;column-gap:28px}ul.pl li{break-inside:avoid;padding:5px 0;border-bottom:1px solid #E2E5E1}'
        'ul.pl span{float:right;color:#46534F;margin-left:8px}ul.cats{padding-left:18px;columns:2 260px}footer{font-size:13px;margin-top:30px}')
+
+
+API = os.environ.get('BB_API') or 'https://admin.balticbite.eu'
+RV_SHOW = 10
+
+
+def api_json(path):
+    req = urllib.request.Request(API + path, headers={'Accept': 'application/json', 'User-Agent': 'balticbite-seo/1'})
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return json.loads(r.read().decode('utf-8'))
+
+
+def load_reviews():
+    """{raktas: {'avg', 'n', 'items': [{r, t, name, d}]}} – tik paskelbti atsiliepimai. Klaida – tuščias žodynas."""
+    try:
+        summ = api_json('/api/public/reviews/summary')
+    except Exception as e:  # noqa: BLE001
+        print(f'ĮSPĖJIMAS: atsiliepimų gauti nepavyko ({e}) – puslapiai be atsiliepimų', file=sys.stderr)
+        return {}
+    out = {}
+    for k, v in (summ or {}).items():
+        if not (isinstance(v, list) and len(v) == 2 and v[1]):
+            continue
+        try:
+            d = api_json('/api/public/reviews?k=' + urllib.parse.quote(k))
+        except Exception as e:  # noqa: BLE001
+            print(f'ĮSPĖJIMAS: {k} atsiliepimai negauti ({e})', file=sys.stderr)
+            continue
+        if d.get('n'):
+            out[k] = d
+    return out
+
+
+def rv_word(n):
+    return 'atsiliepimas' if n % 10 == 1 and n % 100 != 11 else 'atsiliepimų' if n % 10 == 0 or 11 <= n % 100 <= 19 else 'atsiliepimai'
+
+
+def stars(r):
+    r = max(0, min(5, round(r)))
+    return '★' * r + '☆' * (5 - r)
+
+
+def rv_block(rv):
+    """Matoma puslapio dalis (Google reikalauja, kad JSON-LD įvertinimai būtų matomi) + JSON-LD laukai."""
+    avg, n = rv['avg'], rv['n']
+    lis = ''.join(
+        f'<li><span class="st" aria-label="{x["r"]} iš 5">{stars(x["r"])}</span> <b>{esc(x.get("name") or "Pirkėjas")}</b>'
+        f' <small>{esc(x.get("d") or "")} · <span class="vf">✓ Patvirtintas pirkimas</span></small>'
+        + (f'<p>{esc(x["t"])}</p>' if x.get('t') else '') + '</li>'
+        for x in rv['items'][:RV_SHOW])
+    html_ = (f'<section class="rv"><h2>Pirkėjų atsiliepimai</h2><p class="avg"><span class="st">{stars(avg)}</span> '
+             f'<b>{("%.1f" % avg).replace(".", ",")}</b> iš 5 · {n} {rv_word(n)}</p><ul>{lis}</ul>'
+             '<p class="note">Atsiliepimus palieka tik pirkėjai: nuorodą įvertinti jie gauna el. paštu po užsakymo. '
+             'Skelbiame visus atsiliepimus – ir teigiamus, ir neigiamus. Už bet kokį įvertinimą pirkėjas gauna −5 % nuolaidos kodą kitam pirkiniui.</p></section>')
+    ld = {'aggregateRating': {'@type': 'AggregateRating', 'ratingValue': avg, 'ratingCount': n, 'bestRating': 5, 'worstRating': 1},
+          'review': [{'@type': 'Review', 'author': {'@type': 'Person', 'name': x.get('name') or 'Pirkėjas'},
+                      'datePublished': x.get('d') or TODAY,
+                      'reviewRating': {'@type': 'Rating', 'ratingValue': x['r'], 'bestRating': 5, 'worstRating': 1},
+                      **({'reviewBody': x['t']} if x.get('t') else {})} for x in rv['items'][:RV_SHOW]]}
+    return html_, ld
 
 
 def page(title, desc, canon, body, ld, img=''):
@@ -167,6 +234,7 @@ def main():
     akc = ext.get('akc')
     cslug = [slug(c['lt'][0]) for c in cats]
     prods = base['p'] + ext['p']
+    reviews = load_reviews()
     for d in ('p', 'k'):
         shutil.rmtree(os.path.join(ROOT, d), ignore_errors=True)
     bycat = {i: [] for i in range(len(cats))}
@@ -210,6 +278,10 @@ def main():
             prod['image'] = img
         if brand:
             prod['brand'] = {'@type': 'Brand', 'name': brand}
+        rv_html = ''
+        if key in reviews:
+            rv_html, rv_ld = rv_block(reviews[key])
+            prod.update(rv_ld)
         crumbs = [{'@type': 'ListItem', 'position': 1, 'name': 'BalticBite', 'item': SITE + '/'}]
         if c0:
             crumbs.append({'@type': 'ListItem', 'position': 2, 'name': cats[c0[0]]['lt'][0], 'item': f'{SITE}/k/{cslug[c0[0]]}/'})
@@ -232,7 +304,7 @@ def main():
                 + (f'<p>{esc(desc)}</p>' if desc else '') + (f'<ul>{specs}</ul>' if specs else '')
                 + (f'<p>Pardavimo vienetas: {esc(L["u"])}</p>' if L.get('u') else '')
                 + (f'<table><thead><tr><th>{esc(L.get("vl") or "Variantas")}</th><th class="n">Kaina</th><th></th></tr></thead><tbody>{rows}</tbody></table>' if len(vs) > 1 else '')
-                + '</div></div>')
+                + '</div></div>' + (f'<div class="card">{rv_html}</div>' if rv_html else ''))
         title = f'{name} – {"nuo " if len(set(prices)) > 1 else ""}{money(mn)} | BalticBite'
         d = os.path.join(ROOT, 'p', key)
         os.makedirs(d, exist_ok=True)
@@ -270,7 +342,7 @@ def main():
     sm += [f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>weekly</changefreq><priority>0.6</priority></url>' for u in urls]
     sm.append('</urlset>')
     open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write('\n'.join(sm) + '\n')
-    print(f'prekių puslapių: {n}, kategorijų: {len(curls)}, sitemap URL: {len(sm) - 3}')
+    print(f'prekių puslapių: {n}, kategorijų: {len(curls)}, sitemap URL: {len(sm) - 3}, su atsiliepimais: {len(reviews)}')
 
 
 if __name__ == '__main__':

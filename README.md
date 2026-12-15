@@ -20,3 +20,7 @@ likučiu, Product JSON-LD ir canonical; `sitemap.xml` – visi jų adresai. Gene
 
 Paleisti **po kiekvieno katalogo ar akcijų pakeitimo** (taip pat po `scripts/akcijos.py taikyti`), kitaip puslapiuose
 liks senos kainos. Rankomis šių aplankų neredaguoti.
+
+Prekių puslapiuose rodomi ir paskelbti pirkėjų atsiliepimai (iš admin.balticbite.eu) su `aggregateRating` / `review`
+JSON-LD – Google žvaigždutėms. Todėl scenarijų verta paleisti ir paskelbus naujus atsiliepimus admin'e.
+Atsiliepimai tik tikrų pirkėjų (nuoroda laiške), visi su žyme „Patvirtintas pirkimas“; išgalvotų atsiliepimų nedėti.
