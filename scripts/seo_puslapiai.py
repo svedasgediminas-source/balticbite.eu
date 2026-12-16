@@ -9,6 +9,9 @@ catalog-lt.js) sugeneruoja:
   sitemap.xml             – pagrindinis + kategorijos + prekės
 Prekė, kurios nė vienas variantas neturi kainos („Kaina netrukus“), nededama. Kainų akcija (catalog-lt.js `akc`)
 rodoma perbraukta buvusia kaina, kol galioja.
+Balsavimo prekės (catalog-paladin.js, jei yra; visų variantų likučio žymė „vote“ – dar neparduodamos, pirkėjai balsuoja
+„Noriu šios prekės“): puslapis su „Planuojama kaina“ ir nuoroda balsuoti parduotuvėje, BE Product JSON-LD (jokio Offer /
+InStock – prekės nusipirkti negalima; Product be offers Google laikytų klaida), tik BreadcrumbList.
 Pirkėjų atsiliepimai (tik paskelbti, iš admin.balticbite.eu viešo API): prekės puslapyje matomas vidurkis ir iki 10
 naujausių atsiliepimų su žyme „Patvirtintas pirkimas“, o Product JSON-LD – aggregateRating + review (Google žvaigždutės).
 Jei API nepasiekiamas – puslapiai sugeneruojami be atsiliepimų (įspėjama). Paleisti ir paskelbus naujus atsiliepimus.
@@ -56,6 +59,10 @@ def load():
     base = json.loads(h[a:b])
     c = open(os.path.join(ROOT, 'catalog-lt.js'), encoding='utf-8').read()
     ext = json.loads(c[c.index('=') + 1:].strip().rstrip(';'))
+    pf = os.path.join(ROOT, 'catalog-paladin.js')
+    if os.path.exists(pf):
+        c = open(pf, encoding='utf-8').read()
+        ext['p'] = ext['p'] + json.loads(c[c.index('=') + 1:].strip().rstrip(';')).get('p', [])
     brands = {}
     mf = os.path.join(ROOT, 'google-merchant.xml')
     if os.path.exists(mf):
@@ -66,6 +73,8 @@ def load():
 
 def stock(v):
     s = str(v[5] or '')
+    if s == 'vote':  # balsavimo preke: neparduodama, JSON-LD Offer jai nekuriamas
+        return '', 'Dar neparduodama – balsuok', False
     if s == 'out':
         return 'OutOfStock', 'Šiuo metu nėra', False
     if s.startswith('soon:'):
@@ -258,10 +267,11 @@ def main():
         mn = min(prices)
         st = [stock(v) for v in vs]
         any_ok = any(s[2] for s in st)
+        vote = all(str(v[5] or '') == 'vote' for v in vs)  # dar neparduodama: be Product/Offer JSON-LD, „Planuojama kaina“
         old, pct = akc_of(akc, vs[prices.index(mn)][0])
         name = L['n']
         desc = (L.get('a') or '').strip()
-        mdesc = (f'{name} – {"nuo " if len(set(prices)) > 1 else ""}{money(mn)} su PVM. '
+        mdesc = (f'{name} – {"planuojama kaina " if vote else ""}{"nuo " if len(set(prices)) > 1 else ""}{money(mn)} su PVM. '
                  + (desc[:110].rsplit(' ', 1)[0] + '… ' if len(desc) > 110 else desc + ' ' if desc else '')
                  + 'Pristatymas Lietuvoje, BalticBite.')
         offers = []
@@ -291,7 +301,7 @@ def main():
         rows = ''.join(
             f'<tr><td>{esc(v[1] if v[1] and v[1] != name else name)}<br><small>Kodas {esc(v[0])}</small></td>'
             f'<td class="n">{"<s>" + money(akc_old(akc, v[0])) + "</s> " if akc_old(akc, v[0]) else ""}<b>{money(float(v[3]))}</b><br>'
-            f'<small class="{"ok" if s[2] else "no"}">{s[1]}</small></td><td class="n"><a href="{shop}&amp;v={esc(v[0])}">Pirkti</a></td></tr>'
+            f'<small class="{"ok" if s[2] else "no"}">{s[1]}</small></td><td class="n"><a href="{shop}&amp;v={esc(v[0])}">{"Balsuoti" if vote else "Pirkti"}</a></td></tr>'
             for v, s in zip(vs, st))
         specs = ''.join(f'<li>{esc(x)}</li>' for x in (L.get('s') or []) if x)
         body = (f'<nav class="bc"><a href="/">BalticBite</a>' + (f' › <a href="/k/{cslug[c0[0]]}/">{esc(cats[c0[0]]["lt"][0])}</a>' if c0 else '')
@@ -299,18 +309,21 @@ def main():
                 + f'</div><div><h1>{esc(name)}</h1>' + (f'<p>Gamintojas: {esc(brand)}</p>' if brand else '')
                 + f'<p class="pr">{"<s>" + money(old) + "</s>" if old else ""}{"nuo " if len(set(prices)) > 1 else ""}{money(mn)}'
                 + (f'<span class="tag">Akcija −{pct} %</span>' if old else '') + '</p>'
-                + f'<p class="vat">su PVM, pristatymas – atskirai · <span class="{"ok" if any_ok else "no"}">{"Yra sandėlyje" if any_ok else st[0][1]}</span></p>'
-                + f'<a class="btn" href="{shop}">Užsakyti parduotuvėje</a>'
+                + (f'<p class="vat">Planuojama kaina su PVM · <span class="no">{st[0][1]}</span></p>'
+                   '<p>Šios prekės dar neturime. Prekes įtraukiame pagal pirkėjų norus: labiausiai norimas užsakome ir pradedame pardavinėti.</p>'
+                   f'<a class="btn" href="{shop}">👍 Noriu šios prekės – balsuoti parduotuvėje</a>' if vote else
+                   f'<p class="vat">su PVM, pristatymas – atskirai · <span class="{"ok" if any_ok else "no"}">{"Yra sandėlyje" if any_ok else st[0][1]}</span></p>'
+                   f'<a class="btn" href="{shop}">Užsakyti parduotuvėje</a>')
                 + (f'<p>{esc(desc)}</p>' if desc else '') + (f'<ul>{specs}</ul>' if specs else '')
                 + (f'<p>Pardavimo vienetas: {esc(L["u"])}</p>' if L.get('u') else '')
                 + (f'<table><thead><tr><th>{esc(L.get("vl") or "Variantas")}</th><th class="n">Kaina</th><th></th></tr></thead><tbody>{rows}</tbody></table>' if len(vs) > 1 else '')
                 + '</div></div>' + (f'<div class="card">{rv_html}</div>' if rv_html else ''))
-        title = f'{name} – {"nuo " if len(set(prices)) > 1 else ""}{money(mn)} | BalticBite'
+        title = f'{name} – {"nuo " if len(set(prices)) > 1 else ""}{money(mn)} | BalticBite' if not vote else f'{name} – naujiena, balsuok | BalticBite'
         d = os.path.join(ROOT, 'p', key)
         os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page(title, mdesc, url, body, [prod, bc], img))
+        open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(page(title, mdesc, url, body, [bc] if vote else [prod, bc], img))
         for c in c0:
-            bycat[c].append((name, key, mn, any_ok))
+            bycat[c].append((name, key, mn, any_ok, vote))
         urls.append(url)
         n += 1
     curls = []
@@ -318,10 +331,10 @@ def main():
         items = bycat[i]
         if not items:
             continue
-        items.sort(key=lambda x: (not x[3], x[0].lower()))
+        items.sort(key=lambda x: (not x[3], x[4], x[0].lower()))
         nm = c['lt'][0]
         url = f'{SITE}/k/{cslug[i]}/'
-        lis = ''.join(f'<li><a href="/p/{k}/">{esc(t)}</a><span>{money(pr)}</span></li>' for t, k, pr, ok in items)
+        lis = ''.join(f'<li><a href="/p/{k}/">{esc(t)}</a><span>{"planuojama " if vt else ""}{money(pr)}</span></li>' for t, k, pr, ok, vt in items)
         others = ''.join(f'<li><a href="/k/{cslug[j]}/">{esc(cats[j]["lt"][0])}</a></li>' for j in range(len(cats)) if j != i and bycat[j])
         body = (f'<nav class="bc"><a href="/">BalticBite</a> › {esc(nm)}</nav><div class="card"><h1>{esc(nm)}</h1>'
                 f'<p>{esc(c["lt"][1].capitalize())} – {len(items)} prekių. Kainos su PVM, pristatymas Lietuvoje. '

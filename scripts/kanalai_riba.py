@@ -5,10 +5,14 @@
                         g:price = dabartine kaina (be sale_price - palyginimo svetaine turi rodyti tikra kaina).
   kainos.xml          - Kainos.lt formatas, tos pacios prekes.
 
+Balsavimo prekes (catalog-paladin.js, likucio zyme „vote“ - dar neparduodamos) i kaina24.xml / kainos.xml niekada nededamos,
+net jei per klaida patektu i google-merchant.xml (tada ispejama: ju ten irgi neturi buti).
+
 Paleisti po kiekvieno google-merchant.xml pakeitimo (akcijos.py taikyti tai daro pats):
   python -I -X utf8 scripts/kanalai_riba.py [--riba 25]
 """
 import argparse
+import json
 import os
 import re
 import sys
@@ -18,6 +22,16 @@ RIBA = 25.0
 MERCHANT = os.path.join(ROOT, 'google-merchant.xml')
 KAINA24 = os.path.join(ROOT, 'kaina24.xml')
 KAINOS = os.path.join(ROOT, 'kainos.xml')
+PALADIN = os.path.join(ROOT, 'catalog-paladin.js')
+
+
+def balsavimo_sku():
+    """SKU su likucio zyme „vote“ (catalog-paladin.js) - neparduodami, i kainu palyginimo srautus nededami."""
+    if not os.path.exists(PALADIN):
+        return set()
+    s = open(PALADIN, encoding='utf-8').read()
+    j = json.loads(s[s.index('=') + 1:].strip().rstrip(';'))
+    return {str(v[0]) for p in j.get('p', []) for v in p.get('v', []) if len(v) > 5 and str(v[5] or '') == 'vote'}
 
 
 def _g(tag, s):
@@ -35,7 +49,13 @@ def generuoti(riba=RIBA):
     head, tail = m[:start], '</channel></rss>\n'
     items = re.findall(r'<item>.*?</item>', m, re.S)
     k24, kn = [], []
+    vote = balsavimo_sku()
+    blogi = [_g('id', it) for it in items if _g('id', it) in vote]
+    if blogi:
+        print('ĮSPĖJIMAS: google-merchant.xml yra %d balsavimo („vote“) prekių – jų ten neturi būti: %s' % (len(blogi), blogi[:5]), file=sys.stderr)
     for it in items:
+        if _g('id', it) in vote:
+            continue
         cena = dabartine(it)
         if cena < riba:
             continue

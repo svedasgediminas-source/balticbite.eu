@@ -399,7 +399,8 @@ let cfg=null,cfgDone=false,busy=false,draft={};
 /* mode of the shared dialog: "order" (the cart's order form) or "gift" (buying a gift voucher); the return screen keeps its own state (ret) */
 let mode="order",formCov=false;
 function lines(){
-  return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r)return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
+  /* a product vote ("Noriu šios prekės", stock "vote") is never ordered – the page never puts one in the basket; this is the last guard */
+  return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r||(BB.isVote&&BB.isVote(r.i)))return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
     const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
 }
 /* ---------- shipping methods from the order app (LT market only) ---------- */
