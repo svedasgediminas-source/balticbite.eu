@@ -73,8 +73,8 @@ def load():
 
 def stock(v):
     s = str(v[5] or '')
-    if s == 'vote':  # balsavimo preke: neparduodama, JSON-LD Offer jai nekuriamas
-        return '', 'Dar neparduodama – balsuok', False
+    if s == 'vote':  # „vote“ variantas prekėje, kurios kiti variantai parduodami: tiesiog neturimas (balsuoti už ją negalima)
+        return 'OutOfStock', 'Šiuo metu nėra', False
     if s == 'out':
         return 'OutOfStock', 'Šiuo metu nėra', False
     if s.startswith('soon:'):
@@ -268,6 +268,8 @@ def main():
         st = [stock(v) for v in vs]
         any_ok = any(s[2] for s in st)
         vote = all(str(v[5] or '') == 'vote' for v in vs)  # dar neparduodama: be Product/Offer JSON-LD, „Planuojama kaina“
+        if vote:
+            st = [('', 'Dar neparduodama – balsuok', False)] * len(vs)
         old, pct = akc_of(akc, vs[prices.index(mn)][0])
         name = L['n']
         desc = (L.get('a') or '').strip()

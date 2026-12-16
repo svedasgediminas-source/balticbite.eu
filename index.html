@@ -3451,7 +3451,9 @@ const VT={
   emL:"Benachrichtige mich, sobald der Artikel da ist",emPh:"name@beispiel.de",emN:"Deine E-Mail nutzen wir nur für diese eine Benachrichtigung zu diesem Artikel; auf Wunsch löschen wir sie.",emBtn:"Benachrichtigen",
   emBad:"Bitte prüfe die E-Mail-Adresse.",emNeed:"Bitte gib deine E-Mail-Adresse ein.",err:"Deine Stimme konnte nicht gezählt werden – bitte später erneut versuchen.",thanks:"Danke für deine Stimme!"}};
 const VTX=()=>VT[lang]||VT.en;
-const VOTE=new Set();P.forEach((p,i)=>{if(p.v.every(v=>String((v&&v[5])||"")==="vote"))VOTE.add(i)});
+/* a product with only some "vote" variants (we bought the others) cannot be voted for (the order app accepts votes only
+   when every variant is "vote"): its "vote" variants are simply not available ("out") */
+const VOTE=new Set();P.forEach((p,i)=>{if(p.v.every(v=>String((v&&v[5])||"")==="vote"))VOTE.add(i);else p.v.forEach(v=>{if(v&&v[5]==="vote")v[5]="out"})});
 const isVote=i=>VOTE.has(i);
 const VCNT=new Map(),VBUSY=new Set();
 let MYV={};try{const o=JSON.parse(localStorage.getItem(SK_VOTES)||"{}");if(o&&typeof o==="object"&&!Array.isArray(o))MYV=o}catch(e){}
@@ -3468,7 +3470,7 @@ function voteHTML(i,nc){const p=P[i],t=VTX(),m=+MYV[p.k]||0,n=VCNT.get(p.k)||0;
   return b+(nc?"":`<p class="vcnt"${n?"":" hidden"}>${esc(vcntTxt(n))}</p>`)}
 /* products ranked by votes (most wanted first) for the "Naujienos – balsuok" view */
 function voteOrder(){const o=new Map();[...VOTE].sort((a,b)=>(VCNT.get(P[b].k)||0)-(VCNT.get(P[a].k)||0)||a-b).forEach((i,k)=>o.set(i,k));return o}
-function openVote(go){if(!VOTE.size)return false;const t=VTX();setScope({id:"balsuok",label:t.sec,title:t.sec,note:esc(t.about),ids:new Set(VOTE),order:voteOrder()},go);return true}
+function openVote(go){if(!VOTE.size)return false;const t=VTX();if(st.avail)setAvail(false);/* "Tik turimos" would hide every vote product */setScope({id:"balsuok",label:t.sec,title:t.sec,note:esc(t.about),ids:new Set(VOTE),order:voteOrder()},go);return true}
 const EM_RX=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function vote(i,src){
   const p=P[i];if(!p||!isVote(i)||VBUSY.has(p.k))return;
