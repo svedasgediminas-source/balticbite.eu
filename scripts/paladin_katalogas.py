@@ -70,7 +70,14 @@ def nuotrauka(src_dir, files, name, cache):
                 bg = Image.new('RGB', im.size, (255, 255, 255))
                 bg.paste(im, mask=im.split()[3])
                 im = bg
+            if im.height > 2.5 * im.width:  # meškerės nuotraukose stačios – guldome (rankena kairėje, viršūnė dešinėje)
+                im = im.rotate(-90, expand=True)
             im.thumbnail((MAX_PX, MAX_PX))
+            if im.width != im.height:  # kvadratas baltame fone – kortelėse ir Merchant vienodai
+                side = max(im.size)
+                sq = Image.new('RGB', (side, side), (255, 255, 255))
+                sq.paste(im, ((side - im.width) // 2, (side - im.height) // 2))
+                im = sq
             im.save(dst, 'WEBP', quality=QUALITY, method=6)
         return rel
     return ''
