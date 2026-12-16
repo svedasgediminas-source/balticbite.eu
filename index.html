@@ -3416,7 +3416,8 @@ P.forEach(p=>XL.forEach(l=>{if(!p[l])p[l]=Object.assign({},p.lt,{vl:trVL(p.lt.vl
 const SK_MKT="bb-market";
 function guessMarket(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
   if(/^Europe\/(Berlin|Vienna|Zurich|Busingen)$/.test(tz))return"de";if(tz==="Europe/Vilnius")return"lt";
-  return (navigator.languages||[navigator.language||""]).some(x=>/^de-(de|at|ch)$/i.test(x))?"de":"lt"}
+  for(const x of (navigator.languages||[navigator.language||""])){if(/^lt\b/i.test(x))return"lt";if(/^de-(de|at|ch)$/i.test(x))return"de"}/* first of lt / de-DE/AT/CH decides */
+  return"lt"}
 let lang=null,market=null;
 try{const s=localStorage.getItem(SK_LANG);if(LANGS.indexOf(s)>=0)lang=s;const m=localStorage.getItem(SK_MKT);if(m==="lt"||m==="de")market=m}catch(e){}
 try{const u=new URLSearchParams(location.search),q=u.get("lang"),m=u.get("market");
