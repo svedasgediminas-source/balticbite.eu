@@ -1,6 +1,7 @@
 /* BalticBite checkout: the cart's "Pereiti prie apmokėjimo" opens this form; the order goes to the shop's order app
    (admin.balticbite.eu), which checks every price and stock flag against this catalog and answers with the order number.
-   The button stays disabled ("Užsakymų kol kas nepriimame") until the order app says orders are open. */
+   The button stays disabled ("Užsakymų kol kas nepriimame") while the order app says orders are closed; while its settings load the button
+   waits for them, and when they cannot be loaded it says "Nepavyko prisijungti prie parduotuvės" and tries again on tap (cfgLoad). */
 (function(){
 "use strict";
 const BB=window.BB;
@@ -396,6 +397,12 @@ dl.innerHTML=`<div class="dlg-in">
 document.body.appendChild(dl);
 
 let cfg=null,cfgDone=false,busy=false,draft={};
+/* /api/public/config nepasiekiamas (tinklas, HTTP klaida, lėta Facebook naršyklė): ne „nepriimame“, o „nepavyko prisijungti“; mygtukas bando vėl */
+let cfgErr=false,cfgP=null;
+const NETT={lt:"Nepavyko prisijungti prie parduotuvės – bandykite dar kartą.",en:"Could not connect to the shop – please try again.",de:"Verbindung zum Shop fehlgeschlagen – bitte versuchen Sie es erneut.",
+  ru:"Не удалось подключиться к магазину – попробуйте ещё раз.",pl:"Nie udało się połączyć ze sklepem – spróbuj ponownie."};
+const netT=()=>NETT[BB.lang()]||NETT.en;
+const cfgWait=()=>!cfg&&!cfgErr;/* dar kraunama: mygtukas paspaudžiamas, užrašo „nepriimame“ nėra */
 /* mode of the shared dialog: "order" (the cart's order form) or "gift" (buying a gift voucher); the return screen keeps its own state (ret) */
 let mode="order",formCov=false;
 function lines(){
@@ -806,8 +813,8 @@ function renderGift(err){
   dl.querySelector(".x").setAttribute("aria-label",(BB.D().close)||"×");
   $("#coFoot").hidden=false;
   const info=`<ul class="gc-info">${g.intro.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
-  if(!isOpen()){/* the same "ordering closed" state as the cart (DE: closed for Germany); nothing to fill in */
-    $("#coF").innerHTML=info+(cfg||cfgDone?`<p class="err" role="alert">${esc(deOff()?xt.deClosed:BB.D().checkoutNote||t.e.closed)}</p>`:"");
+  if(!isOpen()){/* the same "ordering closed" state as the cart (DE: closed for Germany); nothing to fill in; no connection -> "Nepavyko prisijungti" */
+    $("#coF").innerHTML=info+(cfg||cfgErr?`<p class="err" role="alert">${esc(!cfg&&cfgErr?netT():deOff()?xt.deClosed:BB.D().checkoutNote||t.e.closed)}</p>`:"");
     go.textContent=g.sendB;go.disabled=true;return}
   const v=k=>esc(gd[k]||""),sm=giftSumTxt(),on=gOnline();
   $("#coF").innerHTML=info+`
@@ -918,6 +925,7 @@ function gcCopy(b){
   pick();
 }
 BB.giftcard=function(opener){
+  if(!cfg)cfgLoad();
   if(dl.open&&mode==="order"&&!$("#coF .ok"))keep();
   /* the buyer's contact from the order form, if any was typed */
   ["name","email","phone"].forEach(k=>{if(!gd[k]&&draft[k])gd[k]=draft[k]});
@@ -930,13 +938,22 @@ BB.giftcard=function(opener){
 /* ---------- cart button ---------- */
 function setButton(){
   const b=document.getElementById("checkout"),n=document.getElementById("cNote");if(!b)return;
-  if(isOpen()){b.removeAttribute("aria-disabled");if(n){n.hidden=true;const sp=n.querySelector("span");if(sp&&!sp.hasAttribute("data-t")){sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}
+  if(isOpen()||cfgWait()){b.removeAttribute("aria-disabled");if(n){n.hidden=true;const sp=n.querySelector("span");if(sp&&!sp.hasAttribute("data-t")){sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}
+  else if(!cfg&&cfgErr){b.removeAttribute("aria-disabled");if(n){n.hidden=false;const sp=n.querySelector("span");if(sp){sp.removeAttribute("data-t");sp.textContent=netT()}}}
   else{b.setAttribute("aria-disabled","true");if(n){n.hidden=false;const sp=n.querySelector("span");
     if(sp){if(deOff()){sp.removeAttribute("data-t");sp.textContent=xs().deClosed}else{sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}}
 }
 let offerFilled=false;/* the offered code is filled in once per page load (removed by the buyer – not put back) */
-BB.checkout=function(opener){
+let coWant=null;/* laukiantis „Pereiti prie apmokėjimo“ paspaudimas, kol kraunami nustatymai (tik vienas) */
+BB.checkout=function(opener,again){
   const t=BB.D();
+  /* nustatymų dar nėra (kraunama arba nepavyko): bandoma dar kartą; laukia tik vienas paspaudimas (coWant), o tęsiama tik jei
+     krepšelis dar atidarytas ir paspausta neseniai (≤ 15 s) – kitaip lieka tik atnaujintas mygtukas (setButton per cfgLoad) */
+  if(!cfg&&!again){const b=document.getElementById("checkout");if(b)b.setAttribute("aria-busy","true");
+    const w=coWant;coWant={opener,at:Date.now()};const pr=cfgLoad(true);if(w)return;
+    pr.then(()=>{const q=coWant;coWant=null;if(b)b.removeAttribute("aria-busy");
+      const cd=document.getElementById("cd");if(q&&cd&&cd.open&&Date.now()-q.at<=15000)BB.checkout(q.opener,true)});return}
+  if(!cfg&&cfgErr){BB.toast(t.checkout,netT(),null,"info");return}
   if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
   mode="order";ret=null;
@@ -969,13 +986,18 @@ function infoEl(id,slot){let e=document.getElementById(id);if(e)return e;
   e=document.createElement("p");e.id=id;e.className="co-shipinfo";lg?sl.insertBefore(e,lg):sl.appendChild(e);return e}
 function setInfo(e,t){if(!e)return;e.hidden=!t;e.innerHTML=t?`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-truck"/></svg><span>${esc(t)}</span>`:""}
 /* ---------- Christmas: order-by date under the delivery line (LT market, until 12-24 Vilnius time) ----------
-   Delivery takes 2–5 working days from payment: paid by Wed 12-16 -> at the latest Wed 12-23. After that: the gift voucher (sent by e-mail at once). */
-const XD={by:"2026-12-16",end:"2026-12-24",
-  t:{lt:["Kalėdoms: užsakyk ir apmokėk iki gruodžio 16 d. – gausi iki Kalėdų.","Siuntinys iki Kalėdų jau gali nespėti – dovanok dovanų kuponą, jis atkeliauja el. paštu iš karto.","Dovanų kuponas"],
-     en:["For Christmas: order and pay by 16 December to receive it before Christmas.","A parcel may no longer arrive before Christmas – give a gift voucher instead, it arrives by e-mail right away.","Gift voucher"],
-     ru:["К Рождеству: закажите и оплатите до 16 декабря – получите до Рождества.","Посылка может уже не успеть к Рождеству – подарите подарочный сертификат, он приходит по e-mail сразу.","Подарочный сертификат"],
-     pl:["Na Święta: zamów i zapłać do 16 grudnia – otrzymasz przed Świętami.","Paczka może już nie zdążyć przed Świętami – podaruj bon podarunkowy, przychodzi e-mailem od razu.","Bon podarunkowy"],
-     de:["Zu Weihnachten: bis 16. Dezember bestellen und bezahlen – Lieferung vor Weihnachten.","Ein Paket kommt evtl. nicht mehr vor Weihnachten an – verschenke einen Gutschein, er kommt sofort per E-Mail.","Geschenkgutschein"]}};
+   Delivery takes 2–5 working days from payment; paid by Sun 12-20 -> working days 12-21…12-23 only (12-24…26 are holidays), so
+   the line says "should arrive", not a promise. After XD.by: the gift voucher (sent by e-mail at once).
+   Data tekstuose – {d}, imama tik iš XD.by (keisti vienoje vietoje). */
+const XD={by:"2026-12-20",end:"2026-12-24",
+  t:{lt:["Kalėdoms: užsakyk ir apmokėk iki {d} – siuntinys turėtų spėti iki Kalėdų.","Siuntinys iki Kalėdų jau gali nespėti – dovanok dovanų kuponą, jis atkeliauja el. paštu iš karto.","Dovanų kuponas"],
+     en:["For Christmas: order and pay by {d} – your parcel should arrive before Christmas.","A parcel may no longer arrive before Christmas – give a gift voucher instead, it arrives by e-mail right away.","Gift voucher"],
+     ru:["К Рождеству: закажите и оплатите до {d} – посылка должна успеть к Рождеству.","Посылка может уже не успеть к Рождеству – подарите подарочный сертификат, он приходит по e-mail сразу.","Подарочный сертификат"],
+     pl:["Na Święta: zamów i zapłać do {d} – paczka powinna dotrzeć przed Świętami.","Paczka może już nie zdążyć przed Świętami – podaruj bon podarunkowy, przychodzi e-mailem od razu.","Bon podarunkowy"],
+     de:["Zu Weihnachten: bis {d} bestellen und bezahlen – das Paket sollte vor Weihnachten ankommen.","Ein Paket kommt evtl. nicht mehr vor Weihnachten an – verschenke einen Gutschein, er kommt sofort per E-Mail.","Geschenkgutschein"]}};
+const XDL={lt:"lt-LT",en:"en-GB",de:"de-DE",ru:"ru-RU",pl:"pl-PL"};
+/* XD.by kalbos forma: „gruodžio 20 d.“, „20 December“, „20. Dezember“, „20 декабря“, „20 grudnia“ */
+function xdDate(){try{return new Date(XD.by+"T12:00:00Z").toLocaleDateString(XDL[BB.lang()]||"en-GB",{month:"long",day:"numeric",timeZone:"UTC"})}catch(e){return XD.by}}
 const vDay=()=>{try{return new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Vilnius"})}catch(e){return new Date().toISOString().slice(0,10)}};
 function xmasLine(e){
   if(!e)return;
@@ -983,7 +1005,7 @@ function xmasLine(e){
   if(MK()!=="LT"||d>XD.end){e.hidden=true;e.innerHTML="";return}
   const t=XD.t[BB.lang()]||XD.t.en,late=d>XD.by;
   e.hidden=false;
-  e.innerHTML=`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-clock"/></svg><span>${esc(late?t[1]:t[0])}${late?` <button type="button" class="lnk" data-xgift>${esc(t[2])}</button>`:""}</span>`;
+  e.innerHTML=`<svg class="ui" viewBox="0 0 24 24" aria-hidden="true"><use href="#u-clock"/></svg><span>${esc(late?t[1]:t[0].replace("{d}",xdDate()))}${late?` <button type="button" class="lnk" data-xgift>${esc(t[2])}</button>`:""}</span>`;
   const b=e.querySelector("[data-xgift]");if(b)b.onclick=()=>BB.giftcard(b);
 }
 function xmasEl(id,after){let e=document.getElementById(id);if(e)return e;
@@ -1039,12 +1061,31 @@ function paintInfo(){
 }
 BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
 BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
+/* /api/public/config: iki 3 bandymų (po 1,5 s ir 4 s), kiekvienas ≤ 12 s; nepavyko -> cfgErr ("Nepavyko prisijungti…").
+   Bandoma vėl atidarius krepšelį, paspaudus „Pereiti prie apmokėjimo“, atidarius dovanų kuponą ir grįžus ryšiui. cfg.open===false – tikrai uždaryta. */
+function cfgFetch(){
+  const ac=typeof AbortController==="function"?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),12000):0;
+  return fetch(API+"/api/public/config",ac?{signal:ac.signal}:undefined).then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json()})
+    .then(c=>{clearTimeout(tm);if(!c||typeof c!=="object")throw new Error("cfg");return c},e=>{clearTimeout(tm);throw e});
+}
+function cfgLoad(now){
+  if(cfg)return Promise.resolve(cfg);
+  if(cfgErr){cfgErr=false;setButton();rerender()}/* bandant vėl (paspaudus, atidarius krepšelį, grįžus ryšiui) – „kraunama“, ne „nepavyko“; ir kai bandymas jau vyksta */
+  if(cfgP)return cfgP;
+  const wait=ms=>new Promise(r=>setTimeout(r,ms)),tries=now?2:3;
+  const go=k=>cfgFetch().catch(e=>k+1<tries?wait(k?4000:1500).then(()=>go(k+1)):Promise.reject(e));
+  cfgP=go(0).then(c=>{cfg=c;cfgErr=false;cfgDone=true;cfgP=null;if(BB.setDeOpen)BB.setDeOpen(!!(c.DE&&c.DE.open===true));setButton();rerender();paintGoal();return c},
+    ()=>{cfgErr=true;cfgDone=true;cfgP=null;setButton();rerender();return null});
+  return cfgP;
+}
 function load(){
   /* DE: "add to basket" only once the order app opens DE orders (DE.open===true); no answer -> stays closed */
-  fetch(API+"/api/public/config").then(r=>r.ok?r.json():null).then(c=>{cfg=c;cfgDone=true;if(BB.setDeOpen)BB.setDeOpen(!!(c&&c.DE&&c.DE.open===true));setButton();rerender();paintGoal()}).catch(()=>{cfgDone=true;rerender()});
+  setButton();cfgLoad();
   loadShip();
 }
 load();
+BB.on("cartopen",()=>{if(!cfg)cfgLoad()});
+addEventListener("online",()=>{if(!cfg)cfgLoad()});
 
 /* ---------- unfinished order: "Remind me once by e-mail if I don't finish my order" ----------
    Nothing is sent without the tick. Only while the box is ticked and the e-mail is valid, the order app (POST /api/public/cart-drafts) gets:
