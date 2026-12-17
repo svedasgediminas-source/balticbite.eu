@@ -2463,7 +2463,7 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
           <div class="pd-from" id="pdFrom"></div>
           <p class="pd-up" id="pdUp" hidden></p>
           <p class="pd-legal" id="pdLegal"></p>
-          <a class="pd-eug" id="pdEug" href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener" hidden aria-label="ES teisinės garantijos pranešimas (atsidarys naujame lange)"><img src="img/teisine-garantija-lt.jpg" width="56" height="74" alt=""><span>Teisinė garantija – 2 metai<small>ES suderintas teisinės garantijos pranešimas – paspausk, kad padidintum</small></span></a>
+          <a class="pd-eug" id="pdEug" href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener" hidden aria-label="ES teisinės garantijos pranešimas (atsidarys naujame lange)"><img src="img/teisine-garantija-lt.jpg" width="56" height="74" alt=""><span><b id="pdEugT">Teisinė garantija – 2 metai</b><small id="pdEugS">ES suderintas teisinės garantijos pranešimas – paspausk, kad padidintum</small></span></a>
           <div class="pd-vote" id="pdVote" hidden></div>
         </div>
       </div>
@@ -3423,6 +3423,11 @@ function guessMarket(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().
   for(const x of (navigator.languages||[navigator.language||""])){if(/^lt\b/i.test(x))return"lt";if(/^de-(de|at|ch)$/i.test(x))return"de"}/* first of lt / de-DE/AT/CH decides */
   return"lt"}
 let lang=null,market=null;
+const EUG={lt:["lt","Teisinė garantija – 2 metai","ES suderintas teisinės garantijos pranešimas – paspausk, kad padidintum","ES teisinės garantijos pranešimas (atsidarys naujame lange)"],
+ de:["de","Gesetzliche Gewährleistung – 2 Jahre","EU-einheitlicher Hinweis zur gesetzlichen Gewährleistung – zum Vergrößern klicken","EU-Hinweis zur gesetzlichen Gewährleistung (öffnet in neuem Fenster)"],
+ en:["en","Legal guarantee – 2 years","EU harmonised legal guarantee notice – click to enlarge","EU legal guarantee notice (opens in a new window)"],
+ pl:["pl","Zgodność towaru z umową – 2 lata","Zharmonizowana informacja UE o prawnym obowiązku zapewnienia zgodności towaru z umową – kliknij, aby powiększyć","Informacja UE o zgodności towaru z umową (otworzy się w nowym oknie)"],
+ ru:["en","Законная гарантия – 2 года","Официальное уведомление ЕС о законной гарантии (на английском языке) – нажмите, чтобы увеличить","Уведомление ЕС о законной гарантии (откроется в новом окне)"]};
 try{const s=localStorage.getItem(SK_LANG);if(LANGS.indexOf(s)>=0)lang=s;const m=localStorage.getItem(SK_MKT);if(m==="lt"||m==="de")market=m}catch(e){}
 try{const u=new URLSearchParams(location.search),q=u.get("lang"),m=u.get("market");
   if(LANGS.indexOf(q)>=0){lang=q;localStorage.setItem(SK_LANG,q)}if(m==="lt"||m==="de"){market=m;localStorage.setItem(SK_MKT,m)}}catch(e){}
@@ -4426,7 +4431,7 @@ function renderPD(){
   /* unit price of the variant behind the shown price; then "su PVM, be pristatymo" / "inkl. MwSt., zzgl. Versand" */
   const jm=fromJ(i),ut=jm>=0?unitTxt(i,jm):"";
   $("#pdUp").hidden=!ut;$("#pdUp").textContent=ut?`${d.unitL}: ${R.diff?d.priceFrom+" ":""}${ut}`:"";
-  const lg=d.priceLine;$("#pdLegal").innerHTML=`${esc(lg[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog"${lg[3]?` aria-label="${esc(lg[3])}"`:""}>${esc(lg[1])}</button>${esc(lg[2]||"")}`;$("#pdLegal").hidden=!(R.min>0);{const eg=$("#pdEug");if(eg)eg.hidden=lang!=="lt";}/* ES suderintas teisinės garantijos pranešimas (Reg. (ES) 2025/1960) – kol kas tik oficiali LT versija *//* no "incl. VAT" line under "Kaina netrukus" */
+  const lg=d.priceLine;$("#pdLegal").innerHTML=`${esc(lg[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog"${lg[3]?` aria-label="${esc(lg[3])}"`:""}>${esc(lg[1])}</button>${esc(lg[2]||"")}`;$("#pdLegal").hidden=!(R.min>0);{const eg=$("#pdEug");if(eg){const x=EUG[lang]||EUG.lt,f="img/teisine-garantija-"+x[0]+".jpg";eg.href=f;eg.querySelector("img").src=f;$("#pdEugT").textContent=x[1];$("#pdEugS").textContent=x[2];eg.setAttribute("aria-label",x[3]);eg.hidden=false;}}/* ES suderintas teisinės garantijos pranešimas (Reg. (ES) 2025/1960), oficialios europa.eu versijos; RU oficialios nėra – rodoma EN *//* no "incl. VAT" line under "Kaina netrukus" */
   $("#pdVT").innerHTML=`${esc(d.pdVariants)}${L.vl?` · ${esc(L.vl)}`:""}<span>${p.v.length} ${esc(plural(p.v.length,d.variants))}</span>`;
   renderPDVariants();renderPDVote(true);renderPDSafe();renderPDNav();renderPDBar();emit("pd",{i});
 }
