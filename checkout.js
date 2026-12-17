@@ -10,6 +10,8 @@ const API=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?"http://localhost
 const $=(s,r)=>(r||document).querySelector(s);
 const esc=BB.esc;
 const eur=c=>BB.money(c/100);
+/* „Kas 10-as pirkėjas laimi“: paskutinė /api/public/winner būsena (žr. wnLoad) */
+let WN=null,wnAt=0,wnBusy=false;
 
 const S={
 lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas ir pavardė",email:"El. paštas",phone:"Telefonas",
@@ -322,6 +324,10 @@ css.textContent=`
 #coGoal b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 #coGoal .co-gn{color:var(--ink-3)}
 @media print{#coGoal{display:none!important}}
+#coWin{margin:0 0 8px}#coWin[hidden],#coWinF[hidden]{display:none!important}
+#coWin p{display:flex;align-items:flex-start;gap:8px;margin:0;font-size:13.5px;line-height:1.4;color:var(--ink-2)}
+#coWin .lnk,#coWinF .lnk{font:inherit;white-space:nowrap}
+@media print{#coWin,#coWinF{display:none!important}}
 #co .opt input,#co .acc input{width:20px;height:20px;accent-color:var(--accent);flex:none;margin:0}
 #co .lks{max-height:280px;overflow:auto;overscroll-behavior:contain;margin:0 0 8px}
 #co .lk span{display:block;min-width:0}#co .lk small{display:block;font-size:13px;color:var(--ink-3)}
@@ -490,13 +496,14 @@ function renderForm(err){
     ${pr?`<li class="gift"><span>${esc(pt().line.replace("{c}",pr.code))}</span><b>−${eur(pcut)}</b></li>`:""}
     ${gf?`<li class="gift"><span>${esc(g.line.replace("{c}",gf.code))}</span><b>−${eur(gcut)}</b></li>`:""}
     <li class="tot"><span>${esc(gf||pr?g.due:t.total)}</span><b>${eur(due)}</b></li></ul>
+  <p class="note" id="coWinF" hidden></p>
   ${giftBoxHTML(items+sh-pcut)}
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
   <label class="acc"><input type="checkbox" name="accept" required${draft.accept?" checked":""}><span>${accHTML(t.acc)}</span></label>
   <p class="note" id="coPayNote">${esc(cov?g.noteGift:online()?xs().noteOnline:t.payNote)}</p>
   <div class="hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
   <div id="coErr">${err?`<p class="err" role="alert">${esc(err)}</p>`:""}</div>`;
-  renderAddr(dlv);
+  renderAddr(dlv);paintWinF();
   const go=$("#coGo");go.textContent=cov?g.sendGift:sendTxt();go.disabled=!ls.length||!!short||deOff();
   $("#coFoot").hidden=false;
 }
@@ -1061,6 +1068,35 @@ function paintInfo(){
 }
 BB.on("pd",d=>{pdI=Number.isInteger(d.i)?d.i:-1;paintInfo()});
 BB.on("cart",paintInfo);BB.on("cartopen",paintInfo);BB.on("lang",paintInfo);BB.on("market",paintInfo);
+/* ---------- „Kas 10-as pirkėjas laimi“: GET /api/public/winner -> {on,every,left,max_cents,days} arba {on:false} ----------
+   Juostą viršuje ir taisykles piešia index.html (BB.setWin, BB.winMsg); čia – būsenos krovimas ir eilutės krepšelyje bei užsakymo formoje.
+   Nepavyko arba on:false -> nieko nerodoma. Atnaujinama grįžus į puslapį (focus / visibilitychange) ir atidarius krepšelį,
+   ne dažniau kaip kartą per minutę (serveris atsakymą leidžia laikyti podėlyje 60 s). */
+const wnOk=d=>!!d&&d.on===true&&[d.every,d.left,d.max_cents,d.days].every(Number.isInteger)&&d.every>=2&&d.left>=1&&d.left<=d.every&&d.max_cents>0&&d.days>0;
+function wnLoad(){
+  if(wnBusy||(wnAt&&Date.now()-wnAt<60000))return;wnBusy=true;wnAt=Date.now();
+  const ac=typeof AbortController==="function"?new AbortController():null,tm=ac?setTimeout(()=>ac.abort(),10000):0;
+  fetch(API+"/api/public/winner",ac?{signal:ac.signal}:undefined).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{
+    clearTimeout(tm);wnBusy=false;
+    WN=wnOk(d)?{on:true,every:d.every,left:d.left,max_cents:d.max_cents,days:d.days}:null;
+    /* setWin: on:false perduodamas (taisyklėse – „Šiuo metu akcija nevyksta“), nepavykus – null (taisyklės nekeičiamos) */
+    if(BB.setWin)BB.setWin(WN||(d&&d.on===false?{on:false}:null));paintWin();paintWinF();
+  });
+}
+const winRow=m=>`${esc(m.t)} <button type="button" class="lnk" data-kas10 aria-haspopup="dialog">${esc(m.r)}</button>`;
+/* krepšelis: virš „Pristatymas · …“ eilutės (tik kai krepšelyje yra prekių) */
+function paintWin(){
+  let e=document.getElementById("coWin");
+  if(!e){const sh=document.querySelector("#cd .c-ship");if(!sh)return;e=document.createElement("div");e.id="coWin";e.hidden=true;sh.insertBefore(e,sh.querySelector("small"))}
+  const m=WN&&BB.winMsg&&BB.cart().size?BB.winMsg("s"):null,h=m?`<p><span aria-hidden="true">🎉</span><span>${winRow(m)}</span></p>`:"";
+  if(e._h!==h){e.innerHTML=h;e._h=h}e.hidden=!h;
+}
+/* užsakymo forma: po sumų lentele, su pastaba, kad eilė skaičiuojama pagal apmokėjimą */
+function paintWinF(){const e=document.getElementById("coWinF");if(!e)return;const m=WN&&BB.winMsg?BB.winMsg("form"):null;e.innerHTML=m?"🎉 "+winRow(m):"";e.hidden=!m}
+BB.on("cart",paintWin);BB.on("lang",paintWin);BB.on("market",paintWin);BB.on("cartopen",()=>{paintWin();wnLoad()});
+addEventListener("focus",wnLoad);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")wnLoad()});
+wnLoad();
 /* /api/public/config: iki 3 bandymų (po 1,5 s ir 4 s), kiekvienas ≤ 12 s; nepavyko -> cfgErr ("Nepavyko prisijungti…").
    Bandoma vėl atidarius krepšelį, paspaudus „Pereiti prie apmokėjimo“, atidarius dovanų kuponą ir grįžus ryšiui. cfg.open===false – tikrai uždaryta. */
 function cfgFetch(){
