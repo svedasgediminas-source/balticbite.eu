@@ -781,6 +781,9 @@ main section[tabindex="-1"]:focus:not(:focus-visible){outline:none}
 .pd-up{margin-top:6px;font-size:14px;line-height:1.35;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .pd-legal{margin-top:4px;font-size:13.5px;line-height:1.4;color:var(--ink-3)}
 .pd-legal .lnk{color:var(--ink-2)}
+.pd-eug{display:flex;gap:12px;align-items:center;border:2px solid #004494;border-radius:12px;padding:8px 12px;margin-top:12px;text-decoration:none;color:var(--ink);background:#fff;font-weight:700;font-size:15px}
+.pd-eug[hidden]{display:none}.pd-eug img{width:56px;height:auto;border-radius:3px;flex:none}
+.pd-eug small{display:block;font-weight:500;font-size:13px;color:var(--ink-3)}
 .c-ship small .lnk{color:var(--ink-2)}
 .tbar-r{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap}
 .avsw{display:inline-flex;align-items:center;gap:9px;min-height:40px;padding:0;border:0;background:none;color:var(--ink-2);font-size:14px;line-height:1.2;white-space:nowrap}
@@ -2460,6 +2463,7 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
           <div class="pd-from" id="pdFrom"></div>
           <p class="pd-up" id="pdUp" hidden></p>
           <p class="pd-legal" id="pdLegal"></p>
+          <a class="pd-eug" id="pdEug" href="img/teisine-garantija-lt.jpg" target="_blank" rel="noopener" hidden aria-label="ES teisinės garantijos pranešimas (atsidarys naujame lange)"><img src="img/teisine-garantija-lt.jpg" width="56" height="74" alt=""><span>Teisinė garantija – 2 metai<small>ES suderintas teisinės garantijos pranešimas – paspausk, kad padidintum</small></span></a>
           <div class="pd-vote" id="pdVote" hidden></div>
         </div>
       </div>
@@ -4422,7 +4426,7 @@ function renderPD(){
   /* unit price of the variant behind the shown price; then "su PVM, be pristatymo" / "inkl. MwSt., zzgl. Versand" */
   const jm=fromJ(i),ut=jm>=0?unitTxt(i,jm):"";
   $("#pdUp").hidden=!ut;$("#pdUp").textContent=ut?`${d.unitL}: ${R.diff?d.priceFrom+" ":""}${ut}`:"";
-  const lg=d.priceLine;$("#pdLegal").innerHTML=`${esc(lg[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog"${lg[3]?` aria-label="${esc(lg[3])}"`:""}>${esc(lg[1])}</button>${esc(lg[2]||"")}`;$("#pdLegal").hidden=!(R.min>0);/* no "incl. VAT" line under "Kaina netrukus" */
+  const lg=d.priceLine;$("#pdLegal").innerHTML=`${esc(lg[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog"${lg[3]?` aria-label="${esc(lg[3])}"`:""}>${esc(lg[1])}</button>${esc(lg[2]||"")}`;$("#pdLegal").hidden=!(R.min>0);{const eg=$("#pdEug");if(eg)eg.hidden=lang!=="lt";}/* ES suderintas teisinės garantijos pranešimas (Reg. (ES) 2025/1960) – kol kas tik oficiali LT versija *//* no "incl. VAT" line under "Kaina netrukus" */
   $("#pdVT").innerHTML=`${esc(d.pdVariants)}${L.vl?` · ${esc(L.vl)}`:""}<span>${p.v.length} ${esc(plural(p.v.length,d.variants))}</span>`;
   renderPDVariants();renderPDVote(true);renderPDSafe();renderPDNav();renderPDBar();emit("pd",{i});
 }
