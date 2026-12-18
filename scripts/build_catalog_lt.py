@@ -275,8 +275,14 @@ def merge(base, rows, maps, atnaujinti_kainas, imti_neaisku=False, tik_nauji=Non
     return base, st, added
 
 
-def render(prods, nl='\n', tail=''):
+LIKUCIAI_KEYS = ('q', 'qt')  # likuciai (scripts/likuciai.py) – suliejimo rezime islaikomi
+
+
+def render(prods, nl='\n', tail='', base=None):
     obj = {'cats': CATS_LT, 'p': prods}
+    for k in LIKUCIAI_KEYS:
+        if base and k in base:
+            obj[k] = base[k]
     return HEADER.replace('\n', nl) +'window.CATALOG_LT=' + json.dumps(obj, ensure_ascii=False, separators=(',', ':')) + ';' + tail
 
 
@@ -315,7 +321,7 @@ def main():
             print('SĄRAŠE, BET NEPRIDĖTA (nėra sraute / nepraėjo sandėlio-kainos-nuotraukos patikros / jau kataloge):', miss)
         prods = obj['p']
         with open(a.out, 'w', encoding='utf-8', newline='') as f:
-            f.write(render(prods, nl, tail))
+            f.write(render(prods, nl, tail, base))
     else:
         prods, flags = build(rows, maps)
         with open(a.out, 'w', encoding='utf-8', newline='') as f:

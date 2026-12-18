@@ -227,7 +227,7 @@ def main():
 
     # ---- 4) isvestis ----
     with open(a.out, 'w', encoding='utf-8', newline='') as f:
-        f.write(B.render(prods, nl, tail))
+        f.write(B.render(prods, nl, tail, base))
     os.makedirs(a.darbo_aplankas, exist_ok=True)
     w = lambda name: open(os.path.join(a.darbo_aplankas, name), 'w', encoding='utf-8-sig', newline='')
     with w('ikelta.csv') as f:
