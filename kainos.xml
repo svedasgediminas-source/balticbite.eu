@@ -1,893 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <products>
-  <product id="203023">
-    <title>Šviestukai „Feeder“ 4,5 × 37 mm, dėžutė 50 pakelių</title>
-    <item_price>38.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203023</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c01-feeder-sviestukai-4-5x37&amp;v=203023</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="206015">
-    <title>Spiningas Thesaurus 2,7 m, 5–25 g</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206015</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a10-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-spiningas-thesaurus-2-7m&amp;v=206015</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206032">
-    <title>Plūdinė meškerė Cratus Evo su žiedeliais, 5 m, transportavimo ilgis 80 cm</title>
-    <item_price>25.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206032</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-pludine-meskere-cratus-evo&amp;v=206032</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206020">
-    <title>Teleskopinė meškerė Ultimate-X 4 m, 10–40 g</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206020</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-teleskopine-meskere-ultimate-x-4m&amp;v=206020</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206033">
-    <title>Telematch meškerė Nexus T-Match, 10–35 g, 4,2 m</title>
-    <item_price>35.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206033</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-telematch-meskere-nexus-t-match&amp;v=206033</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206034">
-    <title>Telematch meškerė Nexus T-Match, 10–35 g, 4,5 m</title>
-    <item_price>37.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206034</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-telematch-meskere-nexus-t-match&amp;v=206034</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206030">
-    <title>Plūdinė meškerė Numberone su žiedeliais, 6 m</title>
-    <item_price>28.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206030</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-pludine-meskere-numberone&amp;v=206030</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206043">
-    <title>Karpinė dugninė meškerė Carp-On, 3,5 lbs, 3,6 m, transportavimo ilgis 128 cm</title>
-    <item_price>30.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206043</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-06.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-karpine-meskere-carp-on&amp;v=206043</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206044">
-    <title>Karpinė dugninė meškerė Carp-On, 3,5 lbs, 3,9 m, transportavimo ilgis 136 cm</title>
-    <item_price>33.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206044</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-07.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-karpine-meskere-carp-on&amp;v=206044</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206050">
-    <title>Teleskopinė karpinė meškerė Torpedo, 100–300 g, 3,6 m</title>
-    <item_price>28.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206050</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-teleskopine-karpine-meskere-torpedo&amp;v=206050</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206051">
-    <title>Teleskopinė karpinė meškerė Torpedo, 100–300 g, 3,9 m</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206051</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-teleskopine-karpine-meskere-torpedo&amp;v=206051</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206052">
-    <title>Fyderis Versatile su 2 viršūnėmis, 100–200 g, 3,6 m</title>
-    <item_price>42.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206052</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-versatile-2-virsunes&amp;v=206052</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206053">
-    <title>Fyderis Versatile su 2 viršūnėmis, 100–200 g, 3,9 m</title>
-    <item_price>45.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206053</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-versatile-2-virsunes&amp;v=206053</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206035">
-    <title>Fyderis Expert, 3,0 m / 90 g</title>
-    <item_price>28.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206035</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-expert&amp;v=206035</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206036">
-    <title>Fyderis Expert, 3,6 m / 90 g</title>
-    <item_price>31.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206036</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-expert&amp;v=206036</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206037">
-    <title>Fyderis Expert, 3,9 m / 120 g</title>
-    <item_price>34.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206037</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-expert&amp;v=206037</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206016">
-    <title>Fyderis Ineffable-X, 3,6 m / 90 g</title>
-    <item_price>69.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206016</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-ineffable-x&amp;v=206016</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206017">
-    <title>Fyderis Ineffable-X, 3,9 m / 120 g</title>
-    <item_price>73.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206017</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderis-ineffable-x&amp;v=206017</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206003">
-    <title>Method Feeder meškerė, 3,3 m / 90 g</title>
-    <item_price>38.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206003</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206003</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206004">
-    <title>Method Feeder meškerė, 3,6 m / 120 g</title>
-    <item_price>40.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206004</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206004</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206005">
-    <title>Method Feeder meškerė, 3,6 m / 150 g</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206005</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206005</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206006">
-    <title>Method Feeder meškerė, 3,9 m / 120 g</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206006</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206006</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206007">
-    <title>Method Feeder meškerė, 3,9 m / 150 g</title>
-    <item_price>43.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206007</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206007</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206008">
-    <title>Method Feeder meškerė, 3,9 m / 180 g</title>
-    <item_price>44.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206008</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-method-feeder-meskere&amp;v=206008</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206038">
-    <title>Universali ritė Magnox, Magnox 2000</title>
-    <item_price>36.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206038</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-universali-rite-magnox&amp;v=206038</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206039">
-    <title>Universali ritė Magnox, Magnox 3000</title>
-    <item_price>38.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206039</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a11-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-universali-rite-magnox&amp;v=206039</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206040">
-    <title>Fyderio ritė Talonite, Talonite 5000</title>
-    <item_price>44.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206040</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderio-rite-talonite&amp;v=206040</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="206041">
-    <title>Fyderio ritė Talonite, Talonite 6000</title>
-    <item_price>45.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>206041</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a00-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-fyderio-rite-talonite&amp;v=206041</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="203117">
-    <title>NGT karpinis graibštas 42 col. su kotu 180 cm</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203117</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a35-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-ngt-karpinis-graibstas-42&amp;v=203117</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203342">
-    <title>Aliuminis graibštas su teleskopine rankena</title>
-    <item_price>26.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203342</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a35-06.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-aliuminis-graibstas-teleskopine-rankena&amp;v=203342</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203354">
-    <title>Gumuotas graibštas, perlenkiamas, 1,8 m</title>
-    <item_price>37.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203354</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a35-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-gumuotas-graibstas-perlenkiamas&amp;v=203354</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203194">
-    <title>Silikoninis graibštas, 146 cm</title>
-    <item_price>28.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203194</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a35-12.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-silikoninis-graibstas&amp;v=203194</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203207">
-    <title>Anglies pluošto graibšto kotas, 3 m, 6 dalys, transportavimo ilgis 63 cm</title>
-    <item_price>25.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203207</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a36-10.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-anglies-pluosto-graibsto-kotas&amp;v=203207</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203208">
-    <title>Anglies pluošto graibšto kotas, 3,5 m, 7 dalys, transportavimo ilgis 70 cm</title>
-    <item_price>28.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203208</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a36-10.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-anglies-pluosto-graibsto-kotas&amp;v=203208</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203178">
-    <title>Teleskopinis anglies pluošto graibšto kotas, 3 m, 3 dalys, 270 g</title>
-    <item_price>27.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203178</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a36-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-teleskopinis-anglies-pluosto-graibsto-kotas&amp;v=203178</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203038">
-    <title>Teleskopinis anglies pluošto graibšto kotas, 4 m, 4 dalys, 330 g</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203038</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a36-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-teleskopinis-anglies-pluosto-graibsto-kotas&amp;v=203038</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203089">
-    <title>Suduriamas anglies pluošto graibšto kotas 4 m</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203089</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a36-12.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-suduriamas-anglies-pluosto-graibsto-kotas-4m&amp;v=203089</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203046">
-    <title>Stačiakampis gumuotas sietelis su krepšiu, 45 × 32 cm, 2,5 m, 6 lankai</title>
-    <item_price>31.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203046</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a37-00.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-staciakampis-gumuotas-sietelis-su-krepsiu&amp;v=203046</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203047">
-    <title>Stačiakampis gumuotas sietelis su krepšiu, 50 × 40 cm, 3 m, 7 lankai</title>
-    <item_price>43.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203047</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a37-00.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-staciakampis-gumuotas-sietelis-su-krepsiu&amp;v=203047</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="203048">
-    <title>Stačiakampis gumuotas sietelis su krepšiu, 50 × 40 cm, 4 m, 8 lankai</title>
-    <item_price>51.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203048</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a37-00.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-staciakampis-gumuotas-sietelis-su-krepsiu&amp;v=203048</product_url>
-    <category>Žvejyba/Graibštai ir sieteliai</category>
-  </product>
-  <product id="205299">
-    <title>Kibimo signalizatorių rinkinys 3+1, iki 150 m</title>
-    <item_price>85.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205299</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a12-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-signalizatoriu-rinkinys-3-1-150m&amp;v=205299</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205194">
-    <title>4 kibimo signalizatorių rinkinys su valdymo pulteliu</title>
-    <item_price>97.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205194</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a12-12.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-4-signalizatoriu-rinkinys-su-pulteliu&amp;v=205194</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205476">
-    <title>4 kibimo indikatorių rinkinys lagaminėlyje</title>
-    <item_price>38.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205476</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a12-14.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c02-4-kibimo-indikatoriu-rinkinys-lagaminelyje&amp;v=205476</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="203243">
-    <title>Plaukiančios svarstyklės iki 50 kg</title>
-    <item_price>25.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203243</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a39-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-plaukiancios-svarstykles-50-kg&amp;v=203243</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203019">
-    <title>Plastikinė dėžutė-lagaminas su rankenėle, 39 × 27 × 12 cm, žalia</title>
-    <item_price>28.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203019</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-plastikine-dezute-lagaminas-su-rankenele&amp;v=203019</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203261">
-    <title>Universali atidaroma dėžė su stalčiukais, 360 × 200 × 185 mm</title>
-    <item_price>26.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203261</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-universali-deze-su-stalciukais&amp;v=203261</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203263">
-    <title>Universali atidaroma dėžė su stalčiukais, 390 × 250 × 160 mm</title>
-    <item_price>27.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203263</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-06.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-universali-deze-su-stalciukais&amp;v=203263</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203262">
-    <title>Dėžė dirbtiniams masalams sukabinti, 480 × 240 × 220 mm</title>
-    <item_price>39.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203262</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-deze-dirbtiniams-masalams-sukabinti&amp;v=203262</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203226">
-    <title>Dviejų skyrių plastikinė dėžė su meškerės laikikliu</title>
-    <item_price>57.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203226</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-07.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-dvieju-skyriu-deze-su-meskeres-laikikliu&amp;v=203226</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203337">
-    <title>Karpininko, fyderisto ir plūdininko dėžutė 350 × 240 mm</title>
-    <item_price>31.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203337</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a41-14.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-karpininko-fyderisto-pludininko-dezute&amp;v=203337</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203254">
-    <title>Kuprinė 37 × 15 × 21 cm su 2 diržais</title>
-    <item_price>34.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203254</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-kuprine-37x15x21&amp;v=203254</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203190">
-    <title>Dviejų dalių krepšys 45 × 22 × 32 cm</title>
-    <item_price>43.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203190</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-08.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-dvieju-daliu-krepsys-45x22x32&amp;v=203190</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203328">
-    <title>Kieta tūba-dėklas meškerei, 120 / 135 cm, 135 × 9 cm</title>
-    <item_price>25.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203328</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-kieta-tuba-meskerei&amp;v=203328</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203186">
-    <title>Dėklas meškerėms, 130 / 145 cm, 130 × 14 × 14 cm</title>
-    <item_price>43.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203186</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-10.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-deklas-meskerems-130-145-cm&amp;v=203186</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203187">
-    <title>Dėklas meškerėms, 130 / 145 cm, 145 × 14 × 14 cm</title>
-    <item_price>51.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203187</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-10.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-deklas-meskerems-130-145-cm&amp;v=203187</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203292">
-    <title>Kietas plastikinis dėklas meškerytėms 90 × 20 × 14 cm</title>
-    <item_price>41.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203292</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-11.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-kietas-plastikinis-deklas-meskerytems-90&amp;v=203292</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203212">
-    <title>Kietas plastikinis dėklas meškerei su rite, 135 cm</title>
-    <item_price>44.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203212</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-12.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-kietas-plastikinis-deklas-meskerei-su-rite&amp;v=203212</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203295">
-    <title>Dviejų skyrių dėklas 4 meškerėms, 135 cm</title>
-    <item_price>67.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203295</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-dvieju-skyriu-deklas-4-meskerems&amp;v=203295</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203297">
-    <title>Dviejų skyrių dėklas 4 meškerėms, 165 cm</title>
-    <item_price>81.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203297</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-dvieju-skyriu-deklas-4-meskerems&amp;v=203297</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203174">
-    <title>Kietas trijų skyrių dėklas, 150 cm</title>
-    <item_price>57.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203174</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-14.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-kietas-triju-skyriu-deklas-150-cm&amp;v=203174</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203188">
-    <title>Pusiau kietas atsegamas dėklas, 135 cm</title>
-    <item_price>27.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203188</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-15.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-pusiau-kietas-atsegamas-deklas&amp;v=203188</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203189">
-    <title>Pusiau kietas atsegamas dėklas, 150 cm</title>
-    <item_price>30.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203189</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a42-15.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-pusiau-kietas-atsegamas-deklas&amp;v=203189</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203036">
-    <title>Trijų skyrių dėklas su 2 papildomais skyriais, 135 cm</title>
-    <item_price>28.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203036</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-triju-skyriu-deklas-su-2-papildomais&amp;v=203036</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203037">
-    <title>Trijų skyrių dėklas su 2 papildomais skyriais, 150 cm</title>
-    <item_price>29.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203037</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-triju-skyriu-deklas-su-2-papildomais&amp;v=203037</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203272">
-    <title>Trijų skyrių dėklas su 2 papildomais skyriais, 160 cm</title>
-    <item_price>32.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203272</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-triju-skyriu-deklas-su-2-papildomais&amp;v=203272</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203195">
-    <title>Dėklas karpinėms meškerėms 196 × 28 × 60 cm</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203195</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-deklas-karpinems-meskerems-196&amp;v=203195</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203050">
-    <title>EVA dėžučių su dangteliais rinkinys, 5 vnt.</title>
-    <item_price>34.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203050</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-dezuciu-su-dangteliais-rinkinys-5&amp;v=203050</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203219">
-    <title>EVA Live Box dėžučių rinkinys, 5 vnt.</title>
-    <item_price>36.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203219</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a43-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-live-box-5-set&amp;v=203219</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203055">
-    <title>EVA Hyper Box dėžė 420 × 250 × 300 mm, pilka</title>
-    <item_price>57.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203055</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a44-12.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-hyper-box-420x250x300&amp;v=203055</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203055-2">
-    <title>EVA Hyper Box dėžė 420 × 250 × 300 mm, juoda</title>
-    <item_price>57.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203055-2</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a44-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-hyper-box-420x250x300&amp;v=203055-2</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203059">
-    <title>EVA tašė žuvies sieteliui, 600 × 520 × 160 mm</title>
-    <item_price>27.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203059</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a44-14.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-tase-zuvies-sieteliui&amp;v=203059</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203132">
-    <title>EVA tašė žuvies sieteliui, 650 × 520 × 250 mm</title>
-    <item_price>28.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203132</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a44-15.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-eva-tase-zuvies-sieteliui&amp;v=203132</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203221">
-    <title>Keturkojis aliuminis stovas (rod pod) 3 meškerėms</title>
-    <item_price>73.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203221</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-keturkojis-aliuminis-stovas-3-meskerems&amp;v=203221</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="203081">
-    <title>Trikojis aliuminis stovas (rod pod) 3 meškerėms</title>
-    <item_price>97.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203081</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-trikojis-aliuminis-stovas-3-meskerems&amp;v=203081</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="203304">
-    <title>Stovelių rinkinys Buzzbars Set, 3 meškerėms</title>
-    <item_price>40.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203304</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-buzzbars-stoveliu-rinkinys&amp;v=203304</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="203241">
-    <title>Aliuminis trikojis su teleskopinėmis kojomis, 55–150 cm</title>
-    <item_price>28.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203241</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-aliuminis-trikojis-teleskopinis&amp;v=203241</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205008">
-    <title>Fyderio atrama Feeder Arm, 25/30/36 mm kojai, 110–160 cm</title>
-    <item_price>30.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205008</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-06.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-feeder-arm&amp;v=205008</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205398">
-    <title>Fyderio atrama Feeder Arm, 25/30/36 mm kojai, 110–150 cm, stačiakampis vamzdis</title>
-    <item_price>40.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205398</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-07.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-feeder-arm&amp;v=205398</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205399">
-    <title>Fyderio atrama Feeder Arm, 25/30/36 mm kojai, 80–140 cm, stačiakampis vamzdis</title>
-    <item_price>32.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205399</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a19-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-feeder-arm&amp;v=205399</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="205155">
-    <title>Teleskopinis skėčio laikiklis 20–35 cm</title>
-    <item_price>28.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205155</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a53-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-teleskopinis-sketcio-laikiklis&amp;v=205155</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="205154">
-    <title>Atrama meškerei 16 cm, reguliuojamo aukščio</title>
-    <item_price>26.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>205154</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a48-13.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c05-atrama-meskerei-16-cm-reguliuojama&amp;v=205154</product_url>
-    <category>Žvejyba/Feeder ir karpiai</category>
-  </product>
-  <product id="203216">
-    <title>Krepšys kėdei 90 × 80 × 30 cm</title>
-    <item_price>25.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203216</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-00.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-krepsys-kedei-90x80x30&amp;v=203216</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203326">
-    <title>Sulankstomas staliukas su 4 kėdutėmis</title>
-    <item_price>57.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203326</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-01.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-staliuko-ir-4-kedziu-rinkinys&amp;v=203326</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203274">
-    <title>Sulankstomas staliukas, 54 × 51 × 50 cm, 2,55 kg</title>
-    <item_price>26.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203274</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-02.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-sulankstomas-staliukas&amp;v=203274</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203275">
-    <title>Sulankstomas staliukas, 97 × 56 × 50 cm, 4,34 kg</title>
-    <item_price>34.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203275</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-03.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-sulankstomas-staliukas&amp;v=203275</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203303">
-    <title>Kėdė Fisher's Chair su porankiais</title>
-    <item_price>78.49</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203303</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-05.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-kede-fishers-chair&amp;v=203303</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="203086">
-    <title>Pakojis Foot Plate su teleskopinėmis kojomis</title>
-    <item_price>129.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>203086</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-06.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-pakojis-foot-plate&amp;v=203086</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="208022">
-    <title>Palapinė „Kubas“, 6 sienų, 350 × 350 × 235 cm</title>
-    <item_price>351.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>208022</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a45-07.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-6-sienu-palapine-kubas&amp;v=208022</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="208009">
-    <title>Žieminė palapinė su atidaromu šonu, 220 × 220 × 240 cm</title>
-    <item_price>253.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>208009</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a10-10.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-ziemine-palapine-220x220x240&amp;v=208009</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
-  <product id="201024">
-    <title>Jūrinis pintas valas Fly-Cat, 9 gijų, 300 m, 0,26 mm / 25 kg</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201024</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a03-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-jurinis-pintas-valas-fly-cat-300m&amp;v=201024</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201025">
-    <title>Jūrinis pintas valas Fly-Cat, 9 gijų, 300 m, 0,28 mm / 27 kg</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201025</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a03-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-jurinis-pintas-valas-fly-cat-300m&amp;v=201025</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201026">
-    <title>Jūrinis pintas valas Fly-Cat, 9 gijų, 300 m, 0,31 mm / 39 kg</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201026</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a03-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-jurinis-pintas-valas-fly-cat-300m&amp;v=201026</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201027">
-    <title>Jūrinis pintas valas Fly-Cat, 9 gijų, 300 m, 0,36 mm / 49 kg</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201027</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a03-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-jurinis-pintas-valas-fly-cat-300m&amp;v=201027</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201028">
-    <title>Jūrinis pintas valas Fly-Cat, 9 gijų, 300 m, 0,41 mm / 58 kg</title>
-    <item_price>33.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201028</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a03-09.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-jurinis-pintas-valas-fly-cat-300m&amp;v=201028</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201007">
-    <title>PE valas, 8 gijų, 1500 m, 0,10 mm / 8 kg</title>
-    <item_price>103.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201007</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a25-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-pe-valas-8-gijos-1500m-tamsiai-zalias&amp;v=201007</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201009">
-    <title>PE valas, 8 gijų, 1500 m, 0,15 mm / 13 kg</title>
-    <item_price>103.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201009</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a25-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-pe-valas-8-gijos-1500m-tamsiai-zalias&amp;v=201009</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201010">
-    <title>PE valas, 8 gijų, 1500 m, 0,17 mm / 15 kg</title>
-    <item_price>103.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201010</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a25-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-pe-valas-8-gijos-1500m-tamsiai-zalias&amp;v=201010</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
-  <product id="201078">
-    <title>PE valas, 8 gijų, 1500 m, 0,19 mm / 17 kg</title>
-    <item_price>103.99</item_price>
-    <manufacturer>Atora Fishing</manufacturer>
-    <manufacturer_code>201078</manufacturer_code>
-    <image_url>https://balticbite.eu/img/p/a25-04.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=c06-pe-valas-8-gijos-1500m-tamsiai-zalias&amp;v=201078</product_url>
-    <category>Žvejyba/Valai</category>
-  </product>
   <product id="AG22-02">
     <title>Alaskan Beaver Creek AG22-02 brown</title>
     <item_price>26.92</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>AG22-02</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/06/b2147d89_a20f_4ece_978b_3989e83cf7a1_5c90b7b2_a220_11e8_9556_9476f830fb3d.resize1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/49f3360193140307.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00017&amp;v=AG22-02</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -932,7 +50,7 @@
     <item_price>25.50</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>AG16-03</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/06/a39eb3c6_ca7c_40b0_95e3_aa56e7a8fded_87b385da_28e0_11e7_9568_000c29dcb76f.resize1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/d42b079b8d74a3bc.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00033&amp;v=AG16-03</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -941,7 +59,7 @@
     <item_price>29.78</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>AG19-03</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/06/1c3a61f7_07a7_460a_b371_6c78151a18b1_14b3e360_713e_11e7_a9fd_5651abc4c61e.resize1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e15e2b51d3abfb75.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00048&amp;v=AG19-03</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1031,7 +149,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>ABBBRS09</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Brooks-Tracking-3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/40c8e8852544302d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00070&amp;v=ABBBRS09</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1040,7 +158,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>ABBBRS10</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Brooks-Tracking-3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/40c8e8852544302d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00071&amp;v=ABBBRS10</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1049,7 +167,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>ABBBRS11</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Brooks-Tracking-3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/40c8e8852544302d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00072&amp;v=ABBBRS11</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1058,7 +176,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>ABBBRS12</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Brooks-Tracking-3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/40c8e8852544302d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00073&amp;v=ABBBRS12</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1067,7 +185,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Alaskan</manufacturer>
     <manufacturer_code>ABBBRS13</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Brooks-Tracking-3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/40c8e8852544302d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00074&amp;v=ABBBRS13</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
@@ -1184,7 +302,7 @@
     <item_price>39.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTEPP400</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/8a2izgum2z64hzsacfy0c9npxmdzdfup.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b30b823d916af1d3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00495&amp;v=MTEPP400</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
@@ -1193,7 +311,7 @@
     <item_price>45.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTEPP500</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/8a2izgum2z64hzsacfy0c9npxmdzdfup.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b30b823d916af1d3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00496&amp;v=MTEPP500</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
@@ -1202,7 +320,7 @@
     <item_price>56.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTEPP600</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/8a2izgum2z64hzsacfy0c9npxmdzdfup.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b30b823d916af1d3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00497&amp;v=MTEPP600</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
@@ -2066,7 +1184,7 @@
     <item_price>52.48</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG270L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00709&amp;v=MFRIG270L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2075,7 +1193,7 @@
     <item_price>55.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG270M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00710&amp;v=MFRIG270M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2084,7 +1202,7 @@
     <item_price>58.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG300M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00711&amp;v=MFRIG300M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2093,7 +1211,7 @@
     <item_price>61.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG300H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00712&amp;v=MFRIG300H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2102,7 +1220,7 @@
     <item_price>60.96</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG330M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00713&amp;v=MFRIG330M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2111,7 +1229,7 @@
     <item_price>64.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG330H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00714&amp;v=MFRIG330H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2120,7 +1238,7 @@
     <item_price>65.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG330XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00715&amp;v=MFRIG330XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2129,7 +1247,7 @@
     <item_price>69.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG360XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00716&amp;v=MFRIG360XXH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2138,7 +1256,7 @@
     <item_price>67.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG360H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00717&amp;v=MFRIG360H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2147,7 +1265,7 @@
     <item_price>69.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG360XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00718&amp;v=MFRIG360XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2156,7 +1274,7 @@
     <item_price>70.50</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG390XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00719&amp;v=MFRIG390XXH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2165,7 +1283,7 @@
     <item_price>70.50</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG390XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00720&amp;v=MFRIG390XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2174,7 +1292,7 @@
     <item_price>74.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRIG420XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-16_101349.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00721&amp;v=MFRIG420XXH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2255,7 +1373,7 @@
     <item_price>72.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI330M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00730&amp;v=MFRI330M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2264,7 +1382,7 @@
     <item_price>78.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI330H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00731&amp;v=MFRI330H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2273,7 +1391,7 @@
     <item_price>78.62</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI330XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00732&amp;v=MFRI330XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2282,7 +1400,7 @@
     <item_price>80.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI360M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00733&amp;v=MFRI360M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2291,7 +1409,7 @@
     <item_price>81.30</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI360H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00734&amp;v=MFRI360H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2300,7 +1418,7 @@
     <item_price>84.48</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI360XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00735&amp;v=MFRI360XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2309,7 +1427,7 @@
     <item_price>99.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI390XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00736&amp;v=MFRI390XXH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2318,7 +1436,7 @@
     <item_price>96.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI390XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00737&amp;v=MFRI390XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2327,7 +1445,7 @@
     <item_price>64.28</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI300M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00738&amp;v=MFRI300M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2336,7 +1454,7 @@
     <item_price>65.34</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI300H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00739&amp;v=MFRI300H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2345,7 +1463,7 @@
     <item_price>106.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI420XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00740&amp;v=MFRI420XXH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2354,7 +1472,7 @@
     <item_price>102.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MFRI420XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-16_091417.png</image_url>
+    <image_url>https://balticbite.eu/img/g/37fa6a634fa1eae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00741&amp;v=MFRI420XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -2399,7 +1517,7 @@
     <item_price>65.24</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MFRRD390XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/red-devil.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/21a8f20eff755f1e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00746&amp;v=MFRRD390XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3605,7 +2723,7 @@
     <item_price>72.60</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MBRDH165XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-15_122045.png</image_url>
+    <image_url>https://balticbite.eu/img/g/435775d8157c9c97.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01463&amp;v=MBRDH165XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3614,7 +2732,7 @@
     <item_price>69.56</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MBRDH165H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-15_122045.png</image_url>
+    <image_url>https://balticbite.eu/img/g/435775d8157c9c97.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01464&amp;v=MBRDH165H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3623,7 +2741,7 @@
     <item_price>76.90</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MBRDH190XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/03/vaizdas_2021-07-15_122045.png</image_url>
+    <image_url>https://balticbite.eu/img/g/435775d8157c9c97.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01465&amp;v=MBRDH190XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3704,7 +2822,7 @@
     <item_price>569.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMNTC68HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/12qcpo8rvj2xpid5a7hu3s0166fqcjk2.png</image_url>
+    <image_url>https://balticbite.eu/img/g/9bf1417b42156c3b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01659&amp;v=NVRMNTC68HH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3713,7 +2831,7 @@
     <item_price>569.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMNTC72XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/12qcpo8rvj2xpid5a7hu3s0166fqcjk2.png</image_url>
+    <image_url>https://balticbite.eu/img/g/9bf1417b42156c3b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01660&amp;v=NVRMNTC72XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -3722,7 +2840,7 @@
     <item_price>236.70</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVREPHC77M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/07/narval-euphoria-spiningas-8.png</image_url>
+    <image_url>https://balticbite.eu/img/g/308f379da5a65cd1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01661&amp;v=NVREPHC77M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -4550,7 +3668,7 @@
     <item_price>101.36</item_price>
     <manufacturer>COLMIC</manufacturer>
     <manufacturer_code>ZBFA01</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/898.png</image_url>
+    <image_url>https://balticbite.eu/img/g/08b1caf87e3b938f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02037&amp;v=ZBFA01</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -4559,7 +3677,7 @@
     <item_price>109.04</item_price>
     <manufacturer>COLMIC</manufacturer>
     <manufacturer_code>ZBFA02</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/898.png</image_url>
+    <image_url>https://balticbite.eu/img/g/08b1caf87e3b938f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02038&amp;v=ZBFA02</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5018,7 +4136,7 @@
     <item_price>35.97</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSBX20ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/zqpvh2.png</image_url>
+    <image_url>https://balticbite.eu/img/g/45453d9d29fc6c67.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02093&amp;v=MTSBX20ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5117,7 +4235,7 @@
     <item_price>77.54</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MBRDH210XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/f10eb179ee5e4b157558d8e635a79f2d.png</image_url>
+    <image_url>https://balticbite.eu/img/g/c3e7b17062d394c0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02104&amp;v=MBRDH210XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5198,7 +4316,7 @@
     <item_price>40.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MMJSIN19UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/nur6bk63zwam7r7iw17hwkhfvssv5gtk.png</image_url>
+    <image_url>https://balticbite.eu/img/g/0f2a7624c8fb592b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02117&amp;v=MMJSIN19UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5207,7 +4325,7 @@
     <item_price>41.88</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MMJSIN21UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/nur6bk63zwam7r7iw17hwkhfvssv5gtk.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ec25bbb08924762b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02118&amp;v=MMJSIN21UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5216,7 +4334,7 @@
     <item_price>32.81</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTRSIN18UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/i6wzkm.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b52d625e77dca6cc.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02119&amp;v=MTRSIN18UL</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -5225,7 +4343,7 @@
     <item_price>32.30</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTRSIN18XUL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/am7pexy3ydg8l2dlgsek8nterb0r8t1f.png</image_url>
+    <image_url>https://balticbite.eu/img/g/bf2e5e9a68e7754c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02120&amp;v=MTRSIN18XUL</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -5261,7 +4379,7 @@
     <item_price>39.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSMG15UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dd795ahpauboa7llctagha8vtxjv3aww.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e81fd544488d0b75.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02124&amp;v=MSMG15UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5270,7 +4388,7 @@
     <item_price>40.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSMG17UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dd795ahpauboa7llctagha8vtxjv3aww.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e81fd544488d0b75.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02125&amp;v=MSMG17UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5279,7 +4397,7 @@
     <item_price>41.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSMG18UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dd795ahpauboa7llctagha8vtxjv3aww.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e81fd544488d0b75.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02126&amp;v=MSMG18UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5324,7 +4442,7 @@
     <item_price>290.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSPZ762UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/zh7sldvizdyi8e2l0tms1zupbyylun1y.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e0f89d0d8bdb5960.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02131&amp;v=MJSPZ762UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5333,7 +4451,7 @@
     <item_price>255.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSPZ762L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/zh7sldvizdyi8e2l0tms1zupbyylun1y.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e0f89d0d8bdb5960.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02132&amp;v=MSPZ762L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5414,7 +4532,7 @@
     <item_price>44.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX21M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02141&amp;v=MJSSWX21M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5423,7 +4541,7 @@
     <item_price>42.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02142&amp;v=MJSSWX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5432,7 +4550,7 @@
     <item_price>47.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02143&amp;v=MJSSWX24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5441,7 +4559,7 @@
     <item_price>50.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX24MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02144&amp;v=MJSSWX24MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5450,7 +4568,7 @@
     <item_price>45.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX24ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02145&amp;v=MJSSWX24ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5459,7 +4577,7 @@
     <item_price>52.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX27M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02146&amp;v=MJSSWX27M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5468,7 +4586,7 @@
     <item_price>55.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSWX27MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/5j0cp2bf9a30l974n3vfze0yox23n29s.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ef4f5c80951e849.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02147&amp;v=MJSSWX27MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5477,7 +4595,7 @@
     <item_price>38.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX18M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02148&amp;v=MTSWX18M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5486,7 +4604,7 @@
     <item_price>41.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX20M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02149&amp;v=MTSWX20M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5495,7 +4613,7 @@
     <item_price>40.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX20ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02150&amp;v=MTSWX20ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5504,7 +4622,7 @@
     <item_price>44.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX21M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02151&amp;v=MTSWX21M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5513,7 +4631,7 @@
     <item_price>45.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX21MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02152&amp;v=MTSWX21MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5522,7 +4640,7 @@
     <item_price>42.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSWX21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/z7pl999venzhy8vusm4r3r4k7g5d5186.png</image_url>
+    <image_url>https://balticbite.eu/img/g/59e9e975abb34aa3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02153&amp;v=MTSWX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5531,7 +4649,7 @@
     <item_price>69.42</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MWCTEGT400</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/ipwe6qx38laa2eoklqh61x2f2yr73of1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/c9eed6dae99a484e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02154&amp;v=MWCTEGT400</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5540,7 +4658,7 @@
     <item_price>34.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWHV421H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dcmpeb5hdl6k3tb6m5pq5j1h81zblsx4.png</image_url>
+    <image_url>https://balticbite.eu/img/g/5e279a1ca715933f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02155&amp;v=MSWHV421H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5549,7 +4667,7 @@
     <item_price>39.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWHV424H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dcmpeb5hdl6k3tb6m5pq5j1h81zblsx4.png</image_url>
+    <image_url>https://balticbite.eu/img/g/5e279a1ca715933f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02156&amp;v=MSWHV424H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5558,7 +4676,7 @@
     <item_price>37.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWHV424MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/dcmpeb5hdl6k3tb6m5pq5j1h81zblsx4.png</image_url>
+    <image_url>https://balticbite.eu/img/g/5e279a1ca715933f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02157&amp;v=MSWHV424MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -5918,7 +5036,7 @@
     <item_price>29.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NFRSTP49H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Narval-Frost-Perch-Stick-H-49cm1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02393&amp;v=NFRSTP49H</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5927,7 +5045,7 @@
     <item_price>29.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NFRSTP49M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Narval-Frost-Perch-Stick-H-49cm1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02394&amp;v=NFRSTP49M</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5936,7 +5054,7 @@
     <item_price>352.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU76H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/n0xorni2a154687oe2tecgca1cvv29yh.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/5c336bf972fe674c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02398&amp;v=NVRKJU76H</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5945,7 +5063,7 @@
     <item_price>363.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU76HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/7umpuraztih9p3688dy1byqzkozpbseq.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/4f2e019505b68511.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02399&amp;v=NVRKJU76HH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5954,7 +5072,7 @@
     <item_price>339.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU76MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/29jbji4jfc4p85cnxr6hewcnjrvvxqe9.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/23d3c64ba17f40ca.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02400&amp;v=NVRKJU76MH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5963,7 +5081,7 @@
     <item_price>398.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU82H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/d2xa3tc3fuu3wfecsjas8csi0vakfmj0.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/c68dbd0c8ac8a594.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02401&amp;v=NVRKJU82H</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5972,7 +5090,7 @@
     <item_price>409.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU82HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/6cgk34rvwf7knchlmdegpjj2bu6enwhv.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/d9b047889b0a914b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02402&amp;v=NVRKJU82HH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -5981,7 +5099,7 @@
     <item_price>385.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRKJU82MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/y2rxp24h9lyuadf1028lof943gybh404.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/80f60cd384f3f7be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02403&amp;v=NVRKJU82MH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
@@ -6458,7 +5576,7 @@
     <item_price>53.08</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAV4500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_131827.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b1dd27d5fa723a8c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02779&amp;v=BSAV4500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6467,7 +5585,7 @@
     <item_price>25.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSBOL2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/448oum6t5gxu6yk2x2eaqbqd2nqc4lv7.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b38c3f0118c5a71e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02782&amp;v=BSBOL2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6476,7 +5594,7 @@
     <item_price>27.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSBOL4500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/448oum6t5gxu6yk2x2eaqbqd2nqc4lv7.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b38c3f0118c5a71e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02783&amp;v=BSBOL4500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6494,7 +5612,7 @@
     <item_price>39.35</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSCA4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/1r6jujy3zrhxwkat9863twys98baxtvf.png</image_url>
+    <image_url>https://balticbite.eu/img/g/cef712de05e415d7.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02785&amp;v=BSCA4000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6503,7 +5621,7 @@
     <item_price>28.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSEL2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/nwo2pmxyanna1iktqi8021ocpz3pm4r9.png</image_url>
+    <image_url>https://balticbite.eu/img/g/0f045355227c2a5d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02786&amp;v=BSEL2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6512,7 +5630,7 @@
     <item_price>28.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSEL3000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/nwo2pmxyanna1iktqi8021ocpz3pm4r9.png</image_url>
+    <image_url>https://balticbite.eu/img/g/0f045355227c2a5d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02787&amp;v=BSEL3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6521,7 +5639,7 @@
     <item_price>30.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSEL4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/nwo2pmxyanna1iktqi8021ocpz3pm4r9.png</image_url>
+    <image_url>https://balticbite.eu/img/g/0f045355227c2a5d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02788&amp;v=BSEL4000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6530,7 +5648,7 @@
     <item_price>54.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSP4000CDS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-18_225533.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ac3f6ed9b264e372.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02789&amp;v=BSP4000CDS</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6548,7 +5666,7 @@
     <item_price>76.34</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSSE4500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/7rerlkhk76p700rxbvkgh88e6dk2lran.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ebadf188b2c01da1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02791&amp;v=BSSE4500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6557,7 +5675,7 @@
     <item_price>79.12</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSSE5500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/7rerlkhk76p700rxbvkgh88e6dk2lran.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ebadf188b2c01da1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02792&amp;v=BSSE5500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6566,7 +5684,7 @@
     <item_price>49.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSTO2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/0yw2tctjsmm8bh9tedofdihecs21qygg.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f5442e79e15375de.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02793&amp;v=BSTO2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6575,7 +5693,7 @@
     <item_price>51.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSTO2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/0yw2tctjsmm8bh9tedofdihecs21qygg.png</image_url>
+    <image_url>https://balticbite.eu/img/g/f5442e79e15375de.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02794&amp;v=BSTO2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6584,7 +5702,7 @@
     <item_price>64.30</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSU5500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/37b3o0veq0kig8ed8s2ofeug0g6q071n.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b6a20b7e1886618f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02795&amp;v=BSU5500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6683,7 +5801,7 @@
     <item_price>62.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSB4500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-18_224515.png</image_url>
+    <image_url>https://balticbite.eu/img/g/04e4589d293240a5.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02806&amp;v=BSB4500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6692,7 +5810,7 @@
     <item_price>56.98</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSG3500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-18_222558.png</image_url>
+    <image_url>https://balticbite.eu/img/g/73b0175e42923d54.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02807&amp;v=BSG3500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6701,7 +5819,7 @@
     <item_price>55.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSG5500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-18_222558.png</image_url>
+    <image_url>https://balticbite.eu/img/g/73b0175e42923d54.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02808&amp;v=BSG5500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6773,7 +5891,7 @@
     <item_price>139.62</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCPB301L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/uh8xm9rgmdi6btajcide428qykplmrvj.png</image_url>
+    <image_url>https://balticbite.eu/img/g/33be77aaaf76d53f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02816&amp;v=MCPB301L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6782,7 +5900,7 @@
     <item_price>152.66</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCPB401L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/12/uh8xm9rgmdi6btajcide428qykplmrvj.png</image_url>
+    <image_url>https://balticbite.eu/img/g/33be77aaaf76d53f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02817&amp;v=MCPB401L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6863,7 +5981,7 @@
     <item_price>38.83</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAD4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-18_214202.png</image_url>
+    <image_url>https://balticbite.eu/img/g/78e592aad4ba6e09.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02829&amp;v=BSAD4000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6872,7 +5990,7 @@
     <item_price>42.60</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAV2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_131827.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b1dd27d5fa723a8c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02830&amp;v=BSAV2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6881,7 +5999,7 @@
     <item_price>44.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAV2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_131827.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b1dd27d5fa723a8c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02831&amp;v=BSAV2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6890,7 +6008,7 @@
     <item_price>45.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAV3000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_131827.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b1dd27d5fa723a8c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02832&amp;v=BSAV3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6899,7 +6017,7 @@
     <item_price>53.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAVP2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_125446.png</image_url>
+    <image_url>https://balticbite.eu/img/g/df2433d447bcdf37.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02833&amp;v=BSAVP2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6908,7 +6026,7 @@
     <item_price>54.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAVP2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_125446.png</image_url>
+    <image_url>https://balticbite.eu/img/g/df2433d447bcdf37.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02834&amp;v=BSAVP2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -6917,7 +6035,7 @@
     <item_price>56.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSAVP3000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_125446.png</image_url>
+    <image_url>https://balticbite.eu/img/g/df2433d447bcdf37.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02835&amp;v=BSAVP3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7016,7 +6134,7 @@
     <item_price>41.31</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSPR2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_111110.png</image_url>
+    <image_url>https://balticbite.eu/img/g/18989799064a4fe1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02846&amp;v=BSPR2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7025,7 +6143,7 @@
     <item_price>41.84</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQ2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-18_215255.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ba874423c9fb713f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02847&amp;v=BSQ2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7034,7 +6152,7 @@
     <item_price>40.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQ4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-18_215255.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ba874423c9fb713f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02848&amp;v=BSQ4000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7043,7 +6161,7 @@
     <item_price>42.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQ5000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-18_215255.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ba874423c9fb713f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02849&amp;v=BSQ5000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7052,7 +6170,7 @@
     <item_price>39.70</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQX2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_133142.png</image_url>
+    <image_url>https://balticbite.eu/img/g/51a70074d45b290f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02850&amp;v=BSQX2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7061,7 +6179,7 @@
     <item_price>41.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQX2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_133142.png</image_url>
+    <image_url>https://balticbite.eu/img/g/51a70074d45b290f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02851&amp;v=BSQX2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7070,7 +6188,7 @@
     <item_price>43.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSQX3000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-15_133142.png</image_url>
+    <image_url>https://balticbite.eu/img/g/51a70074d45b290f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02852&amp;v=BSQX3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7088,7 +6206,7 @@
     <item_price>37.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSR2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-14_212335.png</image_url>
+    <image_url>https://balticbite.eu/img/g/c20ebff2526ca890.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02854&amp;v=BSR2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7097,7 +6215,7 @@
     <item_price>39.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSR2500FDS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-14_212335.png</image_url>
+    <image_url>https://balticbite.eu/img/g/c20ebff2526ca890.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02855&amp;v=BSR2500FDS</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7106,7 +6224,7 @@
     <item_price>50.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSR4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-14_212335.png</image_url>
+    <image_url>https://balticbite.eu/img/g/c20ebff2526ca890.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02856&amp;v=BSR4000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7115,7 +6233,7 @@
     <item_price>60.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BST2000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-15_103628.png</image_url>
+    <image_url>https://balticbite.eu/img/g/de44669c22cb2502.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02859&amp;v=BST2000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7124,7 +6242,7 @@
     <item_price>45.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BST2000FDS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-15_103628.png</image_url>
+    <image_url>https://balticbite.eu/img/g/de44669c22cb2502.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02860&amp;v=BST2000FDS</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7133,7 +6251,7 @@
     <item_price>46.50</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BST2500FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-15_103628.png</image_url>
+    <image_url>https://balticbite.eu/img/g/de44669c22cb2502.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02861&amp;v=BST2500FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7142,7 +6260,7 @@
     <item_price>48.00</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BST3000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-15_103628.png</image_url>
+    <image_url>https://balticbite.eu/img/g/de44669c22cb2502.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02862&amp;v=BST3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7151,7 +6269,7 @@
     <item_price>32.36</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSY800FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-18_220847.png</image_url>
+    <image_url>https://balticbite.eu/img/g/86585c0cce2f9822.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02863&amp;v=BSY800FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7196,7 +6314,7 @@
     <item_price>29.88</item_price>
     <manufacturer>Lagoon</manufacturer>
     <manufacturer_code>LRH1000RD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-22_153959.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4372a3ae04c31535.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02868&amp;v=LRH1000RD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7205,7 +6323,7 @@
     <item_price>31.22</item_price>
     <manufacturer>Lagoon</manufacturer>
     <manufacturer_code>LRH2000RD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-22_153959.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4372a3ae04c31535.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02869&amp;v=LRH2000RD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7214,7 +6332,7 @@
     <item_price>38.50</item_price>
     <manufacturer>Lagoon</manufacturer>
     <manufacturer_code>LRP3000RD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-22_132543.png</image_url>
+    <image_url>https://balticbite.eu/img/g/fead9a511d64c731.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02870&amp;v=LRP3000RD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7377,7 +6495,7 @@
     <item_price>25.00</item_price>
     <manufacturer>SASAME</manufacturer>
     <manufacturer_code>LDY304</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/04/ldy3-4.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/fa8b6d9ab4be5613.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-03282&amp;v=LDY304</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -7386,7 +6504,7 @@
     <item_price>25.00</item_price>
     <manufacturer>SASAME</manufacturer>
     <manufacturer_code>LDY308</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/04/ldy3-4.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/fa8b6d9ab4be5613.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-03283&amp;v=LDY308</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -7395,7 +6513,7 @@
     <item_price>25.00</item_price>
     <manufacturer>SASAME</manufacturer>
     <manufacturer_code>LDY404</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/04/ldy3-4.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/fa8b6d9ab4be5613.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-03284&amp;v=LDY404</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -7404,7 +6522,7 @@
     <item_price>25.00</item_price>
     <manufacturer>SASAME</manufacturer>
     <manufacturer_code>LDY408</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/04/ldy3-4.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/fa8b6d9ab4be5613.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-03285&amp;v=LDY408</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -7557,7 +6675,7 @@
     <item_price>409.00</item_price>
     <manufacturer>Graphiteleader</manufacturer>
     <manufacturer_code>G08828</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/gl_sub_bellezza_prototype.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/a63965dcbb01fcdc.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04101&amp;v=G08828</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -7575,7 +6693,7 @@
     <item_price>192.00</item_price>
     <manufacturer>Graphiteleader</manufacturer>
     <manufacturer_code>G18276</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/gl_sub_24bellezza_ux.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/b7b34dadbf328359.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04103&amp;v=G18276</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -7584,7 +6702,7 @@
     <item_price>215.00</item_price>
     <manufacturer>Graphiteleader</manufacturer>
     <manufacturer_code>G18277</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/gl_sub_24bellezza_ux.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/b7b34dadbf328359.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04104&amp;v=G18277</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -7611,7 +6729,7 @@
     <item_price>227.90</item_price>
     <manufacturer>Graphiteleader</manufacturer>
     <manufacturer_code>G18240</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/gl_sub_23_finezza_ux.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/bf56e820e597449c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04107&amp;v=G18240</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7854,7 +6972,7 @@
     <item_price>137.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MJSSA25H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-11_195935.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8ec32cc0684f815b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04134&amp;v=MJSSA25H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7917,7 +7035,7 @@
     <item_price>38.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSAX21UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/axiom.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7b1e7693f34fa8fa.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04141&amp;v=MSAX21UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7926,7 +7044,7 @@
     <item_price>38.08</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSAX21L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/axiom.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7b1e7693f34fa8fa.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04142&amp;v=MSAX21L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7935,7 +7053,7 @@
     <item_price>42.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSAX21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/axiom.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7b1e7693f34fa8fa.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04143&amp;v=MSAX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7944,7 +7062,7 @@
     <item_price>40.86</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSAX24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/axiom.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7b1e7693f34fa8fa.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04144&amp;v=MSAX24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7953,7 +7071,7 @@
     <item_price>42.68</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSAX24ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/axiom.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7b1e7693f34fa8fa.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04145&amp;v=MSAX24ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7971,7 +7089,7 @@
     <item_price>59.90</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCBA24H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/ioq8wpzttws1cmvflx6kt5euvo9rhl52.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e606a163bdb1dc88.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04147&amp;v=MCBA24H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7980,7 +7098,7 @@
     <item_price>57.20</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCBA24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/ioq8wpzttws1cmvflx6kt5euvo9rhl52.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e606a163bdb1dc88.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04148&amp;v=MCBA24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7989,7 +7107,7 @@
     <item_price>44.50</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCSFBA145UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/htvwf0ppv6ozrn9ix2j517tq3dz3w23w.png</image_url>
+    <image_url>https://balticbite.eu/img/g/eeb05b8bdc63eb17.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04149&amp;v=MCSFBA145UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -7998,7 +7116,7 @@
     <item_price>46.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCSFBA160UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/htvwf0ppv6ozrn9ix2j517tq3dz3w23w.png</image_url>
+    <image_url>https://balticbite.eu/img/g/eeb05b8bdc63eb17.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04150&amp;v=MCSFBA160UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8079,7 +7197,7 @@
     <item_price>120.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSBW20L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-06_223721.png</image_url>
+    <image_url>https://balticbite.eu/img/g/af53bcf690c0c555.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04159&amp;v=MJSSBW20L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8088,7 +7206,7 @@
     <item_price>122.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSBW21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-06_223721.png</image_url>
+    <image_url>https://balticbite.eu/img/g/af53bcf690c0c555.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04160&amp;v=MJSSBW21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8097,7 +7215,7 @@
     <item_price>126.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSBW22ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-06_223721.png</image_url>
+    <image_url>https://balticbite.eu/img/g/af53bcf690c0c555.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04161&amp;v=MJSSBW22ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8106,7 +7224,7 @@
     <item_price>111.39</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSBW21UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/black-widow.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/8ddba38c24de810b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04162&amp;v=MSBW21UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8115,7 +7233,7 @@
     <item_price>155.02</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSBW27MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/black-widow.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/8ddba38c24de810b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04163&amp;v=MSBW27MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8124,7 +7242,7 @@
     <item_price>54.34</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSB24MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/bullet.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/dd2e878be731257e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04164&amp;v=MSB24MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8223,7 +7341,7 @@
     <item_price>552.60</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSDZ802L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-04-29_145959.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6768eb0584acd4b0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04175&amp;v=MSDZ802L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8232,7 +7350,7 @@
     <item_price>588.64</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSDZ902H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-04-29_145959.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6768eb0584acd4b0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04176&amp;v=MSDZ902H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8241,7 +7359,7 @@
     <item_price>83.20</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSEM20M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-13_002644.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8193090a291e6cae.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04177&amp;v=MSEM20M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8250,7 +7368,7 @@
     <item_price>84.38</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSEM22ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-13_002644.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8193090a291e6cae.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04178&amp;v=MSEM22ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8286,7 +7404,7 @@
     <item_price>92.08</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSG245H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-07_171713.png</image_url>
+    <image_url>https://balticbite.eu/img/g/497e8aba53c554a0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04182&amp;v=MJSSG245H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8295,7 +7413,7 @@
     <item_price>91.46</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSG25MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-07_171713.png</image_url>
+    <image_url>https://balticbite.eu/img/g/497e8aba53c554a0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04183&amp;v=MJSSG25MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8304,7 +7422,7 @@
     <item_price>92.08</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSG26H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/05/vaizdas_2021-05-07_171713.png</image_url>
+    <image_url>https://balticbite.eu/img/g/497e8aba53c554a0.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04184&amp;v=MJSSG26H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8511,7 +7629,7 @@
     <item_price>44.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSI20UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ichiro.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/89cafdbfb1fe6e87.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04207&amp;v=MSI20UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8520,7 +7638,7 @@
     <item_price>46.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSI20L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ichiro.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/89cafdbfb1fe6e87.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04208&amp;v=MSI20L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8529,7 +7647,7 @@
     <item_price>52.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSI24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ichiro.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/89cafdbfb1fe6e87.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04209&amp;v=MSI24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8727,7 +7845,7 @@
     <item_price>109.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MULSLU18UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/legendultras.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e3f7a6b459c8d009.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04231&amp;v=MULSLU18UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8736,7 +7854,7 @@
     <item_price>115.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MULSLU19UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/legendultras.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e3f7a6b459c8d009.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04232&amp;v=MULSLU19UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8745,7 +7863,7 @@
     <item_price>119.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MULSLU20UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/legendultras.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e3f7a6b459c8d009.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04233&amp;v=MULSLU20UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8754,7 +7872,7 @@
     <item_price>120.50</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MULSLU20L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/legendultras.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e3f7a6b459c8d009.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04234&amp;v=MULSLU20L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8763,7 +7881,7 @@
     <item_price>127.36</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSLX23ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/legendx.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/9c25cb6acefc99c3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04235&amp;v=MSLX23ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8772,7 +7890,7 @@
     <item_price>163.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MTSSM20L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/manic.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/6d7e1917586f2a63.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04236&amp;v=MTSSM20L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8781,7 +7899,7 @@
     <item_price>168.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MTSSM20ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/manic.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/6d7e1917586f2a63.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04237&amp;v=MTSSM20ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8790,7 +7908,7 @@
     <item_price>173.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MTSSM21M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/manic.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/6d7e1917586f2a63.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04238&amp;v=MTSSM21M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8844,7 +7962,7 @@
     <item_price>305.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSSMXT664ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-30_102517.png</image_url>
+    <image_url>https://balticbite.eu/img/g/fb139aa55cc30e29.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04244&amp;v=MTSSMXT664ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8853,7 +7971,7 @@
     <item_price>255.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSME782M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-05-05_100816.png</image_url>
+    <image_url>https://balticbite.eu/img/g/36b22858f97db671.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04245&amp;v=MJSSME782M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8862,7 +7980,7 @@
     <item_price>273.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSME802MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-05-05_100816.png</image_url>
+    <image_url>https://balticbite.eu/img/g/36b22858f97db671.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04246&amp;v=MJSSME802MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8871,7 +7989,7 @@
     <item_price>282.02</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSME802H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-05-05_100816.png</image_url>
+    <image_url>https://balticbite.eu/img/g/36b22858f97db671.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04247&amp;v=MJSSME802H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8880,7 +7998,7 @@
     <item_price>289.54</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSME832H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-05-05_100816.png</image_url>
+    <image_url>https://balticbite.eu/img/g/36b22858f97db671.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04248&amp;v=MJSSME832H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8889,7 +8007,7 @@
     <item_price>310.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSME862H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-05-05_100816.png</image_url>
+    <image_url>https://balticbite.eu/img/g/36b22858f97db671.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04249&amp;v=MJSSME862H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8898,7 +8016,7 @@
     <item_price>39.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCMG15UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/9lwm191lhq4pultuo8u3txmxlhmcrtyv.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4df2b39d96d4fa7f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04250&amp;v=MCMG15UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8907,7 +8025,7 @@
     <item_price>40.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCMG17UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/9lwm191lhq4pultuo8u3txmxlhmcrtyv.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4df2b39d96d4fa7f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04251&amp;v=MCMG17UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8916,7 +8034,7 @@
     <item_price>41.50</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MCMG18UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/9lwm191lhq4pultuo8u3txmxlhmcrtyv.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4df2b39d96d4fa7f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04252&amp;v=MCMG18UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8934,7 +8052,7 @@
     <item_price>357.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSESNM622SUL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/neon-midori.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/9f37ba35b1718381.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04254&amp;v=MSESNM622SUL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -8952,7 +8070,7 @@
     <item_price>61.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTRRFSPO21UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-13_223412.png</image_url>
+    <image_url>https://balticbite.eu/img/g/d6bc9e15c72eac9c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04256&amp;v=MTRRFSPO21UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9078,7 +8196,7 @@
     <item_price>582.69</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSRZ862M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-04-29_112226.png</image_url>
+    <image_url>https://balticbite.eu/img/g/4a4dd828d7bb131c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04270&amp;v=MSRZ862M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9186,7 +8304,7 @@
     <item_price>36.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE183ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04282&amp;v=MJSSRE183ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9195,7 +8313,7 @@
     <item_price>38.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE198M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04283&amp;v=MJSSRE198M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9204,7 +8322,7 @@
     <item_price>37.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE198ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04284&amp;v=MJSSRE198ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9213,7 +8331,7 @@
     <item_price>38.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE213ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04285&amp;v=MJSSRE213ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9222,7 +8340,7 @@
     <item_price>43.04</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE244M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04286&amp;v=MJSSRE244M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9231,7 +8349,7 @@
     <item_price>44.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE244MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04287&amp;v=MJSSRE244MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9240,7 +8358,7 @@
     <item_price>48.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE251H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04288&amp;v=MJSSRE251H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9249,7 +8367,7 @@
     <item_price>46.04</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSRE274MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/k2tg9ykaq4nca1wcikeg3i5sbdtbul3b.png</image_url>
+    <image_url>https://balticbite.eu/img/g/27eaa0603c2a84be.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04289&amp;v=MJSSRE274MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9258,7 +8376,7 @@
     <item_price>715.92</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MJSSGR822M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-29_095055.png</image_url>
+    <image_url>https://balticbite.eu/img/g/7b6502580d624278.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04290&amp;v=MJSSGR822M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9267,7 +8385,7 @@
     <item_price>150.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSESX274M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/cgq0ehv3i8bi55s2oj560ks8yujm53em.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8c08f908466090cd.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04291&amp;v=MSESX274M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9276,7 +8394,7 @@
     <item_price>150.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTFFSX254H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/tacmrdgc3tvmytv31h5ju6qiiag9bb36.png</image_url>
+    <image_url>https://balticbite.eu/img/g/9283bdd581ad4273.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04292&amp;v=MTFFSX254H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9285,7 +8403,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTFFSX274XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/tacmrdgc3tvmytv31h5ju6qiiag9bb36.png</image_url>
+    <image_url>https://balticbite.eu/img/g/9283bdd581ad4273.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04293&amp;v=MTFFSX274XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9312,7 +8430,7 @@
     <item_price>119.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MMSSRX194UL-S</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/732s86wgtlraakd74jcsgiez3moiuhiy.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6a7a1c77b75d0e3c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04296&amp;v=MMSSRX194UL-S</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9321,7 +8439,7 @@
     <item_price>119.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MMSSRX194XUL-S</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/732s86wgtlraakd74jcsgiez3moiuhiy.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6a7a1c77b75d0e3c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04297&amp;v=MMSSRX194XUL-S</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9330,7 +8448,7 @@
     <item_price>98.60</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTFSSRX174XUL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/732s86wgtlraakd74jcsgiez3moiuhiy.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6a7a1c77b75d0e3c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04298&amp;v=MTFSSRX174XUL</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
   </product>
@@ -9339,7 +8457,7 @@
     <item_price>105.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MUSSRX184UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/732s86wgtlraakd74jcsgiez3moiuhiy.png</image_url>
+    <image_url>https://balticbite.eu/img/g/6a7a1c77b75d0e3c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04299&amp;v=MUSSRX184UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9348,7 +8466,7 @@
     <item_price>59.54</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSSX24MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/striker-x.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/483ec6d0779e9f79.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04300&amp;v=MSSX24MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9384,7 +8502,7 @@
     <item_price>186.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU21L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04304&amp;v=MSU21L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9393,7 +8511,7 @@
     <item_price>186.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04305&amp;v=MSU21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9402,7 +8520,7 @@
     <item_price>204.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU23M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04306&amp;v=MSU23M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9411,7 +8529,7 @@
     <item_price>199.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU24UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04307&amp;v=MSU24UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9420,7 +8538,7 @@
     <item_price>209.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04308&amp;v=MSU24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9429,7 +8547,7 @@
     <item_price>211.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU24ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04309&amp;v=MSU24ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9438,7 +8556,7 @@
     <item_price>211.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04310&amp;v=MSU24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9447,7 +8565,7 @@
     <item_price>223.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU27ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04311&amp;v=MSU27ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9456,7 +8574,7 @@
     <item_price>226.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU27M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04312&amp;v=MSU27M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9465,7 +8583,7 @@
     <item_price>248.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU30MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04313&amp;v=MSU30MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9474,7 +8592,7 @@
     <item_price>253.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSU30H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/ultimatum.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/f4826f54b6f60713.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04314&amp;v=MSU30H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9483,7 +8601,7 @@
     <item_price>78.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSUM333H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/v016lbvu8v8m4tvp96b645hfg9r6mjt3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/7f2300478dc5e58f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04315&amp;v=MSUM333H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9492,7 +8610,7 @@
     <item_price>78.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSUM353XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/v016lbvu8v8m4tvp96b645hfg9r6mjt3.png</image_url>
+    <image_url>https://balticbite.eu/img/g/7f2300478dc5e58f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04316&amp;v=MSUM353XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9501,7 +8619,7 @@
     <item_price>31.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSVI21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-14_145447.png</image_url>
+    <image_url>https://balticbite.eu/img/g/85fe7cc18db3a492.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04317&amp;v=MSVI21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9510,7 +8628,7 @@
     <item_price>33.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSVI24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-14_145447.png</image_url>
+    <image_url>https://balticbite.eu/img/g/85fe7cc18db3a492.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04318&amp;v=MSVI24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9519,7 +8637,7 @@
     <item_price>36.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSVI24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-07-14_145447.png</image_url>
+    <image_url>https://balticbite.eu/img/g/85fe7cc18db3a492.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04319&amp;v=MSVI24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9528,7 +8646,7 @@
     <item_price>34.48</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSWPX24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/wild-power-x.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/42a6252375fe7a5c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04320&amp;v=MSWPX24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9537,7 +8655,7 @@
     <item_price>46.60</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSWPX30H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/wild-power-x.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/42a6252375fe7a5c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04321&amp;v=MSWPX30H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9717,7 +8835,7 @@
     <item_price>28.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSW24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/winner-300x200.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/45fdc5077682bf73.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04341&amp;v=MSW24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9726,7 +8844,7 @@
     <item_price>45.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX21M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04342&amp;v=MSWX21M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9735,7 +8853,7 @@
     <item_price>41.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX21L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04343&amp;v=MSWX21L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9744,7 +8862,7 @@
     <item_price>43.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04344&amp;v=MSWX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9753,7 +8871,7 @@
     <item_price>49.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04345&amp;v=MSWX24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9762,7 +8880,7 @@
     <item_price>52.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX24MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04346&amp;v=MSWX24MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9771,7 +8889,7 @@
     <item_price>44.22</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04347&amp;v=MSWX24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9780,7 +8898,7 @@
     <item_price>47.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX24ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04348&amp;v=MSWX24ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9789,7 +8907,7 @@
     <item_price>59.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX27H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04349&amp;v=MSWX27H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9798,7 +8916,7 @@
     <item_price>50.78</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MSWX27ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/07/vaizdas_2021-07-14_172805.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ddd05376ea81eb43.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04350&amp;v=MSWX27ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9807,7 +8925,7 @@
     <item_price>62.19</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MCESWHX21UL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/workhorse-x-kamstine.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/7a167caee62840f9.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04351&amp;v=MCESWHX21UL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9816,7 +8934,7 @@
     <item_price>66.36</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSWHX24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/workhorse-x-300x200.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/407f5d867eb5cab8.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04352&amp;v=MSWHX24M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9825,7 +8943,7 @@
     <item_price>61.93</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSWHX24L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/workhorse-x-300x200.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/407f5d867eb5cab8.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04353&amp;v=MSWHX24L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -9834,7 +8952,7 @@
     <item_price>75.79</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>MSWHX27H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/04/workhorse-x-300x200.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/407f5d867eb5cab8.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04354&amp;v=MSWHX27H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10311,7 +9429,7 @@
     <item_price>56.00</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSZIX20M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/ife9r6efug1ajho1e33a53vy3cfla62e.png</image_url>
+    <image_url>https://balticbite.eu/img/g/21964dc13f0517af.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04407&amp;v=MTSZIX20M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10320,7 +9438,7 @@
     <item_price>57.21</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSZIX21M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/ife9r6efug1ajho1e33a53vy3cfla62e.png</image_url>
+    <image_url>https://balticbite.eu/img/g/21964dc13f0517af.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04408&amp;v=MTSZIX21M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10329,7 +9447,7 @@
     <item_price>55.50</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MTSZIX21ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/ife9r6efug1ajho1e33a53vy3cfla62e.png</image_url>
+    <image_url>https://balticbite.eu/img/g/21964dc13f0517af.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04409&amp;v=MTSZIX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10338,7 +9456,7 @@
     <item_price>149.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR276H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/xxfouhcgewsa3jqse30ugx8ssvrxntmo.png</image_url>
+    <image_url>https://balticbite.eu/img/g/410080a16b52b2a7.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04410&amp;v=NVRAR276H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10347,7 +9465,7 @@
     <item_price>149.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR276HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/c1ephmkp1h0l3k0fpz6xlkrjhupp22i1.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b2801436ace67527.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04411&amp;v=NVRAR276HH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10356,7 +9474,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>NVRAR276M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/9rjka7zgsx0v70zz0khjh6ckxny53xj7.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/c040ffeb66ce0241.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04412&amp;v=NVRAR276M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10365,7 +9483,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR276MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/n263pefnc33ehpsdotzz2oltpnrwqxky.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/5fdeb911a37206f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04413&amp;v=NVRAR276MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10374,7 +9492,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR276ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/urwoiphu06tp2un5jedsosh3em5ni4kf.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/4017f40ccfcffff2.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04414&amp;v=NVRAR276ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10383,7 +9501,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR276MMH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/m4qxst0y64gi0zjuhzwxfnzm3ilcmolx.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/fec29756182aec46.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04415&amp;v=NVRAR276MMH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10392,7 +9510,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR280L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/7wa2imzde7ay6w6iil35pn6cysdsajbd.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b6ca51658d3f0fe5.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04416&amp;v=NVRAR280L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10401,7 +9519,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR280LL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/ieeafc8qk5ohurqh3dsnhej8d0rie10z.png</image_url>
+    <image_url>https://balticbite.eu/img/g/cd558b796f1db662.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04417&amp;v=NVRAR280LL</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10410,7 +9528,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR282M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/932h6txp1sqpkbtb0nf3gt5yp8ko3jov.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/e424397bdc966fc7.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04418&amp;v=NVRAR282M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10419,7 +9537,7 @@
     <item_price>149.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR282MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/f3km3cks5m000szq0siz1r0ad7myxf97.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/d27b1df730addae4.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04419&amp;v=NVRAR282MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10428,7 +9546,7 @@
     <item_price>142.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR282ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/6o2th3redhqipmw4f7vg5unje7p6dyvd.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/b1d8d1028d0dae2e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04420&amp;v=NVRAR282ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10437,7 +9555,7 @@
     <item_price>149.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR282MMH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/gc9r5s069cqx4kg8062ov7vf4mrw59s8.png</image_url>
+    <image_url>https://balticbite.eu/img/g/a06872a823f50b6e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04421&amp;v=NVRAR282MMH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10446,7 +9564,7 @@
     <item_price>154.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR289M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/9elopdon00w0vdea52obne6l77ics65p.png</image_url>
+    <image_url>https://balticbite.eu/img/g/1bd75a73b7bb5b58.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04422&amp;v=NVRAR289M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10455,7 +9573,7 @@
     <item_price>161.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR289MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/7f2rf5c3o6xmfdfzspzgvqtmnq3s1k20.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ed844bc6e4f518e2.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04423&amp;v=NVRAR289MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10464,7 +9582,7 @@
     <item_price>161.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR289MMH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/7f2rf5c3o6xmfdfzspzgvqtmnq3s1k20.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ed844bc6e4f518e2.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04424&amp;v=NVRAR289MMH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10473,7 +9591,7 @@
     <item_price>165.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR298HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/blr9hd3a8m1mjap6sfnqv0any5k3hf4h.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/9b295cb40dec5943.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04425&amp;v=NVRAR298HH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10482,7 +9600,7 @@
     <item_price>153.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRAR282HH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/p94qnj0d77ragyq015s23irtwe23hpl1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/26329d552e67e47d.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04426&amp;v=NVRAR282HH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10491,7 +9609,7 @@
     <item_price>385.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>NVRGNP84HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/nxkrhvht83uqjidzv1s19aruq7f1fgic.png</image_url>
+    <image_url>https://balticbite.eu/img/g/9417833325e22f76.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04427&amp;v=NVRGNP84HH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10500,7 +9618,7 @@
     <item_price>405.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>NVRGNP84XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/bs8rtwpqfvflo1erzeikhniwhx7vshj9.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ec4bf34d0cd18c0e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04428&amp;v=NVRGNP84XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10509,7 +9627,7 @@
     <item_price>405.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>NVRGNP86XH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/lefku27ofgus1pzf41fb4s0zgxt7n9go.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b148466ae8fc74fc.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04429&amp;v=NVRGNP86XH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10518,7 +9636,7 @@
     <item_price>415.00</item_price>
     <manufacturer>Lucky Tackle</manufacturer>
     <manufacturer_code>NVRGNP86XXH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/p75hnl2o1hp70f6d99nq4t102lhurgfa.png</image_url>
+    <image_url>https://balticbite.eu/img/g/5d1b811e55d7da52.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04430&amp;v=NVRGNP86XXH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10527,7 +9645,7 @@
     <item_price>166.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMCN702ULT</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/z3xyigwn62p510o53rrztd0g2cj30ovv.png</image_url>
+    <image_url>https://balticbite.eu/img/g/17621faf41e271a1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04431&amp;v=NVRMCN702ULT</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10536,7 +9654,7 @@
     <item_price>175.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMCN732ULS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/z8imzgd8052oawfonjldbczyk52eseaw.png</image_url>
+    <image_url>https://balticbite.eu/img/g/758f4d3dd5a5f5dd.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04432&amp;v=NVRMCN732ULS</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10545,7 +9663,7 @@
     <item_price>168.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMCN732ULT</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/xtdaqe5ur5p5c5m3vk2etv6tky45sz99.png</image_url>
+    <image_url>https://balticbite.eu/img/g/687834b363003184.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04433&amp;v=NVRMCN732ULT</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10554,7 +9672,7 @@
     <item_price>179.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMCN762LT</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/7lwstwnvwumd11ri2zl05wbgiqavz5n5.png</image_url>
+    <image_url>https://balticbite.eu/img/g/8937547ec58356d9.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04434&amp;v=NVRMCN762LT</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10563,7 +9681,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRMCN634ULT</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/r09y4ei8l5gbloz56vhsg1og7drwqq03.png</image_url>
+    <image_url>https://balticbite.eu/img/g/0f82679fef4a5945.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04435&amp;v=NVRMCN634ULT</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10761,7 +9879,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN72M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/1uc1479kjx116108jwvx5awfiykqdv52.png</image_url>
+    <image_url>https://balticbite.eu/img/g/ebfc66b1f461c744.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04457&amp;v=NVRRDN72M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10824,7 +9942,7 @@
     <item_price>178.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN83H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/z13e11tme9w5skk5hl1j66iyztnswrzd.png</image_url>
+    <image_url>https://balticbite.eu/img/g/e5e0ed9fc9080d95.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04464&amp;v=NVRRDN83H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10833,7 +9951,7 @@
     <item_price>182.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN83HH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/i3a1qv07msh1vtfxogzho2y6je7ias8j.png</image_url>
+    <image_url>https://balticbite.eu/img/g/aba60d48a1d7bae8.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04465&amp;v=NVRRDN83HH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10869,7 +9987,7 @@
     <item_price>185.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN89H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/8il4kvbex7g4yc0gwfhuiexbh3u8ld3v.png</image_url>
+    <image_url>https://balticbite.eu/img/g/276c005a3c79b74c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04469&amp;v=NVRRDN89H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10878,7 +9996,7 @@
     <item_price>189.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN89XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/qfoc7pc2fkjqs6xwjinrzl0bo78oeb6z.png</image_url>
+    <image_url>https://balticbite.eu/img/g/fd26ffd99ab8180c.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04470&amp;v=NVRRDN89XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10887,7 +10005,7 @@
     <item_price>159.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN68XXH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/plawnicyg8qz2vac2ohi0yzg8d2j8ge1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/32d7fb3f2241d5f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04471&amp;v=NVRRDN68XXH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10896,7 +10014,7 @@
     <item_price>165.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN72XH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/k7fqjc8bm9lf0ce83xrzuv3nibok20uf.png</image_url>
+    <image_url>https://balticbite.eu/img/g/196c06b936aee8f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04472&amp;v=NVRRDN72XH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10905,7 +10023,7 @@
     <item_price>170.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN73XXH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/k7fqjc8bm9lf0ce83xrzuv3nibok20uf.png</image_url>
+    <image_url>https://balticbite.eu/img/g/196c06b936aee8f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04473&amp;v=NVRRDN73XXH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10914,7 +10032,7 @@
     <item_price>195.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN83XH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/zgzp7netnhv37drdlckp2px0l1bvfekw.png</image_url>
+    <image_url>https://balticbite.eu/img/g/58f1fd6718d2ea38.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04474&amp;v=NVRRDN83XH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10923,7 +10041,7 @@
     <item_price>196.50</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN83XXH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/k7fqjc8bm9lf0ce83xrzuv3nibok20uf.png</image_url>
+    <image_url>https://balticbite.eu/img/g/196c06b936aee8f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04475&amp;v=NVRRDN83XXH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -10932,7 +10050,7 @@
     <item_price>209.00</item_price>
     <manufacturer>Narval</manufacturer>
     <manufacturer_code>NVRRDN86XXXH-C</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/07/k7fqjc8bm9lf0ce83xrzuv3nibok20uf.png</image_url>
+    <image_url>https://balticbite.eu/img/g/196c06b936aee8f3.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04476&amp;v=NVRRDN86XXXH-C</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
@@ -11148,7 +10266,7 @@
     <item_price>90.00</item_price>
     <manufacturer>Zojirushi</manufacturer>
     <manufacturer_code>SM-YAF48-XA</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/11/vaizdas_2021-11-30_094439.png</image_url>
+    <image_url>https://balticbite.eu/img/g/44465e751b90d325.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04604&amp;v=SM-YAF48-XA</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11157,7 +10275,7 @@
     <item_price>28.50</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F71V001</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f71v-jigging-pe-powergame-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/378db9d9d0e5b78f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04619&amp;v=F0K3_F71V001</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -11166,7 +10284,7 @@
     <item_price>26.50</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F71V002</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f71v-jigging-pe-powergame-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/378db9d9d0e5b78f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04620&amp;v=F0K3_F71V002</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -11175,7 +10293,7 @@
     <item_price>25.90</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F71V003</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f71v-jigging-pe-powergame-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/378db9d9d0e5b78f.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04621&amp;v=F0K3_F71V003</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -11184,7 +10302,7 @@
     <item_price>29.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72N002</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72n-salt-line-super-light-pe-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/45b32afb1c1838a9.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04636&amp;v=F0K3_F72N002</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -11193,7 +10311,7 @@
     <item_price>29.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72N003</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72n-salt-line-super-light-pe-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/45b32afb1c1838a9.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04637&amp;v=F0K3_F72N003</product_url>
     <category>Žvejyba/Valai</category>
   </product>
@@ -11202,7 +10320,7 @@
     <item_price>26.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q001</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/98e6b1fd10bbb133.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04638&amp;v=F0K3_F72Q001</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11211,7 +10329,7 @@
     <item_price>26.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q002</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/98e6b1fd10bbb133.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04639&amp;v=F0K3_F72Q002</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11220,7 +10338,7 @@
     <item_price>26.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q003</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/98e6b1fd10bbb133.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04640&amp;v=F0K3_F72Q003</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11229,7 +10347,7 @@
     <item_price>26.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q004</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/98e6b1fd10bbb133.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04641&amp;v=F0K3_F72Q004</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11238,7 +10356,7 @@
     <item_price>26.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q005</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-150m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/98e6b1fd10bbb133.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04642&amp;v=F0K3_F72Q005</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11247,7 +10365,7 @@
     <item_price>34.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q006</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/97afabe2e250a95e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04643&amp;v=F0K3_F72Q006</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11256,7 +10374,7 @@
     <item_price>34.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q007</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/97afabe2e250a95e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04644&amp;v=F0K3_F72Q007</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11265,7 +10383,7 @@
     <item_price>34.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q008</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/97afabe2e250a95e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04645&amp;v=F0K3_F72Q008</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11274,7 +10392,7 @@
     <item_price>34.00</item_price>
     <manufacturer>TORAY</manufacturer>
     <manufacturer_code>F0K3_F72Q009</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/toray-f72q-super-strong-pe-x8-200m.png</image_url>
+    <image_url>https://balticbite.eu/img/g/97afabe2e250a95e.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04646&amp;v=F0K3_F72Q009</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
@@ -11760,7 +10878,7 @@
     <item_price>28.08</item_price>
     <manufacturer>ECOPRO</manufacturer>
     <manufacturer_code>EPF-HDR-B120</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/08/y2dif3e92l1vsddsk34d3wapr6ihbvf9-1.jpg</image_url>
+    <image_url>https://balticbite.eu/img/g/ff2dd979b6a7ed6b.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05559&amp;v=EPF-HDR-B120</product_url>
     <category>Žvejyba/Suktukai, stopai, svareliai</category>
   </product>
@@ -12273,7 +11391,7 @@
     <item_price>34.20</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MIRRI26M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/vaizdas_2021-12-30_225845.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b8fe5f1f129ba14a.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05806&amp;v=MIRRI26M</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
@@ -12282,7 +11400,7 @@
     <item_price>35.51</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MIRRI26MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/vaizdas_2021-12-30_225845.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b8fe5f1f129ba14a.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05807&amp;v=MIRRI26MH</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
@@ -12291,7 +11409,7 @@
     <item_price>37.80</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MIRRI26XH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/vaizdas_2021-12-30_225845.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b8fe5f1f129ba14a.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05808&amp;v=MIRRI26XH</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
@@ -12300,7 +11418,7 @@
     <item_price>38.66</item_price>
     <manufacturer>Maximus</manufacturer>
     <manufacturer_code>MIRRI26XXH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/vaizdas_2021-12-30_225845.png</image_url>
+    <image_url>https://balticbite.eu/img/g/b8fe5f1f129ba14a.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05809&amp;v=MIRRI26XXH</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
@@ -12552,7 +11670,7 @@
     <item_price>38.70</item_price>
     <manufacturer>Black Side</manufacturer>
     <manufacturer_code>BSIZBL60</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2022/02/Screenshot-2023-12-07-130838.png</image_url>
+    <image_url>https://balticbite.eu/img/g/7679ad04ac8edca8.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05848&amp;v=BSIZBL60</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>

@@ -63,6 +63,8 @@ def load():
     if os.path.exists(pf):
         c = open(pf, encoding='utf-8').read()
         ext['p'] = ext['p'] + json.loads(c[c.index('=') + 1:].strip().rstrip(';')).get('p', [])
+    # balsavimo prekės („Noriu šios prekės“, visi variantai 'vote') neparduodamos – SEO puslapių joms nekuriame
+    ext['p'] = [p for p in ext['p'] if not (p.get('v') and all(str(v[5] if len(v) > 5 else '') == 'vote' for v in p['v']))]
     brands = {}
     mf = os.path.join(ROOT, 'google-merchant.xml')
     if os.path.exists(mf):

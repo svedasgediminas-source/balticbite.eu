@@ -9,7 +9,7 @@ Ką keičia (KAINŲ, likučio žymių, raktų, nuotraukų NEKEIČIA):
   catalog-lt.js   – LT_PRODUCTS: c (+7; Toray Saltline/Fune/Nage iš klaidingos „Dėžės ir aksesuarai“ -> „Valai“ + 7),
                     t = "sea" (kortelės ženklas „Jūrinei žūklei“), i (piktograma), lt/de/en/ru/pl tekstai, variantų pavadinimai
                     (v[1] LT, v[2] DE; vieno varianto prekės – kaip visame kataloge: varianto pavadinimas = prekės pavadinimas).
-  index.html      – ATORA_ADD7: trims Atora prekėms iš tiekėjo skyriaus „PRIEDAI JŪRINEI ŽŪKLEI“ pridedama c 7.
+  index.html      – ATORA_ADD7 (dabar tuščias: Atora prekės išimtos 2026-12-18).
   google-merchant.xml – pakeistų SKU <g:title>, <g:description>, <g:product_type>.
 Kartojant nieko nedubliuoja (idempotentiška) – galima paleisti iš naujo po kitų šakų suliejimo.
 Po to: python -I -X utf8 scripts/kanalai_riba.py ; python -I -X utf8 scripts/seo_puslapiai.py
@@ -528,8 +528,8 @@ LT_PRODUCTS = {
     'lt-03308': (['FSM941410'], [6, SEA], 'i-rig', sasame_rig('O', 'FSM941410', '14 (10)'), None),
     'lt-03309': (['FSM941412'], [6, SEA], 'i-rig', sasame_rig('O', 'FSM941412', '14 (12)'), None),
 }
-# Atora prekės iš tiekėjo kainoraščio skyriaus „PRIEDAI JŪRINEI ŽŪKLEI“, kurios kataloge buvo tik bendrose kategorijose
-ATORA_ADD7 = ['c07-kevlaras-5-m', 'c01-ball-bearing-swivels-nice-snap', 'c01-forged-split-rings']
+# Atora Fishing prekės iš svetainės išimtos 2026-12-18 (tiekėjas nedirba dropshipping būdu) – nebėra ką papildyti
+ATORA_ADD7 = []
 
 
 def apply_lt(obj):
