@@ -128,7 +128,7 @@ def ensure_wt(repo, wt):
 
 def run_once(feed, wt, a):
     git('fetch', '-q', 'origin', 'main', cwd=wt)
-    if git('status', '--porcelain', cwd=wt).stdout.strip():
+    if git('status', '--porcelain', '--untracked-files=no', cwd=wt).stdout.strip():
         raise Stop('darbo aplanke %s yra nepatvirtintų pakeitimų – nieko neliečiu' % wt)
     git('checkout', '-q', '--detach', a.ref, cwd=wt)
     if not os.path.exists(os.path.join(wt, 'scripts', 'likuciai.py')):
@@ -136,7 +136,7 @@ def run_once(feed, wt, a):
     old = os.path.join(DIR, 'catalog-lt.sena.js')
     shutil.copyfile(os.path.join(wt, 'catalog-lt.js'), old)
     rep_path = os.path.join(DIR, 'ataskaita-%s.json' % now().strftime('%Y-%m-%d'))
-    py = [sys.executable, '-I', '-X', 'utf8']
+    py = [sys.executable, '-I', '-B', '-X', 'utf8']  # -B: be __pycache__ darbo aplanke
     r = subprocess.run(py + [os.path.join(wt, 'scripts', 'likuciai.py'), '--feed', feed, '--repo', wt, '--rasyti',
                              '--riba', str(a.riba), '--ataskaita', rep_path],
                        capture_output=True, text=True, encoding='utf-8', errors='replace')
@@ -154,7 +154,7 @@ def run_once(feed, wt, a):
         git('checkout', '-q', '-f', '--', '.', cwd=wt)
         fails = [x for x in chk.stdout.splitlines() if x.startswith('FAIL')]
         raise Stop('katalogo patikra nepraėjo: %s' % '; '.join(fails)[:400])
-    if not git('status', '--porcelain', cwd=wt).stdout.strip():
+    if not git('status', '--porcelain', '--untracked-files=no', cwd=wt).stdout.strip():
         return rep, None
     msg = 'Likučiai %s: %d baigėsi, %d vėl yra, %d liko mažai (1–5 vnt.); parduodama %d' % (
         now().strftime('%Y-%m-%d'), rep['baigesi'], rep['grizo'], rep['mazai_1_5'], rep['parduodama_po'])
