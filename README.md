@@ -24,3 +24,14 @@ liks senos kainos. Rankomis šių aplankų neredaguoti.
 Prekių puslapiuose rodomi ir paskelbti pirkėjų atsiliepimai (iš admin.balticbite.eu) su `aggregateRating` / `review`
 JSON-LD – Google žvaigždutėms. Todėl scenarijų verta paleisti ir paskelbus naujus atsiliepimus admin'e.
 Atsiliepimai tik tikrų pirkėjų (nuoroda laiške), visi su žyme „Patvirtintas pirkimas“; išgalvotų atsiliepimų nedėti.
+
+## Likučiai (nuo 2026-12-18)
+
+- `catalog-lt.js` turi `q` = {SKU: likutis vnt.} parduodamiems Lucky Tackle variantams ir `qt` = srauto laikas (ms).
+  Svetainė rodo „Liko N vnt.“, kai likutis ≤ 5, ir krepšelis daugiau nepriima; admin serveris tikrina tą patį
+  (likutis − užsakymai nuo `qt`).
+- `scripts/likuciai.py` – tik likučiai (kainų, tekstų, naujų prekių nekeičia), `google-merchant.xml` prieinamumas,
+  `kaina24.xml` / `kainos.xml` (be pasibaigusių).
+- `scripts/rytinis_atnaujinimas.py` – Windows užduočių planuoklė kasdien 06:00 (Vilniaus laiku): srautas → likučiai →
+  patikra → push į main. Saugiklis: srautas nepasiekiamas / per mažas, parduodamų variantų sumažėja > 20 % ar patikra
+  nepraeina – nieko neskelbiama. Srauto adresas su raktu – tik `%USERPROFILE%\.balticbite\luckytackle_srautas.txt`.

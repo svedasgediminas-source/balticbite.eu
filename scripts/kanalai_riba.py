@@ -56,6 +56,8 @@ def generuoti(riba=RIBA):
     for it in items:
         if _g('id', it) in vote:
             continue
+        if _g('availability', it) == 'out_of_stock':  # pasibaigusios (scripts/likuciai.py) - i palyginimo svetaines nededamos
+            continue
         cena = dabartine(it)
         if cena < riba:
             continue
