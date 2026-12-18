@@ -186,6 +186,9 @@ def main():
     os.makedirs(DIR, exist_ok=True)
     today = now().strftime('%Y-%m-%d')
     st = load_state()
+    if now().weekday() >= 5 and not a.priverstinai:  # Gediminas 2026-12-18: tik darbo dienomis (I–V), savaitgalį ne
+        print('savaitgalis – neatnaujinama')
+        return 0
     if st.get('paskutinis_ok') == today and not a.priverstinai:
         print('šiandien jau atnaujinta')
         return 0
