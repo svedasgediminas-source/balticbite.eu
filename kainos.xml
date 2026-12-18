@@ -648,15 +648,6 @@
     <product_url>https://balticbite.eu/?p=lt-00553&amp;v=CBART01F</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
-  <product id="LIPO52">
-    <title>Colmic HOOKLENGTH WALLET 50cm</title>
-    <item_price>26.00</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>LIPO52</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/08/lipo52-astuccio-portafinali.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00559&amp;v=LIPO52</product_url>
-    <category>Žvejyba/Kabliukai ir pavadėliai</category>
-  </product>
   <product id="CASO03B">
     <title>Colmic SONIKA 300 5,00mt (30gr)</title>
     <item_price>63.00</item_price>
@@ -972,15 +963,6 @@
     <product_url>https://balticbite.eu/?p=lt-00633&amp;v=MABOT14</product_url>
     <category>Žvejyba/Dėžės ir aksesuarai</category>
   </product>
-  <product id="PRO700">
-    <title>Dėklas meškerėms COLMIC POWER KIT CASE (4 places) – Orange series</title>
-    <item_price>76.47</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>PRO700</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/02/POWER-KIT-CASE-4-places-Orange-series.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00635&amp;v=PRO700</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
   <product id="PR402">
     <title>Dėklas meškerėms Colmic COUNTRY 140-02</title>
     <item_price>55.00</item_price>
@@ -1197,15 +1179,6 @@
     <product_url>https://balticbite.eu/?p=lt-00710&amp;v=MFRIG270M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MFRIG300M">
-    <title>Feeder meškerė Maximus Integro 300cm 30-90g MFRIG300M</title>
-    <item_price>58.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MFRIG300M</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00711&amp;v=MFRIG300M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MFRIG300H">
     <title>Feeder meškerė Maximus Integro 300cm 60-120g MFRIG300H</title>
     <item_price>61.00</item_price>
@@ -1213,15 +1186,6 @@
     <manufacturer_code>MFRIG300H</manufacturer_code>
     <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00712&amp;v=MFRIG300H</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MFRIG330M">
-    <title>Feeder meškerė Maximus Integro 330cm 30-90g MFRIG330M</title>
-    <item_price>60.96</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MFRIG330M</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/f51707a9843708d1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00713&amp;v=MFRIG330M</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MFRIG330H">
@@ -1566,15 +1530,6 @@
     <product_url>https://balticbite.eu/?p=lt-00801&amp;v=ADBRRBXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ADBRROXXL">
-    <title>Flisinis kombinezonas be rankovių Alaskan RiverRanger chaki XXL</title>
-    <item_price>66.18</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADBRROXXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/08/riverranger_900_auto_png-1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00802&amp;v=ADBRROXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ARF2BGL">
     <title>Flisinis kostiumas Alaskan RoyalFish 2.0 black L</title>
     <item_price>115.00</item_price>
@@ -1582,15 +1537,6 @@
     <manufacturer_code>ARF2BGL</manufacturer_code>
     <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2bgl.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00803&amp;v=ARF2BGL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2BGM">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 black M</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BGM</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2bgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00804&amp;v=ARF2BGM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ARF2BGS">
@@ -1602,15 +1548,6 @@
     <product_url>https://balticbite.eu/?p=lt-00805&amp;v=ARF2BGS</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ARF2BGXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 black XL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BGXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2bgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00806&amp;v=ARF2BGXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ARF2BGXXL">
     <title>Flisinis kostiumas Alaskan RoyalFish 2.0 black XXL</title>
     <item_price>115.00</item_price>
@@ -1618,15 +1555,6 @@
     <manufacturer_code>ARF2BGXXL</manufacturer_code>
     <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2bgl.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00807&amp;v=ARF2BGXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2BGXXXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 black XXXL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BGXXXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2bgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00808&amp;v=ARF2BGXXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ARF2BLGL">
@@ -1647,15 +1575,6 @@
     <product_url>https://balticbite.eu/?p=lt-00810&amp;v=ARF2BLGM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ARF2BLGS">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 blue/gray S</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BLGS</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2blgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00811&amp;v=ARF2BLGS</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ARF2BLGXL">
     <title>Flisinis kostiumas Alaskan RoyalFish 2.0 blue/gray XL</title>
     <item_price>115.00</item_price>
@@ -1665,42 +1584,6 @@
     <product_url>https://balticbite.eu/?p=lt-00812&amp;v=ARF2BLGXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ARF2BLGXXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 blue/gray XXL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BLGXXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2blgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00813&amp;v=ARF2BLGXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2BLGXXXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 blue/gray XXXL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2BLGXXXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2blgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00814&amp;v=ARF2BLGXXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2KGL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 khaki/gray L</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2KGL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2kgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00815&amp;v=ARF2KGL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2KGM">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 khaki/gray M</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2KGM</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2kgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00816&amp;v=ARF2KGM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ARF2KGS">
     <title>Flisinis kostiumas Alaskan RoyalFish 2.0 khaki/gray S</title>
     <item_price>115.00</item_price>
@@ -1708,24 +1591,6 @@
     <manufacturer_code>ARF2KGS</manufacturer_code>
     <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2kgl.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00817&amp;v=ARF2KGS</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2KGXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 khaki/gray XL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2KGXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2kgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00818&amp;v=ARF2KGXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARF2KGXXL">
-    <title>Flisinis kostiumas Alaskan RoyalFish 2.0 khaki/gray XXL</title>
-    <item_price>115.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARF2KGXXL</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/eko-arf2kgl.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00819&amp;v=ARF2KGXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ADSRFL">
@@ -1843,15 +1708,6 @@
     <manufacturer_code>ADSRFBOXXXL</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/royalfish-bordo-1_900_auto_png.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-00832&amp;v=ADSRFBOXXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ADSRFGXL">
-    <title>Flisinis kostiumas RoyalFish (gray) XL</title>
-    <item_price>104.78</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADSRFGXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/11/kostiumas-alaskan-royal-fish.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00833&amp;v=ADSRFGXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ADSRFGXS">
@@ -2151,15 +2007,6 @@
     <product_url>https://balticbite.eu/?p=lt-00867&amp;v=ABWXKS</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ABWXKXL">
-    <title>Flisinis švarkas BlackWater X khaki XL</title>
-    <item_price>91.19</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ABWXKXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-08-16_180110.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00868&amp;v=ABWXKXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ABWXKXXL">
     <title>Flisinis švarkas BlackWater X khaki XXL</title>
     <item_price>91.19</item_price>
@@ -2167,15 +2014,6 @@
     <manufacturer_code>ABWXKXXL</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-08-16_180110.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-00869&amp;v=ABWXKXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ABWXKXXXL">
-    <title>Flisinis švarkas BlackWater X khaki XXXL</title>
-    <item_price>91.19</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ABWXKXXXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-08-16_180110.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00870&amp;v=ABWXKXXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="AFHBWBL">
@@ -2232,15 +2070,6 @@
     <product_url>https://balticbite.eu/?p=lt-00876&amp;v=AFHBWBXXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ABF026E">
-    <title>Flisinis švarkelis Colmic QUILTED (2XL)</title>
-    <item_price>70.00</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>ABF026E</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/FELPA-TRAPUNTATA-1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00877&amp;v=ABF026E</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ABF026F">
     <title>Flisinis švarkelis Colmic QUILTED (3XL)</title>
     <item_price>70.00</item_price>
@@ -2266,15 +2095,6 @@
     <manufacturer_code>ABF026C</manufacturer_code>
     <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/FELPA-TRAPUNTATA-1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-00880&amp;v=ABF026C</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ABF026B">
-    <title>Flisinis švarkelis Colmic QUILTED (M)</title>
-    <item_price>70.00</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>ABF026B</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/FELPA-TRAPUNTATA-1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00881&amp;v=ABF026B</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ABF026D">
@@ -2574,15 +2394,6 @@
     <product_url>https://balticbite.eu/?p=lt-01005&amp;v=Silver%20JGH-10/40</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
-  <product id="GUHAN11">
-    <title>Graibštas Herakles AREA LANDING NET HEAD LIGHT RUBBER</title>
-    <item_price>25.08</item_price>
-    <manufacturer>HERAKLES</manufacturer>
-    <manufacturer_code>GUHAN11</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/09/AREA-LANDING-NET-HEAD-LIGHT-RUBBER.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01041&amp;v=GUHAN11</product_url>
-    <category>Žvejyba/Upėtakiams (Area Trout)</category>
-  </product>
   <product id="GUHAN04">
     <title>Graibštas Herakles TOURNANET 60x55cm L.90cm</title>
     <item_price>51.00</item_price>
@@ -2654,15 +2465,6 @@
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/sjskru.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01173&amp;v=K-2504-016</product_url>
     <category>Žvejyba/Kabliukai ir pavadėliai</category>
-  </product>
-  <product id="SUN16">
-    <title>Herakles Akiniai OCCHIALI: CAMOU YELLOW</title>
-    <item_price>40.00</item_price>
-    <manufacturer>HERAKLES</manufacturer>
-    <manufacturer_code>SUN16</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/08/CAMOU-YELLOW.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01226&amp;v=SUN16</product_url>
-    <category>Žvejyba/Apranga</category>
   </product>
   <product id="CAHKENR08">
     <title>Herakles spiningas ENIGMA R: HER2ST-83ML</title>
@@ -2889,15 +2691,6 @@
     <product_url>https://balticbite.eu/?p=lt-01672&amp;v=AWCSB</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="AWCSR">
-    <title>Kepurė Simon Red (AWCSR)</title>
-    <item_price>48.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWCSR</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/simon_awcsr_900_auto_png.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01673&amp;v=AWCSR</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="SEC30A">
     <title>Kibiras Colmic MASTELLO : 40lt</title>
     <item_price>32.60</item_price>
@@ -2943,15 +2736,6 @@
     <product_url>https://balticbite.eu/?p=lt-01692&amp;v=AWSCSERXXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ASDSGGBL">
-    <title>Kostiumas Alaskan Dakota Stream ASDSGGBL</title>
-    <item_price>352.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ASDSGGBL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/02/Zieminis-kostiumas-Alaskan-Dakota-Stream.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01693&amp;v=ASDSGGBL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ASDSGGBXL">
     <title>Kostiumas Alaskan Dakota Stream ASDSGGBXL</title>
     <item_price>352.00</item_price>
@@ -2986,24 +2770,6 @@
     <manufacturer_code>ADSBLGRM</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/f9x7wz0ycrsvctr824jgt1p0676r6tgn.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01697&amp;v=ADSBLGRM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ADSBLGRXL">
-    <title>Kostiumas Alaskan Davidson Sport ADSBLGRXL</title>
-    <item_price>375.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADSBLGRXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/f9x7wz0ycrsvctr824jgt1p0676r6tgn.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01698&amp;v=ADSBLGRXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ADSBLGRXLS">
-    <title>Kostiumas Alaskan Davidson Sport ADSBLGRXLS</title>
-    <item_price>375.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADSBLGRXLS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/f9x7wz0ycrsvctr824jgt1p0676r6tgn.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01699&amp;v=ADSBLGRXLS</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ADSBLGRXXL">
@@ -3060,15 +2826,6 @@
     <product_url>https://balticbite.eu/?p=lt-01705&amp;v=AWSLBGM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="AWSLBGXL">
-    <title>Kostiumas Alaskan Larsen AWSLBGXL</title>
-    <item_price>246.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWSLBGXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Larsen1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01706&amp;v=AWSLBGXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="AWSLBGXLS">
     <title>Kostiumas Alaskan Larsen AWSLBGXLS</title>
     <item_price>221.40</item_price>
@@ -3105,15 +2862,6 @@
     <product_url>https://balticbite.eu/?p=lt-01710&amp;v=AWSLBGXXXLS</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ARHXGRGL">
-    <title>Kostiumas Alaskan Rudder Hunter-X ARHXGRGL</title>
-    <item_price>470.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARHXGRGL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/lo265zqbjfkxfq5qesl3ugz85v1qtdc6.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01711&amp;v=ARHXGRGL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ARHXGRGM">
     <title>Kostiumas Alaskan Rudder Hunter-X ARHXGRGM</title>
     <item_price>470.00</item_price>
@@ -3121,15 +2869,6 @@
     <manufacturer_code>ARHXGRGM</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/lo265zqbjfkxfq5qesl3ugz85v1qtdc6.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-01712&amp;v=ARHXGRGM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ARHXGRGXL">
-    <title>Kostiumas Alaskan Rudder Hunter-X ARHXGRGXL</title>
-    <item_price>470.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ARHXGRGXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/05/lo265zqbjfkxfq5qesl3ugz85v1qtdc6.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01713&amp;v=ARHXGRGXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ARHXGRGXLS">
@@ -3247,42 +2986,6 @@
     <manufacturer_code>AWSTRBXXXL</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Kostiumas-Alaskan-Trophy1.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-01726&amp;v=AWSTRBXXXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ASVWBGL">
-    <title>Kostiumas Alaskan Vanda ASVWBGL</title>
-    <item_price>424.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ASVWBGL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Vanda1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01727&amp;v=ASVWBGL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ASVWBGM">
-    <title>Kostiumas Alaskan Vanda ASVWBGM</title>
-    <item_price>424.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ASVWBGM</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Vanda1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01728&amp;v=ASVWBGM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ASVWBGS">
-    <title>Kostiumas Alaskan Vanda ASVWBGS</title>
-    <item_price>424.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ASVWBGS</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Vanda1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01729&amp;v=ASVWBGS</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ASVWBGXL">
-    <title>Kostiumas Alaskan Vanda ASVWBGXL</title>
-    <item_price>424.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ASVWBGXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/11/Alaskan-Vanda1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01730&amp;v=ASVWBGXL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ASVWBGXXL">
@@ -3483,15 +3186,6 @@
     <product_url>https://balticbite.eu/?p=lt-01762&amp;v=ANMBBM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ANMBBXL">
-    <title>Kumštinės pirštinės Neopreninės black/black XL (ANMBBXL)</title>
-    <item_price>28.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ANMBBXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/11/alaskan-varezhki-neopren-black.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01763&amp;v=ANMBBXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ANMRBL">
     <title>Kumštinės pirštinės Neopreninės red/black L (ANMRBL)</title>
     <item_price>28.00</item_price>
@@ -3627,15 +3321,6 @@
     <product_url>https://balticbite.eu/?p=lt-01955&amp;v=NVCHN54</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="MJ20XL">
-    <title>Marškinėliai promo Maximus XL</title>
-    <item_price>111.49</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>MJ20XL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/Marskineliai-Maximus-Jersey.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01956&amp;v=MJ20XL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="MJ20XXL">
     <title>Marškinėliai promo Maximus XXL</title>
     <item_price>111.49</item_price>
@@ -3699,33 +3384,6 @@
     <product_url>https://balticbite.eu/?p=lt-02041&amp;v=MRTM420</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
-  <product id="MFRBM330M">
-    <title>Maximus meškerė Bream Master 3.3m 60g, MFRBM330M</title>
-    <item_price>110.34</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MFRBM330M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/20urbj2fq7ozs8dkzgy8s96ht38ho8y5-1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02042&amp;v=MFRBM330M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MFRBM360M">
-    <title>Maximus meškerė Bream Master 3.6m 80g, MFRBM360M</title>
-    <item_price>111.66</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MFRBM360M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/20urbj2fq7ozs8dkzgy8s96ht38ho8y5-2.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02043&amp;v=MFRBM360M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MSA27MH">
-    <title>Maximus spiningas Archer MSA 27MH, 2.7m, 15-40g</title>
-    <item_price>50.80</item_price>
-    <manufacturer>Lucky Tackle</manufacturer>
-    <manufacturer_code>MSA27MH</manufacturer_code>
-    <image_url>https://b2b.luckytackle.eu/wp-content/uploads/2026/10/maximus-archer-spiningas-1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02044&amp;v=MSA27MH</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="CATMS01G">
     <title>Meskere Colmic TM-S N.7 4.30mt (15-30gr)</title>
     <item_price>59.90</item_price>
@@ -3751,15 +3409,6 @@
     <manufacturer_code>CAEX92D</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/04/Teleskopine-meskere-Colmic-E-XTREME-SUPERIOR.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02050&amp;v=CAEX92D</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="CAJO01I">
-    <title>Meškerė Colmic JOKER BOAT 2,70 m (250 g)</title>
-    <item_price>45.00</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>CAJO01I</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/07/JOKER-BOAT.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02051&amp;v=CAJO01I</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="CASU02C">
@@ -4149,15 +3798,6 @@
     <product_url>https://balticbite.eu/?p=lt-02094&amp;v=MTSBX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MJSCNC24M">
-    <title>Meškerės Maximus Contact JIG cork MJSCNC24M 2,4m 7-35g</title>
-    <item_price>103.52</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MJSCNC24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/07/0l8f2vsps7xm9j2eiukrmxw1p2nha7ov-1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02095&amp;v=MJSCNC24M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MJSCNC24MH">
     <title>Meškerės Maximus Contact JIG cork MJSCNC24MH 2,4m 10-42g</title>
     <item_price>107.58</item_price>
@@ -4355,15 +3995,6 @@
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/07/rlnwfhlrkzmgbtu3rysgmbb3slzi0n21.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-02121&amp;v=MTRSIN20UL</product_url>
     <category>Žvejyba/Upėtakiams (Area Trout)</category>
-  </product>
-  <product id="MMSLM174XUL-S">
-    <title>Meškerės Maximus Legend MORMO MMSLM174XUL-S 1,74m 0,1-0,5g</title>
-    <item_price>66.84</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MMSLM174XUL-S</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/07/10fkhqg2vhjdcfsc9xd121c3m6akmop9-1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02122&amp;v=MMSLM174XUL-S</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MMSLM18XUL-S">
     <title>Meškerės Maximus Legend MORMO MMSLM18XUL-S 1,8m 0,2-0,6g</title>
@@ -4671,15 +4302,6 @@
     <product_url>https://balticbite.eu/?p=lt-02156&amp;v=MSWHV424H</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MSWHV424MH">
-    <title>Meškerės Maximus Workhorse V4 MSWHV424MH 2,4m 20-40g</title>
-    <item_price>37.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MSWHV424MH</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/5e279a1ca715933f.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02157&amp;v=MSWHV424MH</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="PA0951D">
     <title>Meškerės atrama Colmic FEEDER ARM: DOUBLE + 10cm BAR  (D. 36mm)</title>
     <item_price>83.69</item_price>
@@ -4714,15 +4336,6 @@
     <manufacturer_code>AFSKGS</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/07/vaizdas_2021-08-07_121738.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-02162&amp;v=AFSKGS</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="AFSKGL">
-    <title>MicroFlisinis kostiumas Kenai gray L</title>
-    <item_price>56.53</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AFSKGL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/07/vaizdas_2021-08-07_121738.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02163&amp;v=AFSKGL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="AFSKGXXXL">
@@ -4968,15 +4581,6 @@
     <product_url>https://balticbite.eu/?p=lt-02389&amp;v=NFR365TMH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
-  <product id="NFR365TML">
-    <title>Narval Frost Ice Rod Gen.3 Viršūnėlė 65cm, #ML</title>
-    <item_price>25.00</item_price>
-    <manufacturer>Narval</manufacturer>
-    <manufacturer_code>NFR365TML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2022/01/Narval-Frost-Ice-Rod-Gen.3-Virsuneles-65cm.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02389&amp;v=NFR365TML</product_url>
-    <category>Žvejyba/Spiningavimas</category>
-  </product>
   <product id="NFR258TExH">
     <title>Narval Frost Ice Rod Long Handle Gen.2 Viršūnėlė 58cm, #ExH</title>
     <item_price>25.00</item_price>
@@ -5029,24 +4633,6 @@
     <manufacturer_code>NFRSH54</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/Naujas-kurinys-36.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02392&amp;v=NFRSH54</product_url>
-    <category>Žvejyba/Spiningavimas</category>
-  </product>
-  <product id="NFRSTP49H">
-    <title>Narval Frost Perch Stick H 49cm</title>
-    <item_price>29.00</item_price>
-    <manufacturer>Narval</manufacturer>
-    <manufacturer_code>NFRSTP49H</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02393&amp;v=NFRSTP49H</product_url>
-    <category>Žvejyba/Spiningavimas</category>
-  </product>
-  <product id="NFRSTP49M">
-    <title>Narval Frost Perch Stick M 49cm</title>
-    <item_price>29.00</item_price>
-    <manufacturer>Narval</manufacturer>
-    <manufacturer_code>NFRSTP49M</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02394&amp;v=NFRSTP49M</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
   <product id="NVRKJU76H">
@@ -5382,15 +4968,6 @@
     <product_url>https://balticbite.eu/?p=lt-02611&amp;v=PPPE4G150020</product_url>
     <category>Žvejyba/Valai</category>
   </product>
-  <product id="ADNGGL">
-    <title>Pirštinės Neopreninės Alaskan Daily size L gray/black</title>
-    <item_price>25.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADNGGL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-08-16_202420.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02622&amp;v=ADNGGL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ADNGGM">
     <title>Pirštinės Neopreninės Alaskan Daily size M  gray/black</title>
     <item_price>25.00</item_price>
@@ -5398,15 +4975,6 @@
     <manufacturer_code>ADNGGM</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-08-16_202420.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-02623&amp;v=ADNGGM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ADGBGM">
-    <title>Pirštinės Neopreninės M (ADGBGM) black/grey</title>
-    <item_price>38.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>ADGBGM</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/neoprenovye_perchatki_alaskan_adgbg.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02624&amp;v=ADGBGM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="ADGBRM">
@@ -5425,33 +4993,6 @@
     <manufacturer_code>ADGBYM</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/neoprenovye_perchatki_alaskan_adgby_black_yellow.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-02626&amp;v=ADGBYM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="AGIWM">
-    <title>Pirštinės Neopreninės su fliso pamušalu Ice Water size M black</title>
-    <item_price>49.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AGIWM</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/08/vaizdas_2021-12-29_165706.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02627&amp;v=AGIWM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="AWG1611BXL">
-    <title>Pirštinės-Kumštinės pirštinės Colville Magnet (black) XL (24-25cm) AWG1611BXL</title>
-    <item_price>30.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWG1611BXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/colville_1magnet.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02629&amp;v=AWG1611BXL</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="AWGK1611XL">
-    <title>Pirštinės-Kumštinės pirštinės Colville Magnet (khaki) XL (24-25cm) AWGK1611XL</title>
-    <item_price>30.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWGK1611XL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/colville_magnet_1-1.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02630&amp;v=AWGK1611XL</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="CASH03A">
@@ -5542,15 +5083,6 @@
     <manufacturer_code>SUN11</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/02/COLMIC-FASHION-PINK.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02722&amp;v=SUN11</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="SUN08">
-    <title>Poliarizuoti akiniai COLMIC LEOPARD GREY</title>
-    <item_price>33.38</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>SUN08</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/02/COLMIC-LEOPARD-GREY.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02723&amp;v=SUN08</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="SUN13">
@@ -6399,16 +5931,6 @@
     <product_url>https://balticbite.eu/?p=lt-02877&amp;v=MI30</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="4969363047014">
-    <title>Ritė spiningavimui Shimano 24 VANFORD C2000S</title>
-    <item_price>219.00</item_price>
-    <manufacturer>Shimano</manufacturer>
-    <manufacturer_code>4969363047014</manufacturer_code>
-    <ean_code>4969363047014</ean_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/09/skelbiam-4969363047014.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02878&amp;v=4969363047014</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="BWR-100">
     <title>Ritė velkiavimui TROLLING MASTER Big Water BWR-100</title>
     <item_price>30.00</item_price>
@@ -6661,15 +6183,6 @@
     <product_url>https://balticbite.eu/?p=lt-04099&amp;v=G08748</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="G08747">
-    <title>Spiningas GRAPHITELEADER ARGENTO PROTO GLAPS-942ML</title>
-    <item_price>550.00</item_price>
-    <manufacturer>Graphiteleader</manufacturer>
-    <manufacturer_code>G08747</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/06/product_50603.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04100&amp;v=G08747</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="G08828">
     <title>Spiningas GRAPHITELEADER BELLEZZA PRTO 21GBLZPS-5112UL-S-BB</title>
     <item_price>409.00</item_price>
@@ -6785,15 +6298,6 @@
     <manufacturer_code>CAHKWS02</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/02/Spiningas-Herakles-WILD-STRIKE-240cm-2-10g.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04113&amp;v=CAHKWS02</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MСBUV321L">
-    <title>Spiningas Maximus  BUTCHER V3 MСBUV321L 2,1m 4-18g</title>
-    <item_price>38.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MСBUV321L</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/03/lnr4akc8vkz73d0wx37lytd369m4eira.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04114&amp;v=M%D0%A1BUV321L</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MSAXX18UL">
@@ -6938,15 +6442,6 @@
     <manufacturer_code>MSAXX30H</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/03/Maximus-AXIOM-X-1.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04130&amp;v=MSAXX30H</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MSAXX30ML">
-    <title>Spiningas Maximus AXIOM X, 300cm, 5-25g, MSAXX30ML</title>
-    <item_price>74.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MSAXX30ML</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/03/Maximus-AXIOM-X-1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04131&amp;v=MSAXX30ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MSAXX33H">
@@ -7624,15 +7119,6 @@
     <product_url>https://balticbite.eu/?p=lt-04206&amp;v=MJSSHEZ25MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MSI20UL">
-    <title>Spiningas Maximus Ichiro 200cm 1-7g MSI20UL</title>
-    <item_price>44.00</item_price>
-    <manufacturer>Lucky Tackle</manufacturer>
-    <manufacturer_code>MSI20UL</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/89cafdbfb1fe6e87.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04207&amp;v=MSI20UL</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MSI20L">
     <title>Spiningas Maximus Ichiro 200cm 2-9g MSI20L</title>
     <item_price>46.00</item_price>
@@ -7948,15 +7434,6 @@
     <product_url>https://balticbite.eu/?p=lt-04242&amp;v=MTSSMX662ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MTSSMX662M">
-    <title>Spiningas Maximus Marauder X 198cm 7-28g MTSSMX662M</title>
-    <item_price>279.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MTSSMX662M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/04/vaizdas_2021-04-30_094758.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04243&amp;v=MTSSMX662M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MTSSMXT664ML">
     <title>Spiningas Maximus Marauder-X Travel 198cm 5-21g MTSSMXT664ML</title>
     <item_price>305.00</item_price>
@@ -8234,15 +7711,6 @@
     <manufacturer_code>MSRE21M</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/04/Maximus-Resident.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04274&amp;v=MSRE21M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MSRE24MH">
-    <title>Spiningas Maximus Resident 240cm 17-42g MSRE24MH</title>
-    <item_price>45.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MSRE24MH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/04/Maximus-Resident.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04275&amp;v=MSRE24MH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MSRE24H">
@@ -9235,15 +8703,6 @@
     <product_url>https://balticbite.eu/?p=lt-04385&amp;v=MCZIX24ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MCZIX24M">
-    <title>Spiningas Maximus ZIRCON X Casting 240cm 7-35g MCZIX24M</title>
-    <item_price>63.22</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MCZIX24M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/07/Maximus-ZIRCON-X-Casting-BB.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04386&amp;v=MCZIX24M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MCZIX27M">
     <title>Spiningas Maximus ZIRCON X Casting 270cm 7-35g MCZIX27M</title>
     <item_price>71.00</item_price>
@@ -9379,15 +8838,6 @@
     <product_url>https://balticbite.eu/?p=lt-04401&amp;v=MJSSZIX25XH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="MJSSZIX27M">
-    <title>Spiningas Maximus Zircon X Jig 270cm 10-35g MJSSZIX27M</title>
-    <item_price>75.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MJSSZIX27M</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/03/Maximus-Zircon-X-Jig.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04402&amp;v=MJSSZIX27M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="MJSSZIX27MH">
     <title>Spiningas Maximus Zircon X Jig 270cm 17-45g MJSSZIX27MH</title>
     <item_price>76.00</item_price>
@@ -9440,15 +8890,6 @@
     <manufacturer_code>MTSZIX21M</manufacturer_code>
     <image_url>https://balticbite.eu/img/g/21964dc13f0517af.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04408&amp;v=MTSZIX21M</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="MTSZIX21ML">
-    <title>Spiningas Maximus Zircon-X TW MTSZIX21ML 2,1m 5-25g</title>
-    <item_price>55.50</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MTSZIX21ML</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/21964dc13f0517af.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04409&amp;v=MTSZIX21ML</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="NVRAR276H">
@@ -10117,15 +9558,6 @@
     <product_url>https://balticbite.eu/?p=lt-04544&amp;v=ABG0110E</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="ABG013B">
-    <title>Striukė Colmic GIACCA SOFTSHELL Tg. M</title>
-    <item_price>131.60</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>ABG013B</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/06/Striuke-Colmic-GIACCA-SOFTSHELL.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04545&amp;v=ABG013B</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="WADER10043">
     <title>TASLON CHEST WADER W/BOOT bridkelnės N.43</title>
     <item_price>89.90</item_price>
@@ -10711,15 +10143,6 @@
     <product_url>https://balticbite.eu/?p=lt-04668&amp;v=K-1505-008</product_url>
     <category>Žvejyba/Kabliukai ir pavadėliai</category>
   </product>
-  <product id="K-2503-001">
-    <title>Trišakis kabliukas, #1 Ni</title>
-    <item_price>35.70</item_price>
-    <manufacturer>Gurza</manufacturer>
-    <manufacturer_code>K-2503-001</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/03/vaizdas_2021-03-26_205912.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04669&amp;v=K-2503-001</product_url>
-    <category>Žvejyba/Kabliukai ir pavadėliai</category>
-  </product>
   <product id="K-2503-100">
     <title>Trišakis kabliukas, #1/0 Ni</title>
     <item_price>40.32</item_price>
@@ -11017,15 +10440,6 @@
     <product_url>https://balticbite.eu/?p=lt-05764&amp;v=AWSNPM3GBMXXXL</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
-  <product id="AWSNPM3GBMXXXXL">
-    <title>Žieminis kostiumas Alaskan NewPolar M3 gray/black XXXXL</title>
-    <item_price>435.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWSNPM3GBMXXXXL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2026/10/alaskan-newpolar-m3-gray-black-1.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05765&amp;v=AWSNPM3GBMXXXXL</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
   <product id="AWSANGXL">
     <title>Žieminis kostiumas Anchorage XL  blue/black</title>
     <item_price>515.99</item_price>
@@ -11051,15 +10465,6 @@
     <manufacturer_code>ABG017D</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/12/Zieminis-kostiumas-COLMIC-EXTREME-SUIT-Jacket-Bib-Pants.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05768&amp;v=ABG017D</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
-  <product id="AWSCRBL">
-    <title>Žieminis kostiumas Cherokee red/black L</title>
-    <item_price>450.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWSCRBL</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/11/alaskan-cherokee_01_900_auto_png.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05769&amp;v=AWSCRBL</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
   <product id="AWSCRBM">
@@ -11339,15 +10744,6 @@
     <manufacturer_code>AWSNPMBBXXXL</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/01/alaskan-newpolarm-blue_1_900_auto_jpg.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05800&amp;v=AWSNPMBBXXXL</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
-  <product id="AWSNPMBBXXXLK">
-    <title>Žieminis kostiumas NewPolarM blue/black  XXXLKing</title>
-    <item_price>372.60</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWSNPMBBXXXLK</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2020/01/alaskan-newpolarm-blue_1_900_auto_jpg.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05801&amp;v=AWSNPMBBXXXLK</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
   <product id="AWSSGBL">
@@ -11699,15 +11095,6 @@
     <manufacturer_code>ABG008B</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/06/Zvejybinis-kostiumas-Colmic-HQ-RAIN-SUIT-Tg.-S.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-05853&amp;v=ABG008B</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
-  <product id="ABG008D">
-    <title>Žvejybinis kostiumas Colmic HQ-RAIN SUIT Tg. XL</title>
-    <item_price>218.40</item_price>
-    <manufacturer>COLMIC</manufacturer>
-    <manufacturer_code>ABG008D</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/06/Zvejybinis-kostiumas-Colmic-HQ-RAIN-SUIT-Tg.-S.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05854&amp;v=ABG008D</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
   <product id="M-TMCARXXL">
