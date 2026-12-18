@@ -3733,8 +3733,8 @@ const moneyP=n=>n>0?money(n):D().np;/* variant price, or "Kaina netrukus" when i
 /* supplier stock: CATALOG_LT.q = {SKU: pieces} for variants on sale (scripts/likuciai.py, refreshed every morning from the
    Lucky Tackle feed; the admin server checks the same numbers). No number = not known: no limit but the usual 99.
    0 = sold out; few left (<= LOWQ) shows "Liko N vnt."; the cart never takes more than is left (maxQ). */
-const QTY=(window.CATALOG_LT&&CATALOG_LT.q&&typeof CATALOG_LT.q==="object")?CATALOG_LT.q:{},LOWQ=5;
-function qtyOf(v){const n=v?QTY[String(v[0])]:undefined;return typeof n==="number"&&n>=0?Math.floor(n):null}
+const SQTY=(window.CATALOG_LT&&CATALOG_LT.q&&typeof CATALOG_LT.q==="object")?CATALOG_LT.q:{},LOWQ=5;
+function qtyOf(v){const n=v?SQTY[String(v[0])]:undefined;return typeof n==="number"&&n>=0?Math.floor(n):null}
 function maxQ(v){const n=qtyOf(v);return n==null?99:Math.min(99,n)}
 function stockOf(v,m){const s0=stockOf0(v,m);if(s0.ok){const q=qtyOf(v);if(q===0)return{k:"out",ok:false};if(q!=null)s0.q=q}return s0}
 function stockOf0(v,m){if(v&&!(+v[3]>0||+v[4]>0))return{k:"np",ok:false};/* no price yet ("Kaina netrukus"): never sold */const s=String((v&&v[5])||"");if(s==="lt")return (m||market)==="lt"?{k:"",ok:true}:{k:"out",ok:false};/* sold in the LT shop only */if(s==="out")return{k:"out",ok:false};if(s==="vote")return{k:"vote",ok:false};/* not sold yet: product vote */if(s.indexOf("soon:")===0)return{k:"soon",ok:false,d:s.slice(5)};if(s==="new")return{k:"new",ok:true};return{k:"",ok:true}}
@@ -4737,7 +4737,7 @@ function renderPDBar(){
   const i=pdI,p=P[i],box=$("#pbRow");if(!p||!box)return;
   const d=D(),j=selOf(i),v=p.v[j],s=stockOf(v),ae=document.activeElement,multi=p.v.length>1,lab=multi?vlabel(v):p[lang].n,uh=unitHTML(i,j),vt=isVote(i);
   const fa=ae&&box.contains(ae)?(ae.hasAttribute("data-dec")?"dec":ae.hasAttribute("data-pbgo")?"go":"inc"):null;
-  box.innerHTML=`<div class="pb-info">${multi?`<button type="button" class="pb-v" data-pbgo aria-label="${esc(d.pbSel.replace("{v}",lab))}">${nmHTML(lab)}</button>`:`<p class="pb-v">${nmHTML(lab)}</p>`}<p class="pb-p">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<span class="pb-u">${uh}</span>`:""}${vt?`<span class="pb-st">${esc(VTX().pv)}</span>`:s.ok||s.k==="np"?"":`<span class="pb-st">${ui(s.k==="out"?"u-out":"u-clock")}<span>${esc(stockText(s))}</span></span>`}</p></div><div class="pb-buy">${vt?voteHTML(i,true):buyHTML(i,j,true)}</div>`;
+  box.innerHTML=`<div class="pb-info">${multi?`<button type="button" class="pb-v" data-pbgo aria-label="${esc(d.pbSel.replace("{v}",lab))}">${nmHTML(lab)}</button>`:`<p class="pb-v">${nmHTML(lab)}</p>`}<p class="pb-p">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<span class="pb-u">${uh}</span>`:""}${vt?`<span class="pb-st">${esc(VTX().pv)}</span>`:s.ok?(s.q!=null&&s.q<=LOWQ?`<span class="pb-st">${ui("u-ok")}<span>${esc(stockText(s))}</span></span>`:""):s.k==="np"?"":`<span class="pb-st">${ui(s.k==="out"?"u-out":"u-clock")}<span>${esc(stockText(s))}</span></span>`}</p></div><div class="pb-buy">${vt?voteHTML(i,true):buyHTML(i,j,true)}</div>`;
   if(fa){const t=fa==="go"?box.querySelector("[data-pbgo]"):(fa==="dec"&&box.querySelector("[data-dec]"))||box.querySelector("[data-inc]")||box.querySelector("[data-add],[data-vote],[data-voted]");if(t)t.focus({preventScroll:true})}
   $("#pbFree").hidden=vt;/* no shipping progress for a product that cannot be ordered */
   renderPDFree();
