@@ -21,7 +21,7 @@ lt:{t:"Užsakymas",back:"Atgal į krepšelį",contact:"Kontaktai",name:"Vardas i
   send:"Užsakyti ir sumokėti",sending:"Siunčiama…",min:"Mažiausia užsakymo suma – {s}. Trūksta {d}.",
   okT:"Ačiū! Užsakymas gautas",okNr:"Užsakymo numeris",okP:"Užsakymą gavome. Sutartis sudaroma, kai el. paštu jį patvirtinsime. Mokėjimo duomenys pateikti žemiau ir bus patvirtinimo laiške. Prekes išsiųsime gavę apmokėjimą.",
   payT:"Mokėjimo duomenys",recv:"Gavėjas",bankL:"Bankas",purpose:"Mokėjimo paskirtis",amount:"Suma",okBtn:"Grįžti į parduotuvę",
-  e:{stock:"Kai kurių prekių liko mažiau, nei yra krepšelyje. Atnaujink puslapį – krepšelis bus pataisytas pagal likutį.",closed:"Šiuo metu užsakymų nepriimame.",unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujink puslapį ir patikrink krepšelį.",
+  e:{saleLimit:"Akcijos prekių vienam užsakymui galima pirkti ribotą kiekį. Atnaujink puslapį – krepšelis bus pataisytas.",stock:"Kai kurių prekių liko mažiau, nei yra krepšelyje. Atnaujink puslapį – krepšelis bus pataisytas pagal likutį.",closed:"Šiuo metu užsakymų nepriimame.",unavailable:"Kai kurių prekių nebėra arba pasikeitė kaina. Atnaujink puslapį ir patikrink krepšelį.",
     contact:"Nurodyk el. paštą ir telefoną.",address:"Nurodyk pristatymo adresą arba paštomatą.",terms:"Pažymėk, kad sutinki su pirkimo sąlygomis.",
     rate:"Per daug bandymų. Pabandyk po valandos.",net:"Nepavyko susisiekti su parduotuve. Patikrink ryšį ir bandyk dar kartą.",min:"Nepasiekta mažiausia užsakymo suma. Atnaujink puslapį ir patikrink krepšelį.",email:"Neteisingas el. pašto adresas. Patikrink jį ir bandyk dar kartą.",delivery:"Neteisingas pristatymo būdas. Pasirink pristatymą dar kartą.",any:"Užsakymo pateikti nepavyko."}},
 de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und Nachname",email:"E-Mail",phone:"Telefon",
@@ -31,7 +31,7 @@ de:{t:"Bestellung",back:"Zurück zum Warenkorb",contact:"Kontakt",name:"Vor- und
   send:"Zahlungspflichtig bestellen",sending:"Wird gesendet…",min:"Mindestbestellwert {s}. Es fehlen {d}.",
   okT:"Danke! Bestellung erhalten",okNr:"Bestellnummer",okP:"Wir haben deine Bestellung erhalten. Der Vertrag kommt zustande, wenn wir sie per E-Mail bestätigen. Die Zahlungsdaten stehen unten und folgen auch in der Bestätigungs-E-Mail. Wir versenden nach Zahlungseingang.",
   payT:"Zahlungsdaten",recv:"Empfänger",bankL:"Bank",purpose:"Verwendungszweck",amount:"Betrag",okBtn:"Zurück zum Shop",
-  e:{stock:"Von einigen Artikeln ist weniger vorrätig als im Warenkorb. Bitte Seite neu laden – der Warenkorb wird an den Bestand angepasst.",closed:"Derzeit nehmen wir keine Bestellungen an.",unavailable:"Einige Artikel sind nicht mehr verfügbar oder der Preis hat sich geändert. Bitte Seite neu laden und Warenkorb prüfen.",
+  e:{saleLimit:"Aktionsartikel sind pro Bestellung mengenbegrenzt. Bitte Seite neu laden – der Warenkorb wird angepasst.",stock:"Von einigen Artikeln ist weniger vorrätig als im Warenkorb. Bitte Seite neu laden – der Warenkorb wird an den Bestand angepasst.",closed:"Derzeit nehmen wir keine Bestellungen an.",unavailable:"Einige Artikel sind nicht mehr verfügbar oder der Preis hat sich geändert. Bitte Seite neu laden und Warenkorb prüfen.",
     contact:"Bitte E-Mail und Telefon angeben.",address:"Bitte Lieferadresse oder Packstation angeben.",terms:"Bitte die Kaufbedingungen akzeptieren.",
     rate:"Zu viele Versuche. Bitte in einer Stunde erneut versuchen.",net:"Keine Verbindung zum Shop. Bitte Verbindung prüfen und erneut versuchen.",min:"Der Mindestbestellwert ist nicht erreicht. Bitte Seite neu laden und Warenkorb prüfen.",email:"Ungültige E-Mail-Adresse. Bitte prüfen und erneut versuchen.",delivery:"Ungültige Versandart. Bitte Versand erneut wählen.",any:"Bestellung konnte nicht gesendet werden."}},
 en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Email",phone:"Phone",
@@ -41,7 +41,7 @@ en:{t:"Order",back:"Back to cart",contact:"Contact",name:"Full name",email:"Emai
   send:"Order and pay",sending:"Sending…",min:"Minimum order {s}. {d} to go.",
   okT:"Thank you! Order received",okNr:"Order number",okP:"We have received your order. The contract is concluded when we confirm it by email. The payment details are shown below and will also be in the confirmation email. Items ship once payment is received.",
   payT:"Payment details",recv:"Recipient",bankL:"Bank",purpose:"Payment reference",amount:"Amount",okBtn:"Back to the shop",
-  e:{stock:"Fewer of some items are left than are in your cart. Reload the page – the cart will be adjusted to the stock.",closed:"We are not taking orders right now.",unavailable:"Some items are no longer available or their price changed. Reload the page and check your cart.",
+  e:{saleLimit:"Sale items are limited per order. Reload the page – the cart will be adjusted.",stock:"Fewer of some items are left than are in your cart. Reload the page – the cart will be adjusted to the stock.",closed:"We are not taking orders right now.",unavailable:"Some items are no longer available or their price changed. Reload the page and check your cart.",
     contact:"Enter your email and phone.",address:"Enter a delivery address or parcel locker.",terms:"Please accept the terms of purchase.",
     rate:"Too many attempts. Try again in an hour.",net:"Couldn't reach the shop. Check your connection and try again.",min:"The minimum order value has not been reached. Reload the page and check your cart.",email:"Invalid email address. Check it and try again.",delivery:"Invalid delivery method. Choose a delivery option again.",any:"The order couldn't be placed."}},
 ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты",name:"Имя и фамилия",email:"Эл. почта",phone:"Телефон",
@@ -51,7 +51,7 @@ ru:{t:"Заказ",back:"Назад в корзину",contact:"Контакты
   send:"Заказать и оплатить",sending:"Отправка…",min:"Минимальная сумма заказа – {s}. Не хватает {d}.",
   okT:"Спасибо! Заказ получен",okNr:"Номер заказа",okP:"Мы получили ваш заказ. Договор заключается, когда мы подтвердим его по эл. почте. Платёжные данные указаны ниже и будут в письме с подтверждением. Товары отправим после оплаты.",
   payT:"Платёжные данные",recv:"Получатель",bankL:"Банк",purpose:"Назначение платежа",amount:"Сумма",okBtn:"Вернуться в магазин",
-  e:{stock:"Некоторых товаров осталось меньше, чем в корзине. Обновите страницу – корзина будет исправлена по остатку.",closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обновите страницу и проверьте корзину.",
+  e:{saleLimit:"Акционные товары ограничены количеством на один заказ. Обновите страницу – корзина будет исправлена.",stock:"Некоторых товаров осталось меньше, чем в корзине. Обновите страницу – корзина будет исправлена по остатку.",closed:"Сейчас заказы не принимаются.",unavailable:"Некоторых товаров уже нет или изменилась цена. Обновите страницу и проверьте корзину.",
     contact:"Укажите эл. почту и телефон.",address:"Укажите адрес доставки или почтомат.",terms:"Отметьте согласие с условиями покупки.",
     rate:"Слишком много попыток. Попробуйте через час.",net:"Не удалось связаться с магазином. Проверьте соединение и попробуйте ещё раз.",min:"Минимальная сумма заказа не достигнута. Обновите страницу и проверьте корзину.",email:"Неверный адрес эл. почты. Проверьте его и попробуйте ещё раз.",delivery:"Неверный способ доставки. Выберите доставку ещё раз.",any:"Не удалось оформить заказ."}},
 pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i nazwisko",email:"E-mail",phone:"Telefon",
@@ -61,7 +61,7 @@ pl:{t:"Zamówienie",back:"Wróć do koszyka",contact:"Kontakt",name:"Imię i naz
   send:"Zamawiam i płacę",sending:"Wysyłanie…",min:"Minimalna wartość zamówienia {s}. Brakuje {d}.",
   okT:"Dziękujemy! Zamówienie przyjęte",okNr:"Numer zamówienia",okP:"Otrzymaliśmy zamówienie. Umowa zostaje zawarta, gdy potwierdzimy je e-mailem. Dane do płatności są poniżej i znajdą się też w e-mailu z potwierdzeniem. Wysyłka po zaksięgowaniu wpłaty.",
   payT:"Dane do płatności",recv:"Odbiorca",bankL:"Bank",purpose:"Tytuł przelewu",amount:"Kwota",okBtn:"Wróć do sklepu",
-  e:{stock:"Niektórych produktów zostało mniej, niż jest w koszyku. Odśwież stronę – koszyk zostanie dopasowany do stanu.",closed:"Obecnie nie przyjmujemy zamówień.",unavailable:"Niektóre produkty są niedostępne lub zmieniła się cena. Odśwież stronę i sprawdź koszyk.",
+  e:{saleLimit:"Produkty w promocji są ograniczone ilościowo na jedno zamówienie. Odśwież stronę – koszyk zostanie poprawiony.",stock:"Niektórych produktów zostało mniej, niż jest w koszyku. Odśwież stronę – koszyk zostanie dopasowany do stanu.",closed:"Obecnie nie przyjmujemy zamówień.",unavailable:"Niektóre produkty są niedostępne lub zmieniła się cena. Odśwież stronę i sprawdź koszyk.",
     contact:"Podaj e-mail i telefon.",address:"Podaj adres dostawy lub paczkomat.",terms:"Zaakceptuj warunki zakupu.",
     rate:"Zbyt wiele prób. Spróbuj za godzinę.",net:"Brak połączenia ze sklepem. Sprawdź połączenie i spróbuj ponownie.",min:"Nie osiągnięto minimalnej wartości zamówienia. Odśwież stronę i sprawdź koszyk.",email:"Nieprawidłowy adres e-mail. Sprawdź go i spróbuj ponownie.",delivery:"Nieprawidłowy sposób dostawy. Wybierz dostawę ponownie.",any:"Nie udało się złożyć zamówienia."}}
 };
@@ -779,6 +779,7 @@ $("#coF").addEventListener("submit",async e=>{
   if(code==="postcode"){renderForm(hs().e.postcode);return}
   if(code==="bulky_locker"){loadShip();renderForm(bx().note);return}/* a big item and a parcel locker (the list changed since the page loaded) */
   if(code==="stripe_off"){cfg&&(cfg.stripe=false);renderForm(xs().off);return}
+  if(code==="sale_limit"){renderForm((BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||t.e.saleLimit);return}/* more of a sale item than its promotion allows per order (akc max) */
   if(code==="stock"){renderForm((BB.lang()==="lt"&&typeof data.message==="string"&&data.message)||t.e.stock);return}/* fewer left than in the cart (admin server: catalog q minus orders since the morning refresh) */
   renderForm(t.e[code]||(BB.lang()==="lt"&&data.message)||t.e.any);
 });

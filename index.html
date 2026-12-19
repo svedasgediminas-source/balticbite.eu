@@ -485,6 +485,7 @@ img,svg{display:block}
 .price{font:600 27px/1 var(--fh);letter-spacing:.01em;font-variant-numeric:tabular-nums lining-nums}
 .oldp{display:inline-block;margin-right:8px;color:var(--ink-3);font:500 17px/1 var(--fh);text-decoration:line-through;font-variant-numeric:tabular-nums lining-nums}.oldp[hidden]{display:none}
 .tag.akc{background:#B3261E;color:#FFFFFF}
+.akcmx{display:block;font-size:.8em;color:#B3261E;font-weight:600}
 .akcbar{background:#162A26;color:#ECE6DA}.akcbar[hidden]{display:none}
 .akcbar .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;padding-top:8px;padding-bottom:8px;font:600 13.5px/1.35 var(--fb)}
 .akcbar button{appearance:none;background:none;border:0;padding:2px 0;margin:0;color:inherit;font:inherit;cursor:pointer;text-align:center}
@@ -2599,7 +2600,7 @@ lt:{title:"BalticBite – žvejybos reikmenys",metaDesc:"BalticBite – žvejybo
  shown:"Rodoma {a} iš {b}",more:"Rodyti daugiau",
  tagSeason:"Sezonas",tagSea:"Jūrinei žūklei",tagNew:"Nauja",inCart:"{n} krepšelyje",vat:"su PVM",code:"Kodas",variant:"Variantas",
  variants:["variantas","variantai","variantų"],unitLabel:"Pardavimo vienetas",
- inStock:"Yra sandėlyje",left:"Liko {n} vnt.",maxQ:"Daugiau nėra: liko {n} vnt.",out:"Nėra sandėlyje",soon:"Laukiama apie {d}",optOut:"nėra",optSoon:"laukiama apie {d}",np:"Kaina netrukus",soon0:"Laukiama",optSoon0:"laukiama",
+ inStock:"Yra sandėlyje",left:"Liko {n} vnt.",maxAkc:"Akcijos kaina – ne daugiau {n} vnt. vienam užsakymui",akcMx:"akcija: ne daugiau {n} vnt. užsakymui",maxQ:"Daugiau nėra: liko {n} vnt.",out:"Nėra sandėlyje",soon:"Laukiama apie {d}",optOut:"nėra",optSoon:"laukiama apie {d}",np:"Kaina netrukus",soon0:"Laukiama",optSoon0:"laukiama",
  add:"Į krepšelį",qty:"Kiekis",dec:"Mažinti kiekį",inc:"Didinti kiekį",remove:"Pašalinti",close:"Uždaryti",view:"Peržiūrėti",
  added:"Įdėta į krepšelį",each:"už vnt.",priceFrom:"nuo",
  pdVariants:"Variantai",pdCount:"Variantų",pdUnit:"Pardavimo vienetas",pdCats:"Kategorija",
@@ -2758,7 +2759,7 @@ de:{title:"BalticBite – Angelzubehör",metaDesc:"BalticBite – Angelzubehör 
  shown:"{a} von {b} Artikeln",shown1:"{a} von {b} Artikel",more:"Mehr anzeigen",
  tagSeason:"Saison",tagSea:"Meeresangeln",tagNew:"Neu",inCart:"{n} im Warenkorb",vat:"keine Mehrwertsteuer",code:"Art.-Nr.",variant:"Variante",
  variants:["Variante","Varianten","Varianten"],unitLabel:"Verkaufseinheit",
- inStock:"Auf Lager",left:"Nur noch {n} Stk.",maxQ:"Mehr ist nicht vorrätig: nur noch {n} Stk.",out:"Nicht vorrätig",soon:"Erwartet ~{d}",optOut:"nicht vorrätig",optSoon:"erwartet ~{d}",np:"Preis folgt in Kürze",soon0:"Erwartet",optSoon0:"erwartet",
+ inStock:"Auf Lager",left:"Nur noch {n} Stk.",maxAkc:"Aktionspreis – höchstens {n} Stk. pro Bestellung",akcMx:"Aktion: max. {n} Stk. pro Bestellung",maxQ:"Mehr ist nicht vorrätig: nur noch {n} Stk.",out:"Nicht vorrätig",soon:"Erwartet ~{d}",optOut:"nicht vorrätig",optSoon:"erwartet ~{d}",np:"Preis folgt in Kürze",soon0:"Erwartet",optSoon0:"erwartet",
  add:"In den Warenkorb",qty:"Menge",dec:"Menge verringern",inc:"Menge erhöhen",remove:"Entfernen",close:"Schließen",view:"Ansehen",
  added:"In den Warenkorb gelegt",each:"pro Stück",priceFrom:"ab",
  pdVariants:"Varianten",pdCount:"Varianten",pdUnit:"Verkaufseinheit",pdCats:"Kategorie",
@@ -2917,7 +2918,7 @@ en:{title:"BalticBite – fishing tackle",metaDesc:"BalticBite – fishing tackl
  shown:"Showing {a} of {b}",more:"Show more",
  tagSeason:"Season",tagSea:"Sea fishing",tagNew:"New",inCart:"{n} in basket",vat:"incl. VAT",code:"Code",variant:"Variant",
  variants:["variant","variants","variants"],unitLabel:"Sales unit",
- inStock:"In stock",left:"Only {n} left",maxQ:"No more in stock: only {n} left",out:"Out of stock",soon:"Expected around {d}",optOut:"out of stock",optSoon:"expected around {d}",np:"Price coming soon",soon0:"Expected",optSoon0:"expected",
+ inStock:"In stock",left:"Only {n} left",maxAkc:"Sale price – at most {n} per order",akcMx:"sale: max {n} per order",maxQ:"No more in stock: only {n} left",out:"Out of stock",soon:"Expected around {d}",optOut:"out of stock",optSoon:"expected around {d}",np:"Price coming soon",soon0:"Expected",optSoon0:"expected",
  add:"Add to basket",qty:"Quantity",dec:"Decrease quantity",inc:"Increase quantity",remove:"Remove",close:"Close",view:"View",
  added:"Added to basket",each:"each",priceFrom:"from",
  pdVariants:"Variants",pdCount:"Variants",pdUnit:"Sales unit",pdCats:"Category",
@@ -3076,7 +3077,7 @@ ru:{title:"BalticBite – рыболовные снасти",metaDesc:"BalticBit
  shown:"Показано {a} из {b}",more:"Показать ещё",
  tagSeason:"Сезон",tagSea:"Морская ловля",tagNew:"Новинка",inCart:"{n} в корзине",vat:"с НДС",code:"Код",variant:"Вариант",
  variants:["вариант","варианта","вариантов"],unitLabel:"Единица продажи",
- inStock:"В наличии",left:"Осталось {n} шт.",maxQ:"Больше нет: осталось {n} шт.",out:"Нет в наличии",soon:"Ожидается около {d}",optOut:"нет в наличии",optSoon:"ожидается около {d}",np:"Цена скоро",soon0:"Ожидается",optSoon0:"ожидается",
+ inStock:"В наличии",left:"Осталось {n} шт.",maxAkc:"Акционная цена – не более {n} шт. в одном заказе",akcMx:"акция: не более {n} шт. в заказе",maxQ:"Больше нет: осталось {n} шт.",out:"Нет в наличии",soon:"Ожидается около {d}",optOut:"нет в наличии",optSoon:"ожидается около {d}",np:"Цена скоро",soon0:"Ожидается",optSoon0:"ожидается",
  add:"В корзину",qty:"Количество",dec:"Уменьшить количество",inc:"Увеличить количество",remove:"Удалить",close:"Закрыть",view:"Посмотреть",
  added:"Добавлено в корзину",each:"за шт.",priceFrom:"от",
  pdVariants:"Варианты",pdCount:"Вариантов",pdUnit:"Единица продажи",pdCats:"Категория",
@@ -3235,7 +3236,7 @@ pl:{title:"BalticBite – sprzęt wędkarski",metaDesc:"BalticBite – sprzęt w
  shown:"Wyświetlono {a} z {b}",more:"Pokaż więcej",
  tagSeason:"Sezon",tagSea:"Wędkarstwo morskie",tagNew:"Nowość",inCart:"{n} w koszyku",vat:"z VAT",code:"Kod",variant:"Wariant",
  variants:["wariant","warianty","wariantów"],unitLabel:"Jednostka sprzedaży",
- inStock:"Dostępny",left:"Zostało {n} szt.",maxQ:"Więcej nie ma: zostało {n} szt.",out:"Niedostępny",soon:"Oczekiwany ok. {d}",optOut:"niedostępny",optSoon:"oczekiwany ok. {d}",np:"Cena wkrótce",soon0:"Oczekiwany",optSoon0:"oczekiwany",
+ inStock:"Dostępny",left:"Zostało {n} szt.",maxAkc:"Cena promocyjna – maks. {n} szt. na zamówienie",akcMx:"promocja: maks. {n} szt. na zamówienie",maxQ:"Więcej nie ma: zostało {n} szt.",out:"Niedostępny",soon:"Oczekiwany ok. {d}",optOut:"niedostępny",optSoon:"oczekiwany ok. {d}",np:"Cena wkrótce",soon0:"Oczekiwany",optSoon0:"oczekiwany",
  add:"Do koszyka",qty:"Ilość",dec:"Zmniejsz ilość",inc:"Zwiększ ilość",remove:"Usuń",close:"Zamknij",view:"Zobacz",
  added:"Dodano do koszyka",each:"za szt.",priceFrom:"od",
  pdVariants:"Warianty",pdCount:"Wariantów",pdUnit:"Jednostka sprzedaży",pdCats:"Kategoria",
@@ -3735,7 +3736,10 @@ const moneyP=n=>n>0?money(n):D().np;/* variant price, or "Kaina netrukus" when i
    0 = sold out; few left (<= LOWQ) shows "Liko N vnt."; the cart never takes more than is left (maxQ). */
 const SQTY=(window.CATALOG_LT&&CATALOG_LT.q&&typeof CATALOG_LT.q==="object")?CATALOG_LT.q:{},LOWQ=5;
 function qtyOf(v){const n=v?SQTY[String(v[0])]:undefined;return typeof n==="number"&&n>=0?Math.floor(n):null}
-function maxQ(v){const n=qtyOf(v);return n==null?99:Math.min(99,n)}
+/* promotion limit per order (CATALOG_LT.akc[].max, scripts/akcijos.json): only while the variant is on sale; the admin server checks it too (sale_limit) */
+function akcMax(v){const a=akcOf(v);return a&&+a.max>0&&oldPrice(v)?Math.floor(+a.max):null}
+function maxQ(v){const n=qtyOf(v),a=akcMax(v);let m=99;if(n!=null)m=Math.min(m,n);if(a!=null)m=Math.min(m,a);return m}
+const akcMxHTML=v=>{const a=akcMax(v);return a!=null?`<span class="akcmx">${esc(D().akcMx.replace("{n}",a))}</span>`:""};
 function stockOf(v,m){const s0=stockOf0(v,m);if(s0.ok){const q=qtyOf(v);if(q===0)return{k:"out",ok:false};if(q!=null)s0.q=q}return s0}
 function stockOf0(v,m){if(v&&!(+v[3]>0||+v[4]>0))return{k:"np",ok:false};/* no price yet ("Kaina netrukus"): never sold */const s=String((v&&v[5])||"");if(s==="lt")return (m||market)==="lt"?{k:"",ok:true}:{k:"out",ok:false};/* sold in the LT shop only */if(s==="out")return{k:"out",ok:false};if(s==="vote")return{k:"vote",ok:false};/* not sold yet: product vote */if(s.indexOf("soon:")===0)return{k:"soon",ok:false,d:s.slice(5)};if(s==="new")return{k:"new",ok:true};return{k:"",ok:true}}
 /* expected date: DE "~15.11.", LT "apie lapkričio 15 d." (month name, so "11-15" is not read as a range) */
@@ -4486,7 +4490,7 @@ function setQty(key,n){
   const r=resolve(key);if(!r)return;const c=cart(),prev=c.get(key)||0;
   const v=P[r.i].v[r.j],mx=maxQ(v);
   if(n>prev&&!stockOf(v).ok)return;
-  if(n>prev&&prev>=mx){const d=D();toast(d.maxQ.replace("{n}",mx),P[r.i][lang].n+(P[r.i].v.length>1?" · "+vlabel(v):""),null,"info");return}
+  if(n>prev&&prev>=mx){const d=D(),am=akcMax(v),sq=qtyOf(v);toast((am!=null&&(sq==null||am<=sq)?d.maxAkc:d.maxQ).replace("{n}",mx),P[r.i][lang].n+(P[r.i].v.length>1?" · "+vlabel(v):""),null,"info");return}
   n=Math.max(0,Math.min(mx,n|0));
   if(n===0)c.delete(key);else c.set(key,n);
   saveCart();refreshProduct(r.i);renderBadge();if($("#cd").open)renderCart();if($("#pd").open)renderPDFree();
@@ -4633,7 +4637,7 @@ function renderPDVariants(){
     if(vc){const r=vc.rows[k];nm=`<button type="button" class="vcells" data-pick="${k}" aria-pressed="${k===j}">${r.cells.map((c,ci)=>`<span class="vc">${c?`<span class="sr">${esc(vc.cols[ci].h)}: </span>${esc(c.t)}`:`<span aria-hidden="true">–</span>`}</span>`).join(" ")} <span class="vc vr">${vc.rest&&r.rest?`<span class="vr-h">${esc(vc.rest)}: </span>${esc(r.rest)}`:""}</span></button>`}
     else nm=p.v.length>1?`<button type="button" data-pick="${k}" aria-pressed="${k===j}">${esc(vlabel(v))}</button>`:esc(vlabel(v));
     const uh=unitHTML(i,k);
-    return `<li class="vrow${k===j&&p.v.length>1?" sel":""}" data-key="${esc(key)}"><div class="vcl"><p class="vn">${nm}</p><p class="vm"><span>${esc(d.code)} ${esc(v[0])}</span>${st2}</p></div><span class="vpr">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<small class="uprice">${uh}</small>`:""}</span><div class="vbuy">${isVote(i)?"":buyHTML(i,k,true,true)}</div></li>`}).join("");
+    return `<li class="vrow${k===j&&p.v.length>1?" sel":""}" data-key="${esc(key)}"><div class="vcl"><p class="vn">${nm}</p><p class="vm"><span>${esc(d.code)} ${esc(v[0])}</span>${st2}${akcMxHTML(v)}</p></div><span class="vpr">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<small class="uprice">${uh}</small>`:""}</span><div class="vbuy">${isVote(i)?"":buyHTML(i,k,true,true)}</div></li>`}).join("");
   if(fk){const row=$$(".vrow",ul).find(r=>r.dataset.key===fk);if(row){const t=row.querySelector(fa==="dec"?"[data-dec]":fa==="inc"?"[data-inc]":fa==="pick"?"[data-pick]":"[data-add]")||row.querySelector("[data-inc]")||row.querySelector("[data-add]")||row.querySelector("[data-pick]");if(t)t.focus({preventScroll:true})}}
   if(fx){const t=box.querySelector(fx);if(t)t.focus({preventScroll:true})}
 }
@@ -4737,7 +4741,7 @@ function renderPDBar(){
   const i=pdI,p=P[i],box=$("#pbRow");if(!p||!box)return;
   const d=D(),j=selOf(i),v=p.v[j],s=stockOf(v),ae=document.activeElement,multi=p.v.length>1,lab=multi?vlabel(v):p[lang].n,uh=unitHTML(i,j),vt=isVote(i);
   const fa=ae&&box.contains(ae)?(ae.hasAttribute("data-dec")?"dec":ae.hasAttribute("data-pbgo")?"go":"inc"):null;
-  box.innerHTML=`<div class="pb-info">${multi?`<button type="button" class="pb-v" data-pbgo aria-label="${esc(d.pbSel.replace("{v}",lab))}">${nmHTML(lab)}</button>`:`<p class="pb-v">${nmHTML(lab)}</p>`}<p class="pb-p">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<span class="pb-u">${uh}</span>`:""}${vt?`<span class="pb-st">${esc(VTX().pv)}</span>`:s.ok?(s.q!=null&&s.q<=LOWQ?`<span class="pb-st">${ui("u-ok")}<span>${esc(stockText(s))}</span></span>`:""):s.k==="np"?"":`<span class="pb-st">${ui(s.k==="out"?"u-out":"u-clock")}<span>${esc(stockText(s))}</span></span>`}</p></div><div class="pb-buy">${vt?voteHTML(i,true):buyHTML(i,j,true)}</div>`;
+  box.innerHTML=`<div class="pb-info">${multi?`<button type="button" class="pb-v" data-pbgo aria-label="${esc(d.pbSel.replace("{v}",lab))}">${nmHTML(lab)}</button>`:`<p class="pb-v">${nmHTML(lab)}</p>`}<p class="pb-p">${oldPrice(v)?oldHTML(v):""}<span class="price">${esc(moneyP(vprice(v)))}</span>${uh?`<span class="pb-u">${uh}</span>`:""}${akcMxHTML(v)}${vt?`<span class="pb-st">${esc(VTX().pv)}</span>`:s.ok?(s.q!=null&&s.q<=LOWQ?`<span class="pb-st">${ui("u-ok")}<span>${esc(stockText(s))}</span></span>`:""):s.k==="np"?"":`<span class="pb-st">${ui(s.k==="out"?"u-out":"u-clock")}<span>${esc(stockText(s))}</span></span>`}</p></div><div class="pb-buy">${vt?voteHTML(i,true):buyHTML(i,j,true)}</div>`;
   if(fa){const t=fa==="go"?box.querySelector("[data-pbgo]"):(fa==="dec"&&box.querySelector("[data-dec]"))||box.querySelector("[data-inc]")||box.querySelector("[data-add],[data-vote],[data-voted]");if(t)t.focus({preventScroll:true})}
   $("#pbFree").hidden=vt;/* no shipping progress for a product that cannot be ordered */
   renderPDFree();

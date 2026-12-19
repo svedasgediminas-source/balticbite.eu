@@ -94,7 +94,8 @@ def taikyti(data):
             cfg.setdefault('baigtos', []).append({x: a[x] for x in ('id', 'pavadinimas', 'nuo', 'iki', 'pct')} | {'prekiu': len(a['sku'])})
         else:
             likusios.append(a)
-            aktyvios.append({'id': a['id'], 'nuo': a['nuo'], 'iki': a['iki'], 'pct': a['pct'], 'sku': a['sku']})
+            aktyvios.append({'id': a['id'], 'nuo': a['nuo'], 'iki': a['iki'], 'pct': a['pct'], 'sku': a['sku']}
+                            | ({'max': int(a['max'])} if a.get('max') else {}))  # max – vnt. vienam užsakymui (svetainė + admin serveris)
     cfg['akcijos'] = likusios
     if aktyvios:
         c['akc'] = aktyvios
@@ -192,7 +193,8 @@ def naujas(a):
         sku[s] = [v[3], v[4]]
     if not sku:
         sys.exit('nėra tinkamų prekių')
-    cfg['akcijos'].append({'id': a.id, 'pavadinimas': a.pavadinimas, 'nuo': a.nuo, 'iki': a.iki, 'pct': a.pct, 'sku': sku})
+    cfg['akcijos'].append({'id': a.id, 'pavadinimas': a.pavadinimas, 'nuo': a.nuo, 'iki': a.iki, 'pct': a.pct, 'sku': sku}
+                          | ({'max': a.max} if a.max else {}))
     save_cfg(cfg)
     print('%s: %d prekių; atmesta %s' % (a.id, len(sku), atmesta))
 
@@ -209,6 +211,7 @@ def main():
     n.add_argument('--kategorijos', type=int, nargs='+', required=True)
     n.add_argument('--be-kategoriju', type=int, nargs='*', default=[])
     n.add_argument('--pct', type=int, required=True)
+    n.add_argument('--max', type=int, default=0, help='vnt. vienam užsakymui (0 – neribojama)')
     n.add_argument('--nuo', required=True)
     n.add_argument('--iki', required=True)
     n.add_argument('--savikainos', required=True)
