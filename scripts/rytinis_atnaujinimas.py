@@ -1,4 +1,4 @@
-"""Rytinis BalticBite likuciu atnaujinimas (Windows uzduociu planuokle, kasdien ~06:00 Vilniaus laiku).
+"""BalticBite likuciu atnaujinimas (Windows uzduociu planuokle, kasdien 06:00 ir 17:00 Vilniaus laiku, ir savaitgali).
 
   py -I -X utf8 scripts/rytinis_atnaujinimas.py [--be-push] [--priverstinai] [--feed <vietinis.xml>]
 
@@ -12,7 +12,8 @@ Ka daro:
 SAUGIKLIS: jei srautas nepasiekiamas / per mazas / sugadintas, jei prekiu ar parduodamu variantu sumazeja > 20 %, ar patikra
 nepraeina – NIEKAS nepaskelbiama (svetaineje lieka vakarykstis katalogas), priezastis irasoma i zurnala
 (%USERPROFILE%\\.balticbite\\likuciai\\zurnalas.log) ir i BalticBite aplanka faila LIKUCIAI-SUSTABDYTA.txt
-(istrinamas po kito sekmingo karto). Ta pacia diena pakartotinai neleidziama (nebent --priverstinai), todel uzduotis
+(istrinamas po kito sekmingo karto). Ta pacia dienos puse (rytas iki 12:00 / vakaras nuo 12:00) pakartotinai neleidziama
+(nebent --priverstinai), todel uzduotis
 gali buti paleidziama ir prisijungus („paleisti kai tik imanoma“, jei 06:00 kompiuteris buvo isjungtas).
 """
 import argparse
@@ -184,13 +185,11 @@ def main():
     if a.ref != 'origin/main' and not a.be_push:
         ap.error('--ref tik kartu su --be-push')
     os.makedirs(DIR, exist_ok=True)
-    today = now().strftime('%Y-%m-%d')
+    # Gediminas 2026-12-20: du kartus per dieną (06:00 ir 17:00), ir savaitgalį – kad svetainė neparduotų daugiau, nei turi tiekėjas
+    today = now().strftime('%Y-%m-%d') + (' rytas' if now().hour < 12 else ' vakaras')
     st = load_state()
-    if now().weekday() >= 5 and not a.priverstinai:  # Gediminas 2026-12-18: tik darbo dienomis (I–V), savaitgalį ne
-        print('savaitgalis – neatnaujinama')
-        return 0
     if st.get('paskutinis_ok') == today and not a.priverstinai:
-        print('šiandien jau atnaujinta')
+        print('šią dienos pusę jau atnaujinta (%s)' % today)
         return 0
     lock = os.path.join(DIR, 'vyksta.lock')
     if os.path.exists(lock) and time.time() - os.path.getmtime(lock) < 3 * 3600:
