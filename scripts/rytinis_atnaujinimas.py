@@ -8,7 +8,9 @@ Ka daro:
   2) atskirame aplanke (git worktree, --wt) paima naujausia origin/main;
   3) scripts/likuciai.py: likucio zymes + kiekiai catalog-lt.js, Google/Kaina24/Kainos srautu prieinamumas;
   4) scripts/patikra_atnaujinimo.py (sena prieš nauja katalogas);
-  5) commit + push i main (GitHub Pages) – tik jei viskas tvarkinga.
+  5) scripts/seo_puslapiai.py – /k/ ir /p/ puslapiai pagal nauja kataloga (kainos, likuciai, akcijos); nepavykus puslapiai
+     paliekami senieji, o likuciai vis tiek paskelbiami (irasas zurnale);
+  6) commit + push i main (GitHub Pages) – tik jei viskas tvarkinga.
 SAUGIKLIS: jei srautas nepasiekiamas / per mazas / sugadintas, jei prekiu ar parduodamu variantu sumazeja > 20 %, ar patikra
 nepraeina – NIEKAS nepaskelbiama (svetaineje lieka vakarykstis katalogas), priezastis irasoma i zurnala
 (%USERPROFILE%\\.balticbite\\likuciai\\zurnalas.log) ir i BalticBite aplanka faila LIKUCIAI-SUSTABDYTA.txt
@@ -36,6 +38,7 @@ MIN_BYTES = 50 * 1024 * 1024      # 2026-12 srautas ~210 MB
 MIN_BYTES_SHARE = 0.6             # naujas srautas ne mažesnis nei 60 % ankstesnio
 KEEP_FEEDS = 3
 FILES = ('catalog-lt.js', 'google-merchant.xml', 'kaina24.xml', 'kainos.xml')
+PAGES = ('k', 'p', 'sitemap.xml', 'grazinimas', 'pirkimo-salygos')  # seo_puslapiai.py rezultatai (Gediminas 2026-12-20)
 
 
 class Stop(Exception):
@@ -155,17 +158,29 @@ def run_once(feed, wt, a):
         git('checkout', '-q', '-f', '--', '.', cwd=wt)
         fails = [x for x in chk.stdout.splitlines() if x.startswith('FAIL')]
         raise Stop('katalogo patikra nepraėjo: %s' % '; '.join(fails)[:400])
-    if not git('status', '--porcelain', '--untracked-files=no', cwd=wt).stdout.strip():
+    seo = subprocess.run(py + [os.path.join(wt, 'scripts', 'seo_puslapiai.py')], cwd=wt,
+                         capture_output=True, text=True, encoding='utf-8', errors='replace')
+    pages = seo.returncode == 0
+    if not pages:  # puslapiai – ne priežastis stabdyti likučių; grąžinami senieji
+        log('seo_puslapiai.py nepavyko (puslapiai nepakeisti): %s' % (seo.stderr or seo.stdout).strip()[-300:])
+        git('checkout', '-q', '-f', '--', *PAGES, cwd=wt)
+        git('clean', '-q', '-f', '-d', '--', 'k', 'p', cwd=wt)
+    if not git('status', '--porcelain', '--untracked-files=no', '--', *FILES, cwd=wt).stdout.strip():
+        git('checkout', '-q', '-f', '--', '.', cwd=wt)
+        git('clean', '-q', '-f', '-d', '--', 'k', 'p', cwd=wt)
         return rep, None
     msg = 'Likučiai %s: %d baigėsi, %d vėl yra, %d liko mažai (1–5 vnt.); parduodama %d' % (
         now().strftime('%Y-%m-%d'), rep['baigesi'], rep['grizo'], rep['mazai_1_5'], rep['parduodama_po'])
     git('add', '--', *[f for f in FILES if os.path.exists(os.path.join(wt, f))], cwd=wt)
+    if pages:
+        git('add', '-A', '--', *PAGES, cwd=wt)
     git('commit', '-q', '-m', msg + '\n\nAutomatinis rytinis atnaujinimas (scripts/rytinis_atnaujinimas.py)', cwd=wt)
     if a.be_push:
         return rep, 'commit be push: ' + git('rev-parse', '--short', 'HEAD', cwd=wt).stdout.strip()
     p = git('push', '-q', 'origin', 'HEAD:main', cwd=wt, check=False)
     if p.returncode != 0:
         git('checkout', '-q', '--detach', a.ref, cwd=wt)
+        git('clean', '-q', '-f', '-d', '--', 'k', 'p', cwd=wt)
         return rep, 'retry'
     return rep, git('rev-parse', '--short', 'HEAD', cwd=wt).stdout.strip()
 
