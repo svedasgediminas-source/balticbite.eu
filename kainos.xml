@@ -315,15 +315,6 @@
     <product_url>https://balticbite.eu/?p=lt-00496&amp;v=MTEPP500</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
-  <product id="MTEPP600">
-    <title>Botas Maximus PRINCE MTEPP600 6m 5-20g</title>
-    <item_price>56.00</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MTEPP600</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/b30b823d916af1d3.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-00497&amp;v=MTEPP600</product_url>
-    <category>Žvejyba/Plūdinė žūklė</category>
-  </product>
   <product id="AWBFAG10">
     <title>Braidymo batai Adventure Felt 10</title>
     <item_price>97.99</item_price>
@@ -3159,15 +3150,6 @@
     <product_url>https://balticbite.eu/?p=lt-01759&amp;v=AWGTFM</product_url>
     <category>Žvejyba/Apranga</category>
   </product>
-  <product id="AWGTFCM">
-    <title>Kumštinės pirštinės  TwoFingers Camo  M (AWGTFCM)</title>
-    <item_price>34.00</item_price>
-    <manufacturer>Alaskan</manufacturer>
-    <manufacturer_code>AWGTFCM</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/07/two_fingers_camo_900_auto_png.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-01760&amp;v=AWGTFCM</product_url>
-    <category>Žvejyba/Apranga</category>
-  </product>
   <product id="ANMBBL">
     <title>Kumštinės pirštinės Neopreninės black/black L (ANMBBL)</title>
     <item_price>28.00</item_price>
@@ -4581,6 +4563,15 @@
     <product_url>https://balticbite.eu/?p=lt-02389&amp;v=NFR365TMH</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
+  <product id="NFR365TML">
+    <title>Narval Frost Ice Rod Gen.3 Viršūnėlė 65cm, #ML</title>
+    <item_price>25.00</item_price>
+    <manufacturer>Narval</manufacturer>
+    <manufacturer_code>NFR365TML</manufacturer_code>
+    <image_url>https://www.luckytackle.eu/wp-content/uploads/2022/01/Narval-Frost-Ice-Rod-Gen.3-Virsuneles-65cm.jpg</image_url>
+    <product_url>https://balticbite.eu/?p=lt-02389&amp;v=NFR365TML</product_url>
+    <category>Žvejyba/Spiningavimas</category>
+  </product>
   <product id="NFR258TExH">
     <title>Narval Frost Ice Rod Long Handle Gen.2 Viršūnėlė 58cm, #ExH</title>
     <item_price>25.00</item_price>
@@ -4633,6 +4624,24 @@
     <manufacturer_code>NFRSH54</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/Naujas-kurinys-36.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02392&amp;v=NFRSH54</product_url>
+    <category>Žvejyba/Spiningavimas</category>
+  </product>
+  <product id="NFRSTP49H">
+    <title>Narval Frost Perch Stick H 49cm</title>
+    <item_price>29.00</item_price>
+    <manufacturer>Narval</manufacturer>
+    <manufacturer_code>NFRSTP49H</manufacturer_code>
+    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
+    <product_url>https://balticbite.eu/?p=lt-02393&amp;v=NFRSTP49H</product_url>
+    <category>Žvejyba/Spiningavimas</category>
+  </product>
+  <product id="NFRSTP49M">
+    <title>Narval Frost Perch Stick M 49cm</title>
+    <item_price>29.00</item_price>
+    <manufacturer>Narval</manufacturer>
+    <manufacturer_code>NFRSTP49M</manufacturer_code>
+    <image_url>https://balticbite.eu/img/g/3172bb57ae48087f.jpg</image_url>
+    <product_url>https://balticbite.eu/?p=lt-02394&amp;v=NFRSTP49M</product_url>
     <category>Žvejyba/Spiningavimas</category>
   </product>
   <product id="NVRKJU76H">
@@ -5794,15 +5803,6 @@
     <manufacturer_code>BST3000FD</manufacturer_code>
     <image_url>https://balticbite.eu/img/g/de44669c22cb2502.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02862&amp;v=BST3000FD</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="BSY800FD">
-    <title>Ritė spiningavimui Black Side Yeti 800 FD (3+1)</title>
-    <item_price>32.36</item_price>
-    <manufacturer>Black Side</manufacturer>
-    <manufacturer_code>BSY800FD</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/86585c0cce2f9822.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02863&amp;v=BSY800FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="BSZI2000FD">
@@ -9232,15 +9232,6 @@
     <manufacturer_code>NVRPKR762ML</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/01/Spiningas-Narval-Poker.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-04447&amp;v=NVRPKR762ML</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="NVRPKR762MMH">
-    <title>Spiningas Narval Fishing Poker 762MMH 229cm max 36g Ex-Fast</title>
-    <item_price>82.36</item_price>
-    <manufacturer>Narval</manufacturer>
-    <manufacturer_code>NVRPKR762MMH</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2025/01/Spiningas-Narval-Poker.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04448&amp;v=NVRPKR762MMH</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="NVRPKR802H">
