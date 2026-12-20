@@ -53,6 +53,9 @@ function refHost(){
     return cut(h,100);
   }catch(e){return""}
 }
+/* the referrer is a page of this site: an internal navigation (e.g. a static /k/ or /p/ page link that carried the landing's
+   utm_* / fbclid on, kp.js) – not a new landing, so its page view does not repeat the utm / fbclid fields */
+const INTERNAL=(()=>{try{return !!document.referrer&&host(new URL(document.referrer).hostname)===host(location.hostname)}catch(e){return false}})();
 /* the category id = its page slug /k/<slug>/ (scripts/seo_puslapiai.py slug of the LT name) */
 const slug=s=>String(s||"").toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 
@@ -96,8 +99,8 @@ function hit(t,data,px){
       val:Number.isFinite(+data.val)?Math.max(0,Math.round(+data.val)):0};
     if(t==="pv"){
       body.ref=refHost();
-      body.us=cut(QS.get("utm_source"),60);body.um=cut(QS.get("utm_medium"),60);body.uc=cut(QS.get("utm_campaign"),60);
-      body.fb=QS.has("fbclid")?1:0;
+      if(!INTERNAL){body.us=cut(QS.get("utm_source"),60);body.um=cut(QS.get("utm_medium"),60);body.uc=cut(QS.get("utm_campaign"),60);
+        body.fb=QS.has("fbclid")?1:0}
     }else if(t==="cart"||t==="checkout"||t==="order"){
       /* the ad this device first came from (≤ 30 d.) – only while consent ads:true */
       const c=consent(),f=c&&c.ads?ftGet():null;
@@ -379,6 +382,9 @@ window.BBstats={
     /* checkout/order from checkout.js: the pixel gets the basket value / the order total */
     let px;
     if(t==="checkout"){try{const s=BB.totals();px=withValue({num_items:s.n},eur(s.s))}catch(e){}}
+    /* add to cart from the static /k/ and /p/ pages (kp.js): data.value = price × qty in € – only for the pixel's AddToCart value
+       (like the shop's own cart listener); it is not sent to our statistics */
+    else if(t==="cart"&&data&&data.value!==undefined)px=withValue({},eur(+data.value));
     hit(t,data,px);
   },
   /* favourites heart (index.html "lists" module): Meta Pixel AddToWishlist only – with consent; not sent to our own statistics */

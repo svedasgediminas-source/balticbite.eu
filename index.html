@@ -3997,11 +3997,29 @@ function compute(noSpec){
 
 /* ---------- cart storage ---------- */
 function resolve(key){key=String(key);const k=key.indexOf("|");if(k<1)return null;const i=KEY.get(key.slice(0,k));if(i===undefined)return null;const id=key.slice(k+1),j=P[i].v.findIndex(v=>String(v[0])===id);return j<0?null:{i,j}}
+/* cartFix: lines of the current market's stored cart that loadCart dropped (sold out / no longer in the catalog) or cut (less
+   stock / promo limit) – e.g. put in by an older static /k/ or /p/ page (kp.js); told once when the cart opens (cartNote) */
+let cartFix=null;
+const CFIX={lt:["Kai kurių prekių nebeliko – išėmėme jas iš krepšelio","Kai kurių prekių liko mažiau – kiekį krepšelyje sumažinome"],
+  de:["Einige Artikel sind nicht mehr verfügbar – wir haben sie aus dem Warenkorb entfernt","Von einigen Artikeln ist weniger vorrätig – die Menge wurde angepasst"],
+  en:["Some items are no longer available – we removed them from your cart","Some items have less stock – we reduced the quantity in your cart"],
+  ru:["Некоторых товаров больше нет – мы убрали их из корзины","Некоторых товаров осталось меньше – мы уменьшили количество в корзине"],
+  pl:["Niektóre produkty są już niedostępne – usunęliśmy je z koszyka","Niektórych produktów zostało mniej – zmniejszyliśmy ilość w koszyku"]};
 function loadCart(){
   try{const o=JSON.parse(localStorage.getItem(SK_CART)||"null");if(!o||typeof o!=="object")return;
     ["lt","de"].forEach(l=>{const m=o[l],c=st.cart[l];c.clear();if(!m||typeof m!=="object")return;
-      Object.keys(m).forEach(k=>{const n=Math.floor(+m[k]),r=resolve(k);if(n>0&&r&&stockOf(P[r.i].v[r.j]).ok)c.set(k,Math.min(n,maxQ(P[r.i].v[r.j])))})});
+      Object.keys(m).forEach(k=>{const n=Math.floor(+m[k]),r=resolve(k);if(!(n>0))return;
+        if(r&&stockOf(P[r.i].v[r.j]).ok){const x=Math.min(n,maxQ(P[r.i].v[r.j]));c.set(k,x);if(x<n&&l===mk())(cartFix=cartFix||{gone:0,cut:0}).cut++}
+        else if(l===mk())(cartFix=cartFix||{gone:0,cut:0}).gone++})});
   }catch(e){}
+}
+/* tell the buyer once (toast inside the cart) and store the cleaned current-market cart, so the static pages' count (kp.js) matches;
+   the other market's stored lines stay as they were */
+function cartNote(){
+  const f=cartFix;cartFix=null;if(!f||!(f.gone||f.cut))return;
+  const t=CFIX[lang]||CFIX.en;toast(f.gone?t[0]:t[1],f.gone&&f.cut?t[1]:"",null,"info");
+  try{let o=JSON.parse(localStorage.getItem(SK_CART)||"null");if(!o||typeof o!=="object"||Array.isArray(o))o={};
+    const m={};st.cart[mk()].forEach((q,k)=>{m[k]=q});o[mk()]=m;localStorage.setItem(SK_CART,JSON.stringify(o))}catch(e){}
 }
 function saveCart(){try{const o={};["lt","de"].forEach(l=>{o[l]={};st.cart[l].forEach((q,k)=>{o[l][k]=q})});localStorage.setItem(SK_CART,JSON.stringify(o))}catch(e){}}
 function totals(){let n=0,s=0;cart().forEach((q,k)=>{const r=resolve(k);if(!r)return;n+=q;s+=q*vprice(P[r.i].v[r.j])});return{n,s:Math.round(s*100)/100}}
@@ -4829,7 +4847,7 @@ function openInfo(topic,opener){
   /* the footer link "Atsisakyti sutarties" opens the withdrawal section scrolled to the form */
   bd.scrollTop=h?Math.max(0,h.getBoundingClientRect().top-bd.getBoundingClientRect().top+bd.scrollTop-12):0;
 }
-function openCart(opener){renderCart();const pd=$("#pd"),cd=$("#cd"),was=cd.open;openDlg(cd,opener||(pd.open?null:document.activeElement));if(!was&&cd.open)emit("cartopen")}
+function openCart(opener){renderCart();const pd=$("#pd"),cd=$("#cd"),was=cd.open;openDlg(cd,opener||(pd.open?null:document.activeElement));if(!was&&cd.open)emit("cartopen");cartNote()}
 
 /* ---------- toasts ---------- */
 function toast(title,detail,action,kind){
@@ -9037,6 +9055,8 @@ requestAnimationFrame(()=>{renderRec();readHash();renderDock()});
     /* informacijos skyrius: #info-kas10 (akcijos „Kas 10-as pirkėjas laimi“ taisyklės), #info-ck (slapukai); adresas po to išvalomas, kad ta pati nuoroda veiktų vėl */
     const hi=/^#info-([a-z0-9]+)$/i.exec(location.hash);
     if(BB&&BB.openInfoSec&&hi){if(BB.openInfoSec(hi[1].toLowerCase()))try{history.replaceState(history.state,"",location.pathname+location.search)}catch(x){}return}
+    /* krepšelis: #krepselis (statinių /k/ ir /p/ puslapių nuoroda „Krepšelis“ / „Peržiūrėti krepšelį“, kp.js) atidaro krepšelį; adresas išvalomas */
+    if(BB&&BB.openCart&&/^#krepselis$/i.test(location.hash)){try{history.replaceState(history.state,"",location.pathname+location.search)}catch(x){}BB.openCart();return}
     if(BB&&BB.openAkc&&((!e&&(s.has("akcijos")||s.has("akcija")))||ha)){const a=(ha&&ha[1])||s.get("akcijos")||s.get("akcija"),id=a&&a!=="1"?a:null;if(!BB.openAkc(id)&&id)BB.openAkc(null);return}
     /* "Naujienos – balsuok": ?balsuok, ?k=balsuok or #balsuok */
     if(BB&&BB.openVote&&(s.has("balsuok")||s.get("k")==="balsuok"||/^#balsuok/i.test(location.hash))){BB.openVote();return}
