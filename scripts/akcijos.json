@@ -1,175 +1,6 @@
 {
  "akcijos": [
   {
-   "id": "kostiumai",
-   "pavadinimas": "Žieminiai kostiumai",
-   "nuo": "2026-12-10",
-   "iki": "2026-12-24",
-   "pct": 10,
-   "sku": {
-    "AWSCSERL": [
-     459.0,
-     537.03
-    ],
-    "AWSCSERM": [
-     459.0,
-     537.03
-    ],
-    "AWSCSERXL": [
-     459.0,
-     537.03
-    ],
-    "AWSCSERXXL": [
-     459.0,
-     537.03
-    ],
-    "AWSLBGL": [
-     246.0,
-     287.82
-    ],
-    "AWSLBGM": [
-     246.0,
-     287.82
-    ],
-    "AWSLBGXLS": [
-     246.0,
-     287.82
-    ],
-    "AWSLBGXXLS": [
-     246.0,
-     287.82
-    ],
-    "AWSLBGXXXL": [
-     246.0,
-     287.82
-    ],
-    "AWSLBGXXXLS": [
-     246.0,
-     287.82
-    ],
-    "AWSTRBL": [
-     311.0,
-     363.87
-    ],
-    "AWSTRBM": [
-     311.0,
-     363.87
-    ],
-    "AWSTRBXL": [
-     311.0,
-     363.87
-    ],
-    "AWSTRBXXL": [
-     311.0,
-     363.87
-    ],
-    "AWSTRBXXLS": [
-     311.0,
-     363.87
-    ],
-    "AWSTRBXXXL": [
-     311.0,
-     363.87
-    ],
-    "ARHGL": [
-     415.0,
-     485.55
-    ],
-    "ARHGM": [
-     415.0,
-     485.55
-    ],
-    "ARHGS": [
-     415.0,
-     485.55
-    ],
-    "ARHGXL": [
-     415.0,
-     485.55
-    ],
-    "ARHGXXL": [
-     415.0,
-     485.55
-    ],
-    "AWSD2GL": [
-     359.0,
-     420.03
-    ],
-    "AWSD2GM": [
-     359.0,
-     420.03
-    ],
-    "AWSD2GS": [
-     359.0,
-     420.03
-    ],
-    "AWSD2GXL": [
-     359.0,
-     420.03
-    ],
-    "AWSD2GXS": [
-     359.0,
-     420.03
-    ],
-    "AWSD2GXXL": [
-     359.0,
-     420.03
-    ],
-    "AWSNPMBBS": [
-     414.0,
-     484.38
-    ],
-    "AWSNPMBBM": [
-     414.0,
-     484.38
-    ],
-    "AWSNPMBBL": [
-     414.0,
-     484.38
-    ],
-    "AWSNPMBBXXXLK": [
-     414.0,
-     484.38
-    ],
-    "AWSSGBL": [
-     392.0,
-     458.64
-    ],
-    "AWSSGBM": [
-     392.0,
-     458.64
-    ],
-    "AWSSGBXL": [
-     392.0,
-     458.64
-    ],
-    "AWSSGBXXL": [
-     392.0,
-     458.64
-    ],
-    "AWSRMFSL": [
-     332,
-     388.44
-    ],
-    "AWSRMFSM": [
-     332,
-     388.44
-    ],
-    "AWSRMFSXL": [
-     332,
-     388.44
-    ],
-    "AWSRMFSXXL": [
-     332,
-     388.44
-    ],
-    "AWSRMFSXXXL": [
-     332,
-     388.44
-    ]
-   }
-  },
-  {
    "id": "poledine",
    "pavadinimas": "Poledinė žūklė",
    "nuo": "2026-12-10",
@@ -6218,5 +6049,14 @@
    }
   }
  ],
- "baigtos": []
+ "baigtos": [
+  {
+   "id": "kostiumai",
+   "pavadinimas": "Žieminiai kostiumai",
+   "nuo": "2026-12-10",
+   "iki": "2026-12-24",
+   "pct": 10,
+   "prekiu": 40
+  }
+ ]
 }
