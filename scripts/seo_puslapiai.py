@@ -437,7 +437,7 @@ def suits_page(prods, akc, q):
     url = f'{SITE}/k/ziemos-kostiumai/'
     body = (SUIT_CSS + '<nav class="bc"><a href="/">BalticBite</a> › <a href="/k/apranga/">Apranga</a> › Žieminiai kostiumai</nav>'
             '<h1>Žieminiai žvejybos kostiumai</h1>'
-            f'<p class="ak" data-iki="{iki}">−{pct} % su kodu {code} iki {lt_date(iki)} Kodas užsakyme jau bus įrašytas – paspausk „Pritaikyti“.</p>'
+            f'<p class="ak" data-iki="{iki}">−{pct} % su kodu {code} iki {lt_date(iki)} Kodas prisitaikys pats – suma sumažės užsakyme.</p>'
             '<p>Striukė ir puskombinezonis. Pristatymas Lietuvoje nemokamas, prekę gali grąžinti per 14 dienų. Kainos su PVM.</p>'
             f'<ul class="sg">{"".join(lis)}</ul>'
             '<p class="vat">Atsparumo vandeniui, kvėpavimo ir temperatūros duomenys – gamintojo. Kodas galioja vieną kartą vienam el. paštui.</p>'

@@ -2,7 +2,7 @@
    - Shown once per browser (localStorage "bb_offer" = {code, seen:ISO, use:true|false}), only until OFFER.until,
      after 40 s on the site or when a 2nd different product is opened, whichever comes first.
    - Never over the cookie banner (waits until a cookie choice exists), an open dialog (product, cart, checkout, info) or a page in print.
-   - "Naudoti kodą": checkout.js fills the code into the discount field of the order form (BB.checkout reads bb_offer.use).
+   - "Naudoti kodą": checkout.js applies the code by itself when the order form opens (BB.checkout reads bb_offer.use).
    - Only text: no prices change; the discount itself is checked by the admin server (/api/public/promo/check).
    - ?pasiulymas=1 shows it at once (for checking); ?pasiulymas=0 never. To end the offer early, set OFFER.code to "". */
 (function(){
@@ -16,19 +16,19 @@ if(!OFFER.code||QS.get("pasiulymas")==="0"||Date.now()>Date.parse(OFFER.until))r
 const TX={
   lt:{lab:"Naujametinė dovana jums",big:"−10 % su kodu",small:"Krepšeliui nuo 60 €, galioja iki sausio 10 d. Netaikoma akcijinėms prekėms. Vienas kartas vienam el. pašto adresui.",
       use:"Naudoti kodą",no:"Ne, ačiū",copy:"Kopijuoti",copied:"Nukopijuota",close:"Uždaryti",
-      done:"Puiku! Kodas {c} bus įrašytas atsiskaitant – liks tik paspausti „Pritaikyti“."},
+      done:"Puiku! Kodas {c} prisitaikys pats, kai atidarysi užsakymą."},
   en:{lab:"A New Year gift for you",big:"−10% with code",small:"For baskets from €60, valid until 10 January. Not valid on sale items. One use per e-mail address.",
       use:"Use the code",no:"No, thanks",copy:"Copy",copied:"Copied",close:"Close",
-      done:"Great! The code {c} will be filled in at checkout – just press “Apply”."},
+      done:"Great! The code {c} will be applied automatically at checkout."},
   ru:{lab:"Новогодний подарок для вас",big:"−10 % по коду",small:"Для корзины от 60 €, действует до 10 января. Не распространяется на товары со скидкой. Один раз на один e-mail.",
       use:"Использовать код",no:"Нет, спасибо",copy:"Копировать",copied:"Скопировано",close:"Закрыть",
-      done:"Отлично! Код {c} будет вставлен при оформлении заказа – останется нажать «Применить»."},
+      done:"Отлично! Код {c} применится автоматически при оформлении заказа."},
   pl:{lab:"Noworoczny prezent dla Ciebie",big:"−10% z kodem",small:"Dla koszyka od 60 €, ważny do 10 stycznia. Nie dotyczy produktów w promocji. Jeden raz na adres e-mail.",
       use:"Użyj kodu",no:"Nie, dziękuję",copy:"Kopiuj",copied:"Skopiowano",close:"Zamknij",
-      done:"Świetnie! Kod {c} zostanie wpisany przy składaniu zamówienia – wystarczy kliknąć „Zastosuj”."},
+      done:"Świetnie! Kod {c} zostanie zastosowany automatycznie przy składaniu zamówienia."},
   de:{lab:"Ein Neujahrsgeschenk für dich",big:"−10 % mit dem Code",small:"Ab 60 € Warenwert, gültig bis 10. Januar. Nicht für reduzierte Artikel. Einmal pro E-Mail-Adresse.",
       use:"Code verwenden",no:"Nein, danke",copy:"Kopieren",copied:"Kopiert",close:"Schließen",
-      done:"Super! Der Code {c} wird an der Kasse eingetragen – du musst nur noch auf „Einlösen“ klicken."}
+      done:"Super! Der Code {c} wird an der Kasse automatisch eingelöst."}
 };
 const lang=()=>{try{if(BB&&BB.lang)return BB.lang()}catch(e){}return (document.documentElement.lang||"lt").slice(0,2)};
 const tx=()=>TX[lang()]||TX.en;

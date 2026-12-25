@@ -550,7 +550,11 @@ async function gcApply(){
   renderForm();
   if(err)gcFocus();else{const x=$("#coF [data-gcoff]");if(x)x.focus({preventScroll:true})}
 }
-async function promoApply(code){
+/* code chosen in the offer and not yet used from this browser, or "" */
+function offerCode(){try{const o=JSON.parse(localStorage.getItem("bb_offer")||"null");return o&&o.use&&typeof o.code==="string"&&GC_RE.test(o.code)&&localStorage.getItem("bb_promo_used")!==o.code&&!(o.code===KAL.code&&vDay()>KAL.end)?o.code:""}catch(e){return""}}
+/* auto: applied without a click – no error text (the code stays in the field) and the focus stays where the buyer is typing */
+async function promoApply(code,auto){
+  if(gcBusy)return;
   const f=$("#coF"),p=pt(),g=gt();
   if(draft.promo){draft.gcErr=p.e.unknown;renderForm();gcFocus();return}
   gcBusy=true;const seq=++gcSeq,b=f.querySelector("[data-gcapply]");if(b){b.disabled=true;b.textContent=g.checking}
@@ -558,7 +562,8 @@ async function promoApply(code){
   try{r=await fetch(API+"/api/public/promo/check",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({code,items:ls.map(l=>({sku:l.sku,qty:l.qty})),email:(draft.email||"").trim(),market:MK()})});d=await r.json().catch(()=>({}))}catch(x){r=null}
   gcBusy=false;
   if(seq!==gcSeq||!dl.open||mode!=="order"||$("#coF .ok"))return;
-  keep();
+  const ae=document.activeElement,an=auto&&ae&&ae.form===$("#coF")&&/^(name|email|phone|address|city|postcode|comment|lq|gcode)$/.test(ae.name)?ae.name:"";let ss=null;try{if(an)ss=[ae.selectionStart,ae.selectionEnd]}catch(x){}
+  keep();if(auto&&normCode(draft.gcode||"")!==code)return;/* the buyer is typing another code */
   let err="";
   if(!r)err=s().e.net;
   else if(r.status===429)err=s().e.rate;
@@ -566,11 +571,12 @@ async function promoApply(code){
     draft.promo={code:typeof d.code==="string"&&d.code?d.code.toUpperCase():code,cents:d.discount_cents,skip:Array.isArray(d.skipped)&&d.skipped.length>0,sig:cartSig(ls)};draft.gcErr="";draft.gcode=""}
   else if(r.ok&&d&&d.valid===false){err=(p.e[d.reason]||p.e.unknown).replace("{m}",Number.isInteger(d.min_cents)?eur(d.min_cents):"");if(d.reason==="used_by_you")kalMark(code)}
   else err=g.e.fail;
-  if(err){draft.gcErr=err}
+  if(err&&!auto){draft.gcErr=err}
   renderForm();
+  if(auto){const x=an&&$("#coF [name="+an+"]");if(x){x.focus({preventScroll:true});try{if(ss)x.setSelectionRange(ss[0],ss[1])}catch(z){}}return}
   if(err)gcFocus();else{const x=$("#coF [data-pcoff]");if(x)x.focus({preventScroll:true})}
 }
-function pcRemove(){keep();draft.promo=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
+function pcRemove(){keep();offerOff=true;draft.promo=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
 function gcRemove(){keep();draft.gift=null;draft.gcErr="";draft.gcOpen=true;renderForm();const i=$("#coF [name=gcode]");if(i)i.focus({preventScroll:true})}
 const lkLabel=x=>[x.name,x.address,x.city].filter(Boolean).join(", ");
 function lockerListHTML(){
@@ -952,7 +958,7 @@ function setButton(){
   else{b.setAttribute("aria-disabled","true");if(n){n.hidden=false;const sp=n.querySelector("span");
     if(sp){if(deOff()){sp.removeAttribute("data-t");sp.textContent=xs().deClosed}else{sp.setAttribute("data-t","checkoutNote");sp.textContent=BB.D().checkoutNote}}}}
 }
-let offerFilled=false;/* the offered code is filled in once per page load (removed by the buyer – not put back) */
+let offerOff=false;/* the buyer removed the offered code – not put back until the page is loaded again */
 let coWant=null;/* laukiantis „Pereiti prie apmokėjimo“ paspaudimas, kol kraunami nustatymai (tik vienas) */
 BB.checkout=function(opener,again){
   const t=BB.D();
@@ -966,13 +972,16 @@ BB.checkout=function(opener,again){
   if(!isOpen()){BB.toast(t.checkout,deOff()?xs().deClosed:t.checkoutNote,null,"info");return}
   if(!BB.cart().size)return;
   mode="order";ret=null;
-  /* pasiulymas.js: the visitor chose "Naudoti kodą" – the code is filled into the discount field (applied with "Pritaikyti") */
-  if(!offerFilled&&!draft.promo&&!draft.gift&&!draft.gcode){try{const o=JSON.parse(localStorage.getItem("bb_offer")||"null");if(o&&o.use&&typeof o.code==="string"&&GC_RE.test(o.code)){draft.gcode=o.code;draft.gcOpen=true;offerFilled=true}}catch(e){}}
+  /* pasiulymas.js / k/ziemos-kostiumai: the visitor chose the offered code – it is checked and applied at once (quietly, see promoApply);
+     also again when the cart changed since the last check */
+  if(draft.promo&&draft.promo.sig!==cartSig(lines()))draft.promo=null;
+  const oc=offerOff||draft.promo||draft.gift||deOff()?"":offerCode();if(oc&&(!draft.gcode||normCode(draft.gcode)===oc)){draft.gcode=oc;draft.gcErr="";draft.gcOpen=true}
   draft.lfail=false;loadShip();/* refresh the methods and prices; the form below is drawn at once from what is known */
   renderForm();
   const cd=document.getElementById("cd");if(cd&&cd.open)BB.closeDlg(cd,true);
   BB.openDlg(dl,opener);
   if(window.BBstats)BBstats.hit("checkout");
+  if(oc&&draft.gcode===oc)promoApply(oc,true);
 };
 /* ---------- delivery price line under the product and in the cart (LT market; prices and the big-item list from the order app) ---------- */
 function priceLine(bulky,kind){
@@ -1027,11 +1036,11 @@ function xmasEl(id,after){let e=document.getElementById(id);if(e)return e;
    Only texts: the discount itself is checked by the order app. Hidden once the code is applied in the order form or an order with it
    was sent from this browser (localStorage bb_promo_used). Keep KAL equal to the code's settings in admin ("Kodai") and pasiulymas.js. */
 const KAL={code:"NAUJI2027",pct:10,min:6000,end:"2027-01-10"};
-const GT={lt:{small:"Pridėk dar {x} – pristatymas atpigs {f}",min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −10 % su kodu {c} liko {x}",ok:"Atsiskaitydamas įvesk {c} – sutaupysi iki {x}",no:"akcijinėms prekėms netaikoma"},
-  en:{small:"Add {x} more – delivery gets {f} cheaper",min:"{x} left to the minimum order value ({m})",left:"{x} more for −10% with code {c}",ok:"Enter {c} at checkout – save up to {x}",no:"not valid on sale items"},
-  ru:{small:"Добавьте ещё {x} – доставка подешевеет на {f}",min:"До минимальной суммы заказа ({m}) осталось {x}",left:"До −10 % по коду {c} осталось {x}",ok:"При оформлении введите {c} – сэкономите до {x}",no:"на товары по акции не распространяется"},
-  pl:{small:"Dodaj jeszcze {x} – dostawa stanieje o {f}",min:"Do minimalnej wartości zamówienia ({m}) brakuje {x}",left:"Do −10% z kodem {c} brakuje {x}",ok:"Przy zamówieniu wpisz {c} – zaoszczędzisz do {x}",no:"nie dotyczy produktów w promocji"},
-  de:{small:"Noch {x} – der Versand wird {f} günstiger",min:"Bis zum Mindestbestellwert ({m}) fehlen noch {x}",left:"Noch {x} bis −10 % mit dem Code {c}",ok:"Gib an der Kasse {c} ein – du sparst bis zu {x}",no:"nicht für reduzierte Artikel"}};
+const GT={lt:{small:"Pridėk dar {x} – pristatymas atpigs {f}",min:"Iki minimalios užsakymo sumos ({m}) liko {x}",left:"Iki −10 % su kodu {c} liko {x}",ok:"Atsiskaitydamas įvesk {c} – sutaupysi iki {x}",au:"Kodas {c} prisitaikys pats – sutaupysi iki {x}",no:"akcijinėms prekėms netaikoma"},
+  en:{small:"Add {x} more – delivery gets {f} cheaper",min:"{x} left to the minimum order value ({m})",left:"{x} more for −10% with code {c}",ok:"Enter {c} at checkout – save up to {x}",au:"Code {c} is applied automatically at checkout – save up to {x}",no:"not valid on sale items"},
+  ru:{small:"Добавьте ещё {x} – доставка подешевеет на {f}",min:"До минимальной суммы заказа ({m}) осталось {x}",left:"До −10 % по коду {c} осталось {x}",ok:"При оформлении введите {c} – сэкономите до {x}",au:"Код {c} применится сам при оформлении – сэкономите до {x}",no:"на товары по акции не распространяется"},
+  pl:{small:"Dodaj jeszcze {x} – dostawa stanieje o {f}",min:"Do minimalnej wartości zamówienia ({m}) brakuje {x}",left:"Do −10% z kodem {c} brakuje {x}",ok:"Przy zamówieniu wpisz {c} – zaoszczędzisz do {x}",au:"Kod {c} zostanie zastosowany automatycznie – zaoszczędzisz do {x}",no:"nie dotyczy produktów w promocji"},
+  de:{small:"Noch {x} – der Versand wird {f} günstiger",min:"Bis zum Mindestbestellwert ({m}) fehlen noch {x}",left:"Noch {x} bis −10 % mit dem Code {c}",ok:"Gib an der Kasse {c} ein – du sparst bis zu {x}",au:"Der Code {c} wird an der Kasse automatisch eingelöst – du sparst bis zu {x}",no:"nicht für reduzierte Artikel"}};
 /* a variant on a price promotion now (catalog-lt.js akc, same dates as index.html akcList and the order app's "sale") */
 function akcSku(sku){const a=window.CATALOG_LT&&window.CATALOG_LT.akc,l=Array.isArray(a)?a:a?[a]:[],t=vDay();
   return l.some(x=>x&&x.sku&&Object.prototype.hasOwnProperty.call(x.sku,sku)&&!(x.iki&&t>x.iki)&&!(x.nuo&&t<x.nuo))}
@@ -1054,7 +1063,7 @@ function paintGoal(){
     else if(vDay()<=KAL.end&&!kalUsed()){
       /* only promotion items in the cart: the code gives nothing – no line */
       const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
-      if(z>0)h=items<KAL.min?row("u-tag",fill(g.left,eur(KAL.min-items))):row("u-tag",`${fill(g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`);
+      if(z>0)h=items<KAL.min?row("u-tag",fill(g.left,eur(KAL.min-items))):row("u-tag",`${fill(!offerOff&&offerCode()===KAL.code?g.au:g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`);
     }
   }
   if(e.innerHTML!==h)e.innerHTML=h;e.hidden=!h;
