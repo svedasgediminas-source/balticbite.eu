@@ -379,6 +379,84 @@ def policy_pages():
     return out
 
 
+# ---------- /k/ziemos-kostiumai/ – reklamos puslapis (Gediminas 2026-12-25: „kad bent atpirktų reklama“) ----------
+# Viena kortelė = modelis, dydžiai – „Į krepšelį“ mygtukai. Tik modeliai, kuriems kodas SUIT_CODE taikomas (patikrinta
+# /api/public/promo/check 2026-12-25; SUIT_SKIP – variantai, kuriems netaikomas). „Su kodu“ eilutės po SUIT_CODE[2] pasislepia.
+SUIT_CODE = ('NAUJI2027', 10, '2027-01-10')
+SUIT_SKIP = {'AWSD2GXXXL', 'AWSNPMBBXXXLS'}
+SUITS = [  # (SKU pradžia, pavadinimas, gamintojo duomenys)
+    ('AWSLBG', 'Alaskan Larsen', 'Vanduo 6 000 mm, kvėpavimas 5 000'),
+    ('AWSDRGB', 'Alaskan Dakota, raudonas', 'Vanduo 5 000 mm, klijuotos siūlės'),
+    ('AWSDGGB', 'Alaskan Dakota, žalias', 'Vanduo 5 000 mm, klijuotos siūlės'),
+    ('AWSTRB', 'Alaskan Trophy', 'Iki −25 °C, vanduo 10 000 mm'),
+    ('AWSDGB', 'Alaskan Dakota, juodas', 'Vanduo 5 000 mm, klijuotos siūlės'),
+    ('AWSD2G', 'Alaskan Dakota 2.0', 'Vanduo 8 000 mm, kvėpavimas 5 000'),
+    ('AWSSGB', 'Alaskan Savoonga', 'Iki −35 °C, vanduo 10 000 mm'),
+    ('AWSNPMBB', 'Alaskan NewPolarM', 'Vanduo 10 000 mm, kvėpavimas 8 000'),
+    ('AWSNPM3GB', 'Alaskan NewPolar M3', 'Vanduo 10 000 mm, kvėpavimas 5 000'),
+    ('ANPM11RGB', 'Alaskan NewPolar M11', 'Iki −40 °C, vanduo 10 000 mm'),
+]
+SUIT_CSS = ('<style>.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px;list-style:none;padding:0;margin:14px 0 22px}'
+            '.sg li{display:flex;flex-direction:column;background:#fff;border:1px solid #E2E5E1;border-radius:4px;padding:14px}'
+            '.sg img{width:100%;height:250px;object-fit:contain}.sg h2{font-size:21px;margin:10px 0 2px}.sg p{margin:2px 0}'
+            '.sg .sp{font-size:14px;color:#46534F}.sg .sk{color:#B3261E;font-weight:700}.sg .sb{font-size:22px;font-weight:700}'
+            '.sz{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.sz button{width:auto;flex:0 0 auto;margin:0;min-width:58px;min-height:46px;padding:8px 12px;border:0;border-radius:4px;'
+            'background:#F26A1B;color:#14211D;font:700 16px/1 inherit;font-family:inherit;cursor:pointer}.sz .inc{flex-basis:100%}</style>')
+
+
+def suits_page(prods, akc, q):
+    """Žieminių kostiumų puslapis. Grąžina URL arba None (nėra ką rodyti)."""
+    code, pct, iki = SUIT_CODE
+    size = re.compile(r'^M?(X{0,4}[SL]S?|M)$')
+    lis = []
+    for pre, title, facts in SUITS:
+        vs = []
+        for p in prods:
+            for v in p['v']:
+                sku = str(v[0])
+                m = size.match(sku[len(pre):]) if sku.startswith(pre) else None
+                if m and sku not in SUIT_SKIP and float(v[3] or 0) > 0 and stock(v, q)[2]:
+                    vs.append((m.group(1), p, v))
+        if not vs:
+            continue
+        # „MXL“ -> „XL“, „ML“ -> „L“ (NewPolar M3 kodai); XS, S, M, L, XL …
+        order = ['XS', 'S', 'M', 'L', 'LS', 'XL', 'XLS', 'XXL', 'XXLS', 'XXXL', 'XXXLS', 'XXXXL']
+        vs.sort(key=lambda x: order.index(x[0]) if x[0] in order else 99)
+        pr = sorted({float(v[3]) for _, _, v in vs})
+        nuo = 'nuo ' if len(pr) > 1 else ''
+        btns = ''.join(buy_btn(p['k'], v, max_q(akc, q, v), f'{title}, dydis {sz}', akc).replace('>Į krepšelį<', f' aria-label="Į krepšelį: {esc(title)}, dydis {sz}">{sz}<')
+                       for sz, p, v in vs)
+        p0 = vs[0][1]
+        off = round(pr[0] * 100) - round(pr[0] * 100 * pct / 100)
+        lis.append(f'<li><a href="/p/{p0["k"]}/"><img src="{esc(img_url(p0.get("img")))}" alt="{esc(title)}" width="270" height="250"{"" if len(lis) < 3 else LAZY}></a>'
+                   f'<h2>{esc(title)}</h2><p class="sp">{esc(facts)}</p><p class="sb">{nuo}{money(pr[0])}</p>'
+                   f'<p class="sk" data-iki="{iki}">Su kodu {code}: {nuo}{money(off / 100)}</p>'
+                   f'<p class="sp">Pasirink dydį – įdėsime į krepšelį:</p><div class="sz">{btns}</div></li>')
+    if not lis:
+        return None
+    url = f'{SITE}/k/ziemos-kostiumai/'
+    body = (SUIT_CSS + '<nav class="bc"><a href="/">BalticBite</a> › <a href="/k/apranga/">Apranga</a> › Žieminiai kostiumai</nav>'
+            '<h1>Žieminiai žvejybos kostiumai</h1>'
+            f'<p class="ak" data-iki="{iki}">−{pct} % su kodu {code} iki {lt_date(iki)} Kodas užsakyme jau bus įrašytas – paspausk „Pritaikyti“.</p>'
+            '<p>Striukė ir puskombinezonis. Pristatymas Lietuvoje nemokamas, prekę gali grąžinti per 14 dienų. Kainos su PVM.</p>'
+            f'<ul class="sg">{"".join(lis)}</ul>'
+            '<p class="vat">Atsparumo vandeniui, kvėpavimo ir temperatūros duomenys – gamintojo. Kodas galioja vieną kartą vienam el. paštui.</p>'
+            '<p><a href="/k/apranga/">Visa apranga</a> · <a href="/k/poledine-zukle/">Poledinė žūklė</a></p>'
+            # paspaudus dydį kodas įsirašo užsakymo formoje (checkout.js skaito bb_offer)
+            '<script>document.addEventListener("click",function(e){if(!e.target.closest||!e.target.closest(".sz [data-add]"))return;'
+            'try{var d=new Date().toLocaleDateString("sv-SE",{timeZone:"Europe/Vilnius"});'
+            f'if(d<="{iki}")localStorage.setItem("bb_offer",JSON.stringify({{code:"{code}",seen:new Date().toISOString(),use:true}}))}}catch(x){{}}}},true)</script>')
+    d = os.path.join(ROOT, 'k', 'ziemos-kostiumai')
+    os.makedirs(d, exist_ok=True)
+    open(os.path.join(d, 'index.html'), 'w', encoding='utf-8', newline='\n').write(
+        page('Žieminiai žvejybos kostiumai | BalticBite', 'Žieminiai žvejybos kostiumai Alaskan: dydžiai, kainos su PVM, nemokamas pristatymas Lietuvoje – BalticBite.',
+             url, body, [], battr='data-kc="apranga"'))
+    return url
+
+
+LAZY = ' loading="lazy"'
+
+
 def main():
     sys.stdout.reconfigure(encoding='utf-8')
     base, ext, brands = load()
@@ -598,6 +676,9 @@ def main():
             if pn > 1:
                 kpages.append(purl)
         curls.append(url)
+    su = suits_page(prods, akc, q)
+    if su:
+        curls.append(su)
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
           f'  <url><loc>{SITE}/</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>']
     sm += [f'  <url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>' for u in curls]
