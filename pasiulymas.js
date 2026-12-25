@@ -1,4 +1,4 @@
-/* BalticBite: a one-time offer of a discount code (now KALEDOS) after the visitor has been on the site for a while.
+/* BalticBite: a one-time offer of a discount code (now NAUJI2027) after the visitor has been on the site for a while.
    - Shown once per browser (localStorage "bb_offer" = {code, seen:ISO, use:true|false}), only until OFFER.until,
      after 40 s on the site or when a 2nd different product is opened, whichever comes first.
    - Never over the cookie banner (waits until a cookie choice exists), an open dialog (product, cart, checkout, info) or a page in print.
@@ -7,26 +7,26 @@
    - ?pasiulymas=1 shows it at once (for checking); ?pasiulymas=0 never. To end the offer early, set OFFER.code to "". */
 (function(){
 "use strict";
-const OFFER={code:"KALEDOS",until:"2026-12-24T23:59:59+02:00",waitMs:40000,products:2};
+const OFFER={code:"NAUJI2027",until:"2027-01-10T23:59:59+02:00",waitMs:40000,products:2};
 const KEY="bb_offer";
 const BB=window.BB||null;
 const QS=new URLSearchParams(location.search);
 if(!OFFER.code||QS.get("pasiulymas")==="0"||Date.now()>Date.parse(OFFER.until))return;
 
 const TX={
-  lt:{lab:"Kalėdinė dovana jums",big:"−10 % su kodu",small:"Krepšeliui nuo 40 €, galioja iki gruodžio 24 d. Netaikoma akcijinėms prekėms. Vienas kartas vienam el. pašto adresui.",
+  lt:{lab:"Naujametinė dovana jums",big:"−10 % su kodu",small:"Krepšeliui nuo 60 €, galioja iki sausio 10 d. Netaikoma akcijinėms prekėms. Vienas kartas vienam el. pašto adresui.",
       use:"Naudoti kodą",no:"Ne, ačiū",copy:"Kopijuoti",copied:"Nukopijuota",close:"Uždaryti",
       done:"Puiku! Kodas {c} bus įrašytas atsiskaitant – liks tik paspausti „Pritaikyti“."},
-  en:{lab:"A Christmas gift for you",big:"−10% with code",small:"For baskets from €40, valid until 24 December. Not valid on sale items. One use per e-mail address.",
+  en:{lab:"A New Year gift for you",big:"−10% with code",small:"For baskets from €60, valid until 10 January. Not valid on sale items. One use per e-mail address.",
       use:"Use the code",no:"No, thanks",copy:"Copy",copied:"Copied",close:"Close",
       done:"Great! The code {c} will be filled in at checkout – just press “Apply”."},
-  ru:{lab:"Рождественский подарок для вас",big:"−10 % по коду",small:"Для корзины от 40 €, действует до 24 декабря. Не распространяется на товары со скидкой. Один раз на один e-mail.",
+  ru:{lab:"Новогодний подарок для вас",big:"−10 % по коду",small:"Для корзины от 60 €, действует до 10 января. Не распространяется на товары со скидкой. Один раз на один e-mail.",
       use:"Использовать код",no:"Нет, спасибо",copy:"Копировать",copied:"Скопировано",close:"Закрыть",
       done:"Отлично! Код {c} будет вставлен при оформлении заказа – останется нажать «Применить»."},
-  pl:{lab:"Świąteczny prezent dla Ciebie",big:"−10% z kodem",small:"Dla koszyka od 40 €, ważny do 24 grudnia. Nie dotyczy produktów w promocji. Jeden raz na adres e-mail.",
+  pl:{lab:"Noworoczny prezent dla Ciebie",big:"−10% z kodem",small:"Dla koszyka od 60 €, ważny do 10 stycznia. Nie dotyczy produktów w promocji. Jeden raz na adres e-mail.",
       use:"Użyj kodu",no:"Nie, dziękuję",copy:"Kopiuj",copied:"Skopiowano",close:"Zamknij",
       done:"Świetnie! Kod {c} zostanie wpisany przy składaniu zamówienia – wystarczy kliknąć „Zastosuj”."},
-  de:{lab:"Ein Weihnachtsgeschenk für dich",big:"−10 % mit dem Code",small:"Ab 40 € Warenwert, gültig bis 24. Dezember. Nicht für reduzierte Artikel. Einmal pro E-Mail-Adresse.",
+  de:{lab:"Ein Neujahrsgeschenk für dich",big:"−10 % mit dem Code",small:"Ab 60 € Warenwert, gültig bis 10. Januar. Nicht für reduzierte Artikel. Einmal pro E-Mail-Adresse.",
       use:"Code verwenden",no:"Nein, danke",copy:"Kopieren",copied:"Kopiert",close:"Schließen",
       done:"Super! Der Code {c} wird an der Kasse eingetragen – du musst nur noch auf „Einlösen“ klicken."}
 };
