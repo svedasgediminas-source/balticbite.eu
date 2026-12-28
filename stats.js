@@ -402,6 +402,8 @@ function start(){
   watchFoot();
   hit("pv");
   if(!c)show(false);
+  /* "Gauk akcijas el. paštu" right after the cookie choice (akcijos-pastu.js) – loaded from here so that the static /k/ and /p/ pages have it too */
+  const ak=document.createElement("script");ak.src="/akcijos-pastu.js";ak.async=true;document.head.appendChild(ak);
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
 })();

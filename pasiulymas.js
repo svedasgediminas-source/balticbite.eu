@@ -44,6 +44,7 @@ function cookieChosen(){try{return !!(window.BBstats&&window.BBstats.consent&&wi
 function blocked(){
   if(document.querySelector("dialog[open]"))return true;
   const ck=document.getElementById("bbCk");if(ck&&!ck.hidden)return true;
+  if(window.BBak&&window.BBak.open()){t0=Date.now();seenP.clear();return true}/* the e-mail sign-up card first; the 40 s start when it is closed */
   if(!cookieChosen())return true;
   if(document.visibilityState==="hidden")return true;
   return false;

@@ -282,6 +282,30 @@ en:{cb:"Remind me once by email if I don’t finish my order",priv:"Privacy poli
 ru:{cb:"Напомните мне один раз по эл. почте, если я не завершу заказ",priv:"Политика конфиденциальности"},
 pl:{cb:"Przypomnijcie mi raz e-mailem, jeśli nie dokończę zamówienia",priv:"Polityka prywatności"}};
 const rt=()=>REMT[BB.lang()]||REMT.en;
+/* "Send me offers" checkbox under the e-mail (unticked by default; shown when the order app supports it and this browser has not signed up yet).
+   Sent once the box is ticked and the e-mail is complete – also when the order is not finished; the address still has to be confirmed by a link
+   (akcijos-pastu.js BBak.join). The admin keeps the same texts as the consent record (server/offers.js OFFER_BOX) – change both together. */
+const OFT={
+lt:{cb:"Noriu gauti BalticBite (MB „Baltgate“) akcijas, pasiūlymus ir žvejybos naujienas el. paštu. Atsisakyti galiu bet kada.",fb:"Sek mus „Facebook“ – ten akcijos ir žvejybos naujienos",go:"Sekti „Facebook“"},
+en:{cb:"I want to receive BalticBite (MB „Baltgate“) offers, deals and fishing news by e-mail. I can unsubscribe at any time.",fb:"Follow us on Facebook for offers and fishing news",go:"Follow on Facebook"},
+ru:{cb:"Хочу получать акции, предложения и рыболовные новости BalticBite (MB „Baltgate“) по эл. почте. Отписаться можно в любое время.",fb:"Подпишитесь на нас в Facebook: акции и рыболовные новости",go:"Подписаться в Facebook"},
+pl:{cb:"Chcę otrzymywać promocje, oferty i nowości wędkarskie BalticBite (MB „Baltgate“) e-mailem. Mogę zrezygnować w każdej chwili.",fb:"Obserwuj nas na Facebooku: promocje i nowości wędkarskie",go:"Obserwuj na Facebooku"},
+de:{cb:"Ich möchte Angebote, Aktionen und Angel-News von BalticBite (MB „Baltgate“) per E-Mail erhalten. Ich kann mich jederzeit abmelden.",fb:"Folge uns auf Facebook: Angebote und Angel-News",go:"Auf Facebook folgen"}};
+const oft=()=>OFT[BB.lang()]||OFT.en;
+let ofOn=false,ofSent="";
+const ofShow=()=>!!(cfg&&cfg.offers_on===true&&window.BBak&&(ofOn||!window.BBak.joined()));
+function ofSend(email){
+  const em=String(email||"").trim().toLowerCase();
+  if(!ofOn||!ofShow()||em===ofSent||!REM_EM.test(em)||em.length>160)return;
+  ofSent=em;window.BBak.join(em,"apmokejimas").catch(()=>{ofSent=""});
+}
+/* thank-you screens: a link to follow the shop on Facebook */
+function fbMount(){
+  const box=$("#coF .ok");if(!box||box.querySelector(".fbf"))return;
+  const d=document.createElement("div");d.className="fbf";
+  d.innerHTML=`<p>${esc(oft().fb)}</p><a class="btn btn-g" href="https://www.facebook.com/profile.php?id=61597298706166" target="_blank" rel="noopener">${esc(oft().go)}</a>`;
+  box.appendChild(d);
+}
 const sendTxt=()=>online()?s().send:xs().sendB;
 const MK=()=>BB.market()==="de"?"DE":"LT";
 /* DE užsakymus savininkas įjungia admin nustatymuose (orders_de_open) – iki LUCID registracijos jie sustabdyti: DE rinkoje prekes ir kainas matyti galima, užsakyti – ne.
@@ -340,6 +364,9 @@ css.textContent=`
 #co .acc{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:14.5px;line-height:1.45;cursor:pointer}
 #co .acc.rem{margin:-4px 0 14px;font-size:14px;color:var(--ink-2)}
 #co .acc.rem .nw{white-space:nowrap}
+#co .fbf{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+#co .fbf p{margin:0 0 10px}
+#co .fbf .btn{min-height:44px;text-decoration:none}
 #co .note{font-size:13.5px;color:var(--ink-3);margin:8px 0 0}
 #co .note.only{margin:4px 0 14px}
 #co .err{margin:14px 0 0;padding:10px 12px;border-left:3px solid var(--accent);background:var(--bg-2);font-size:14.5px}
@@ -476,6 +503,7 @@ function renderForm(err){
     <label class="f"><span>${esc(t.name)}</span><input type="text" name="name" autocomplete="name" required maxlength="120" value="${v("name")}"></label>
     <label class="f"><span>${esc(t.email)}</span><input type="email" name="email" autocomplete="email" required maxlength="160" value="${v("email")}"></label>
     ${cfg&&cfg.remind_cart?`<label class="acc rem"><input type="checkbox" name="remind"${rem.on?" checked":""}><span>${esc(rt().cb)} <span class="nw">(<button type="button" class="lnk" data-info="priv">${esc(rt().priv)}</button>)</span></span></label>`:""}
+    ${ofShow()?`<label class="acc rem"><input type="checkbox" name="offers"${ofOn?" checked":""}><span>${esc(oft().cb)}</span></label>`:""}
     <label class="f"><span>${esc(t.phone)}</span><input type="tel" name="phone" autocomplete="tel" required maxlength="40" value="${v("phone")}"></label>
   </fieldset>
   <fieldset><legend>${esc(t.dlv)}</legend>
@@ -659,7 +687,7 @@ function renderOk(r,warn){
     ${promoPartHTML(r.promo_cents)}${giftPartHTML(r.gift_cents)}
     ${bankHTML(pay,r.total_cents)}
   </div>`;
-  svMount(r.number);
+  svMount(r.number);fbMount();
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
 const giftPartHTML=c=>Number.isInteger(c)&&c>0?`<p class="note">${esc(gt().giftPart.replace("{x}",eur(c)))}</p>`:"";
@@ -671,7 +699,7 @@ function renderGiftPaid(r){
     <h3>${esc(xs().paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     <p>${esc(gt().paidGiftP)}</p>${giftPartHTML(r.gift_cents)}
   </div>`;
-  svMount(r.number);
+  svMount(r.number);fbMount();
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
@@ -696,6 +724,8 @@ $("#coF").addEventListener("input",e=>{
 $("#coF").addEventListener("change",e=>{
   if(mode==="gift"){giftChange(e);return}
   if(e.target.name==="remind"){remToggle(e.target.checked);return}
+  if(e.target.name==="offers"){ofOn=e.target.checked;ofSend(e.target.form.elements.email.value);return}
+  if(e.target.name==="email"){ofSend(e.target.value);return}
   if(e.target.name==="locker"){const x=(draft.lres||[]).find(y=>y.id===e.target.value);if(x){draft.locker=x;const b=$("#coLk");if(b)b.innerHTML=lockerListHTML()}return}
   if(e.target.name==="delivery"){
     const prev=draft.delivery;keep();
@@ -747,6 +777,7 @@ $("#coF").addEventListener("submit",async e=>{
   if(r.ok&&data.number){
     if(window.BBstats)BBstats.hit("order",{val:data.total_cents});
     if(body.promo_code)kalMark(body.promo_code);/* the cart's code reminder (paintGoal) stops */
+    ofSend(body.email);
     remDone();/* the order app marks this e-mail's unfinished-order draft as ordered: no reminder */
     Array.from(BB.cart().keys()).forEach(k=>BB.setQty(k,0));
     svOrder(data.number,body.email);/* the thank-you survey (optional) needs the order no. + e-mail */
@@ -1200,6 +1231,7 @@ function renderRet(){
   $("#coT").textContent=isG?g.t:t.t;$("#coBack").hidden=isG;
   $("#coF").innerHTML=`<div class="ok" role="status" data-ret="${esc(ret.nr)}">${h}</div>`;
   if(!isG&&(confirmed||ret.flag==="1"))svMount(ret.nr);
+  if(confirmed||ret.flag==="1")fbMount();
   $("#coFoot").hidden=false;
   const go=$("#coGo");go.textContent=t.okBtn;go.disabled=false;
 }
