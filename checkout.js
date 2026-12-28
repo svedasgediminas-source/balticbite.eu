@@ -317,6 +317,12 @@ function dovKind(ls){const d=dovC();if(!d||!ls.length)return"";
   if(d.suit_cents&&ls.some(l=>/kostium/i.test(l.lt)&&l.cents>=d.suit_cents))return"meskere";
   return ls.reduce((a,l)=>a+l.cents*l.qty,0)>=d.min_cents?"blizges":""}
 function dovDay(x){try{return new Intl.DateTimeFormat(BB.lang()==="en"?"en-GB":BB.lang(),{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(x+"T12:00:00Z"))}catch(e){return x}}
+/* the big strip above the shop's first screen (index.html #dovBan): short invitation only, the rules stay in the footer link */
+const DOVB={lt:["Pirk už {x}","ir dalyvauk žaidime","Laimėk 145 € vertės spiningą"],en:["Spend {x}","and join the game","Win a spinning rod worth €145"],
+  ru:["Купи на {x}","и участвуй в игре","Выиграй спиннинг за 145 €"],pl:["Kup za {x}","i weź udział w grze","Wygraj spinning o wartości 145 €"],de:["Kaufe für {x}","und spiel mit","Gewinne eine Spinnrute im Wert von 145 €"]};
+function dovBan(){const e=document.getElementById("dovBan");if(!e)return;const d=dovC(),t=DOVB[BB.lang()]||DOVB.en;
+  if(!d||!d.draw){e.hidden=true;return}
+  e.innerHTML=`<div class="di" aria-hidden="true"></div><div class="wrap"><strong>${esc(t[0].replace("{x}",Math.round(d.min_cents/100)+" €"))} <em>${esc(t[1])}</em></strong><span class="dw">${esc(t[2])}</span></div>`;e.hidden=false}
 const dovT=(t,k)=>t.replace("{g}",dt().g[k]);
 function dovForm(ls,code){const k=dovKind(ls);if(!k)return"";const t=dt(),d=dovC();
   return `<fieldset class="dov"><legend>${esc(dovT(t.leg,k))}</legend>${code?`<p class="note">${esc(t.code)}</p>`:`<p class="note">${esc(t.p)}</p>
@@ -329,7 +335,7 @@ function dovPd(p){
   const e=xmasEl("coDovPd","coShipPd");if(!e)return;const d=dovC();
   const c=p&&d?p.v.filter(v=>["out","vote"].indexOf(String(v[5]||""))<0).map(v=>Math.round(BB.vprice(v)*100)).filter(x=>x>0):[];
   const k=c.length?dovKind([{lt:String((p.lt||{}).n||""),cents:Math.min.apply(null,c),qty:1}]):"";
-  e.hidden=!k;e.innerHTML=k?`<span>🎁 ${esc(dovT(dt().pd,k).replace("{d}",dovDay(d.to)))} · <a class="lnk" href="${DOV_URL}" target="_blank" rel="noopener">${esc(dt().rl)}</a></span>`:"";
+  e.hidden=!k;e.innerHTML=k?`<span>🎁 ${esc(dovT(dt().pd,k).replace("{d}",dovDay(d.to)))}</span>`:"";
 }
 /* thank-you screens: a link to follow the shop on Facebook */
 function fbMount(){
@@ -1191,7 +1197,7 @@ function cfgLoad(now){
   if(cfgP)return cfgP;
   const wait=ms=>new Promise(r=>setTimeout(r,ms)),tries=now?2:3;
   const go=k=>cfgFetch().catch(e=>k+1<tries?wait(k?4000:1500).then(()=>go(k+1)):Promise.reject(e));
-  cfgP=go(0).then(c=>{cfg=c;cfgErr=false;cfgDone=true;cfgP=null;if(BB.setDeOpen)BB.setDeOpen(!!(c.DE&&c.DE.open===true));setButton();rerender();paintInfo();return c},
+  cfgP=go(0).then(c=>{cfg=c;cfgErr=false;cfgDone=true;cfgP=null;if(BB.setDeOpen)BB.setDeOpen(!!(c.DE&&c.DE.open===true));setButton();rerender();paintInfo();dovBan();return c},
     ()=>{cfgErr=true;cfgDone=true;cfgP=null;setButton();rerender();return null});
   return cfgP;
 }
@@ -1246,7 +1252,7 @@ function cartRestore(tok){
   }).catch(()=>{});
 }
 const rerender=()=>{if(dl.open&&!$("#coF .ok")){if(mode==="gift"){keepGift();renderGift()}else{keep();renderForm()}}else if(dl.open&&ret&&$("#coF .ok[data-ret]"))renderRet()};
-BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setButton()});BB.on("cart",rerender);
+BB.on("lang",()=>{rerender();setButton()});BB.on("market",()=>{rerender();setButton()});BB.on("lang",dovBan);BB.on("market",dovBan);BB.on("cart",rerender);
 
 /* ---------- return from Stripe Checkout (?order=BB-…&paid=1|0) ----------
    The page never claims "paid" on its own: the shop's order app is asked (POST /api/public/orders/status, order no. + e-mail) and answers paid=true

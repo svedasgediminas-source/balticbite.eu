@@ -135,8 +135,17 @@ function sameCat(kc){
   try{if(!document.referrer)return false;var u=new URL(document.referrer);return u.origin===location.origin&&u.pathname.indexOf("/k/"+kc+"/")===0}
   catch(e){return false}
 }
+/* žaidimo juosta iki 2027-01-24 (kaip parduotuvės #dovBan; tik kvietimas – taisyklės puslapio apačioje). Akcijai pasibaigus nebesirodo pati */
+function game(){
+  if(today()>"2027-01-24"||document.getElementById("dovBar"))return;
+  var h=document.querySelector("body>header");if(!h)return;
+  var a=document.createElement("a");a.id="dovBar";a.href="/";
+  a.style.cssText="display:block;background:#162A26;color:#fff;text-align:center;text-decoration:none;padding:11px 14px;font-weight:700;font-size:17px;line-height:1.35";
+  a.innerHTML='Pirk už 100 € <span style="color:#FF8A3D">ir dalyvauk žaidime</span> – laimėk 145 € vertės spiningą';
+  h.insertAdjacentElement("afterend",a);
+}
 function start(){
-  windows();paint();markVariant();
+  windows();paint();markVariant();game();
   var kc=document.body.getAttribute("data-kc"),kp=document.body.getAttribute("data-kp");
   if(kc&&sameCat(kc))kc=null;
   var go=function(){if(kc)stat("cat",{c:kc});if(kp)stat("prod",{k:kp})};

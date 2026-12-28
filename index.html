@@ -499,6 +499,13 @@ img,svg{display:block}
 .winbar button{text-decoration:underline;text-underline-offset:3px;margin-left:6px;white-space:nowrap}
 .winbar .wb-s{display:none}
 @media(max-width:600px){.winbar .wb-l{display:none}.winbar .wb-s{display:inline}.winbar .wrap{font-size:13px}}
+.dovban{display:block;position:relative;overflow:hidden;background:#162A26;color:#FFFFFF;text-decoration:none;border-bottom:1px solid var(--line)}.dovban[hidden]{display:none}
+.dovban .wrap{position:relative;padding-top:clamp(18px,2.6vw,34px);padding-bottom:clamp(18px,2.6vw,34px);min-height:clamp(170px,19vw,260px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:14px}
+.dovban strong{font:700 clamp(34px,5.2vw,72px)/.98 var(--fh);text-transform:uppercase;max-width:56%}.dovban strong em{display:block;font-style:normal;color:#FF8A3D}
+.dovban .dw{background:#FF8A3D;color:#162A26;border-radius:10px;padding:9px 14px;font:700 clamp(18px,2vw,28px)/1.1 var(--fh);position:relative;z-index:1}
+.dovban .di{position:absolute;top:0;right:0;bottom:0;width:42%;background:#FFFFFF url(img/zaidimas.webp) center/cover;clip-path:polygon(12% 0,100% 0,100% 100%,0 100%)}
+.dovban:focus-visible{outline:3px solid #FF8A3D;outline-offset:-3px}
+@media(max-width:600px){.dovban strong{max-width:64%}.dovban .di{width:38%}}@media print{.dovban{display:none}}
 .vat{font-size:12px;color:var(--ink-3)}
 .stock{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;color:var(--ink-2);min-height:16px}
 .stock .ui{width:15px;height:15px}
@@ -2326,6 +2333,8 @@ html.lock .bbl-dock{opacity:0;pointer-events:none}
 </header>
 
 <main id="top">
+  <!-- žaidimas „Pirk už 100 € ir dalyvauk“: turinį piešia checkout.js dovBan() iš užsakymų programos nustatymų (dov); taisyklės – tik nuoroda puslapio apačioje -->
+  <a class="dovban" id="dovBan" href="#catalog" hidden></a>
   <section class="hero" aria-labelledby="heroT">
     <div class="hmap" aria-hidden="true">
       <svg id="heroMap" viewBox="0 0 1440 640" preserveAspectRatio="xMaxYMid slice" focusable="false"></svg>
