@@ -4380,7 +4380,8 @@ function renderStatic(){
   /* "su PVM, pristatymas – atskirai" / "inkl. MwSt., zzgl. Versand": the shipping word opens the shipping dialog */
   const cs=d.catalogSub;$("#catalogSub").innerHTML=Array.isArray(cs)?`${esc(cs[0])}<button type="button" class="lnk" data-info="ship" aria-haspopup="dialog">${esc(cs[1])}</button>${esc(cs[2]||"")}`:esc(cs);
   $("#trust").innerHTML=d.usp.map(u=>`<li>${ui(u[0])}<h3>${esc(xmasTxt(u[1]))}</h3><p>${esc(u[2])}</p></li>`).join("");
-  $("#fLinks").innerHTML=d.links.map(l=>`<li><button type="button" class="fl${l[0]==="wd"?" fl-wd":""}" ${l[0]==="gift"?"data-gift":`data-info="${l[0]}"`} aria-haspopup="dialog">${esc(l[0]==="kas10"?winLabel(l[1]):l[1])}</button></li>`).join("");
+  $("#fLinks").innerHTML=d.links.map(l=>`<li><button type="button" class="fl${l[0]==="wd"?" fl-wd":""}" ${l[0]==="gift"?"data-gift":`data-info="${l[0]}"`} aria-haspopup="dialog">${esc(l[0]==="kas10"?winLabel(l[1]):l[1])}</button></li>`).join("")
+    +`<li><a class="fl" href="/dovanos-taisykles/">${esc({lt:"Dovanos ir burtų taisyklės",en:"Gift and draw rules (LT)",ru:"Правила подарков и розыгрыша (LT)",pl:"Regulamin prezentu i losowania (LT)",de:"Regeln zu Geschenk und Verlosung (LT)"}[lang]||"Dovanos ir burtų taisyklės")}</a></li>`;
   $("#avSw").setAttribute("aria-checked",String(st.avail));
   $("#legal").textContent=d.legal;$("#fCopy").textContent="© "+new Date().getFullYear()+" BalticBite";
   $("#annoD").textContent=d.depth;

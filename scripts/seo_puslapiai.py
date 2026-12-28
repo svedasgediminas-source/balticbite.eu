@@ -310,7 +310,8 @@ def rv_block(rv):
 
 
 FOOT_LINKS = ('<ul id="fLinks" class="fl-l"><li><a href="/#info-ship">Pristatymas</a></li><li><a href="/pirkimo-salygos/">Pirkimo sąlygos</a></li>'
-              '<li><a href="/grazinimas/">Grąžinimas</a></li><li><a href="/#info-priv">Privatumo politika</a></li></ul>')
+              '<li><a href="/grazinimas/">Grąžinimas</a></li><li><a href="/#info-priv">Privatumo politika</a></li>'
+              '<li><a href="/dovanos-taisykles/">Dovanos ir burtų taisyklės</a></li></ul>')  # ranka rašytas puslapis; pasibaigus akcijai nuorodą išimti
 
 
 def page(title, desc, canon, body, ld, img='', battr=''):

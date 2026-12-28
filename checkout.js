@@ -299,6 +299,38 @@ function ofSend(email){
   if(!ofOn||!ofShow()||em===ofSent||!REM_EM.test(em)||em.length>160)return;
   ofSent=em;window.BBak.join(em,"apmokejimas").catch(()=>{ofSent=""});
 }
+/* ---------- gift from 100 € (order app config "dov": {on,min_cents,suit_cents,to,draw}; LT market only) ----------
+   Items from min_cents -> 2 spinners; a suit from suit_cents -> an ice rod. Only for people who follow the shop on Facebook: the buyer types the
+   Facebook name, the owner checks it in admin before the gift is added. Not together with a discount code. The order app decides (server/dovana.js).
+   Full rules (Lithuanian): /dovanos-taisykles/ – the dates and the 30 participants there must match. Sharing is NOT a condition (Meta rules). */
+const DOV_URL="/dovanos-taisykles/",DOV_FB="https://www.facebook.com/profile.php?id=61597298706166";
+const DT={
+lt:{g:{blizges:"2 blizgės",meskere:"žieminė meškerė"},left:"Iki dovanos (2 blizgės) liko {x}",has:"Dovana: {g} – sekantiems mus „Facebook“",no:"su nuolaidos kodu nesumuojama",pd:"Perkant šią prekę iki {d} dovana – {g} (sekantiems mus „Facebook“)",leg:"🎁 Dovana: {g}",p:"Dovana tik tiems, kas seka BalticBite „Facebook“. Paspausk „Sekti“ ir įrašyk savo vardą – patikrinsime ir įdėsime dovaną į siuntą.",go:"Sekti „Facebook“",f:"Tavo vardas „Facebook“ (nebūtina)",code:"Su nuolaidos kodu dovana neteikiama. Jei nori dovanos – išimk kodą.",dr:"Kartu dalyvausi burtuose {w}: prizas – 145 € vertės spiningas. Burtai vyksta, jei yra bent 30 dalyvių.",rl:"Skaityti taisykles",ok:"🎁 Dovana ({g}): patikrinsime, ar seki mus „Facebook“, ir įdėsime į siuntą."},
+en:{g:{blizges:"2 lures",meskere:"an ice fishing rod"},left:"{x} more to get a gift (2 lures)",has:"Gift: {g} – for our Facebook followers",no:"not combined with a discount code",pd:"Buy this by {d} and get a gift – {g} (for our Facebook followers)",leg:"🎁 Gift: {g}",p:"The gift is only for people who follow BalticBite on Facebook. Follow us and enter your Facebook name – we will check it and add the gift to your parcel.",go:"Follow on Facebook",f:"Your Facebook name (optional)",code:"No gift with a discount code. Remove the code if you prefer the gift.",dr:"You also enter the draw on {w}: a spinning rod worth €145. The draw takes place if there are at least 30 participants.",rl:"Read the rules (in Lithuanian)",ok:"🎁 Gift ({g}): we will check that you follow us on Facebook and add it to your parcel."},
+ru:{g:{blizges:"2 блесны",meskere:"зимняя удочка"},left:"До подарка (2 блесны) осталось {x}",has:"Подарок: {g} – для подписчиков в Facebook",no:"не суммируется с кодом скидки",pd:"При покупке этого товара до {d} – подарок: {g} (для подписчиков в Facebook)",leg:"🎁 Подарок: {g}",p:"Подарок только для подписчиков BalticBite в Facebook. Подпишитесь и укажите своё имя в Facebook – мы проверим и положим подарок в посылку.",go:"Подписаться в Facebook",f:"Ваше имя в Facebook (необязательно)",code:"С кодом скидки подарок не предоставляется. Хотите подарок – уберите код.",dr:"Вы также участвуете в розыгрыше {w}: спиннинг за 145 €. Розыгрыш состоится, если участников не менее 30.",rl:"Читать правила (на литовском)",ok:"🎁 Подарок ({g}): мы проверим подписку в Facebook и положим его в посылку."},
+pl:{g:{blizges:"2 błystki",meskere:"wędka podlodowa"},left:"Do prezentu (2 błystki) brakuje {x}",has:"Prezent: {g} – dla obserwujących nas na Facebooku",no:"nie łączy się z kodem rabatowym",pd:"Kup ten produkt do {d}, a dostaniesz prezent: {g} (dla obserwujących nas na Facebooku)",leg:"🎁 Prezent: {g}",p:"Prezent tylko dla osób obserwujących BalticBite na Facebooku. Zaobserwuj nas i wpisz swoje imię z Facebooka – sprawdzimy i dołożymy prezent do paczki.",go:"Obserwuj na Facebooku",f:"Twoje imię na Facebooku (opcjonalnie)",code:"Z kodem rabatowym prezent nie przysługuje. Jeśli wolisz prezent, usuń kod.",dr:"Bierzesz też udział w losowaniu {w}: spinning o wartości 145 €. Losowanie odbędzie się, jeśli będzie co najmniej 30 uczestników.",rl:"Czytaj regulamin (po litewsku)",ok:"🎁 Prezent ({g}): sprawdzimy, czy obserwujesz nas na Facebooku, i dołożymy go do paczki."},
+de:{g:{blizges:"2 Blinker",meskere:"eine Eisangelrute"},left:"Noch {x} bis zum Geschenk (2 Blinker)",has:"Geschenk: {g} – für unsere Facebook-Follower",no:"nicht mit Rabattcode kombinierbar",pd:"Beim Kauf dieses Artikels bis {d} gibt es ein Geschenk: {g} (für unsere Facebook-Follower)",leg:"🎁 Geschenk: {g}",p:"Das Geschenk gibt es nur für Follower von BalticBite auf Facebook. Folge uns und trage deinen Facebook-Namen ein – wir prüfen das und legen das Geschenk ins Paket.",go:"Auf Facebook folgen",f:"Dein Facebook-Name (freiwillig)",code:"Mit Rabattcode gibt es kein Geschenk. Entferne den Code, wenn du das Geschenk möchtest.",dr:"Du nimmst auch an der Verlosung am {w} teil: eine Spinnrute im Wert von 145 €. Sie findet ab 30 Teilnehmern statt.",rl:"Regeln lesen (auf Litauisch)",ok:"🎁 Geschenk ({g}): Wir prüfen, ob du uns auf Facebook folgst, und legen es ins Paket."}};
+const dt=()=>DT[BB.lang()]||DT.en;
+function dovC(){const d=cfg&&cfg.dov;return d&&d.on===true&&MK()==="LT"&&Number.isInteger(d.min_cents)&&d.min_cents>0&&Number.isInteger(d.suit_cents)&&/^\d{4}-\d\d-\d\d$/.test(d.to||"")?d:null}
+/* "" | "blizges" | "meskere" – the same rule as the order app */
+function dovKind(ls){const d=dovC();if(!d||!ls.length)return"";
+  if(d.suit_cents&&ls.some(l=>/kostium/i.test(l.lt)&&l.cents>=d.suit_cents))return"meskere";
+  return ls.reduce((a,l)=>a+l.cents*l.qty,0)>=d.min_cents?"blizges":""}
+function dovDay(x){try{return new Intl.DateTimeFormat(BB.lang()==="en"?"en-GB":BB.lang(),{day:"numeric",month:"long",timeZone:"UTC"}).format(new Date(x+"T12:00:00Z"))}catch(e){return x}}
+const dovT=(t,k)=>t.replace("{g}",dt().g[k]);
+function dovForm(ls,code){const k=dovKind(ls);if(!k)return"";const t=dt(),d=dovC();
+  return `<fieldset class="dov"><legend>${esc(dovT(t.leg,k))}</legend>${code?`<p class="note">${esc(t.code)}</p>`:`<p class="note">${esc(t.p)}</p>
+    <a class="btn btn-g" href="${DOV_FB}" target="_blank" rel="noopener">${esc(t.go)}</a>
+    <label class="f"><span>${esc(t.f)}</span><input type="text" name="dov_fb" maxlength="80" autocomplete="off" value="${esc(draft.dov_fb||"")}"></label>`}
+    <p class="note sm">${!code&&d.draw?esc(t.dr.replace("{w}",dovDay(d.draw)))+" ":""}<a class="lnk" href="${DOV_URL}" target="_blank" rel="noopener">${esc(t.rl)}</a></p></fieldset>`}
+const dovOk=k=>k&&dt().g[k]?`<p class="note">${esc(dovT(dt().ok,k))}</p>`:"";
+/* product window: a line under the delivery line when this product alone brings the gift (the cheapest variant counts) */
+function dovPd(p){
+  const e=xmasEl("coDovPd","coShipPd");if(!e)return;const d=dovC();
+  const c=p&&d?p.v.filter(v=>["out","vote"].indexOf(String(v[5]||""))<0).map(v=>Math.round(BB.vprice(v)*100)).filter(x=>x>0):[];
+  const k=c.length?dovKind([{lt:String((p.lt||{}).n||""),cents:Math.min.apply(null,c),qty:1}]):"";
+  e.hidden=!k;e.innerHTML=k?`<span>🎁 ${esc(dovT(dt().pd,k).replace("{d}",dovDay(d.to)))} · <a class="lnk" href="${DOV_URL}" target="_blank" rel="noopener">${esc(dt().rl)}</a></span>`:"";
+}
 /* thank-you screens: a link to follow the shop on Facebook */
 function fbMount(){
   const box=$("#coF .ok");if(!box||box.querySelector(".fbf"))return;
@@ -362,6 +394,9 @@ css.textContent=`
 #co .sum li b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
 #co .sum li.tot{border-bottom:0;font-size:18px}#co .sum li.tot span{color:var(--ink)}
 #co .acc{display:flex;gap:12px;align-items:flex-start;margin:18px 0 6px;font-size:14.5px;line-height:1.45;cursor:pointer}
+#co .dov{margin-top:20px}
+#co .dov .btn{margin:2px 0 14px}
+#co .dov .note.sm,#co .dov .sm .lnk{font-size:12.5px;color:var(--ink-3)}
 #co .acc.rem{margin:-4px 0 14px;font-size:14px;color:var(--ink-2)}
 #co .acc.rem .nw{white-space:nowrap}
 #co .fbf{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
@@ -441,7 +476,7 @@ let mode="order",formCov=false;
 function lines(){
   /* a product vote ("Noriu šios prekės", stock "vote") is never ordered – the page never puts one in the basket; this is the last guard */
   return Array.from(BB.cart()).map(([key,q])=>{const r=BB.resolve(key);if(!r||(BB.isVote&&BB.isVote(r.i)))return null;const p=BB.P[r.i],v=p.v[r.j],L=p[BB.lang()]||p.lt;
-    const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
+    const lab=BB.vlabel(v);return{sku:String(v[0]),qty:q,lt:String((p.lt||{}).n||""),name:L.n+(lab&&lab!==L.n?", "+lab:""),cents:Math.round(BB.vprice(v)*100)}}).filter(x=>x&&x.cents>0)/* a variant without a price ("Kaina netrukus") is never ordered */;
 }
 /* ---------- shipping methods from the order app (LT market only) ---------- */
 let ship=null,shipSig="";
@@ -474,7 +509,7 @@ function shipCents(items,dlv,bulky){
   if(shipNew()){const m=shipMethod(dlv);if(!m)return 0;if(bulky&&isLocker(dlv))return null;const lt=cfg&&cfg.LT;const fr=ship.freeSet?ship.free:(lt&&lt.free_cents)||0;/* free-delivery limit from the server */
     if(fr&&items>=fr)return 0;return (bulky&&ship.bulkyC!=null?Math.max(ship.bulkyC,m.price_cents):m.price_cents)+smallFee(items)}
   const m=cfg&&cfg[MK()];if(!m)return 0;return m.free_cents&&items>=m.free_cents?0:m.ship_cents+smallFee(items)}
-function keep(){const f=$("#coF");if(mode!=="order"||!f||!f.elements.name||f.querySelector(".ok"))return;["name","email","phone","address","city","postcode","comment"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value;
+function keep(){const f=$("#coF");if(mode!=="order"||!f||!f.elements.name||f.querySelector(".ok"))return;["name","email","phone","address","city","postcode","comment","dov_fb"].forEach(k=>{if(f.elements[k])draft[k]=f.elements[k].value});const d=f.querySelector("[name=delivery]:checked");if(d)draft.delivery=d.value;const pm=f.querySelector("[name=pay]:checked");if(pm)draft.pay=pm.value;
   if(f.elements.accept)draft.accept=f.elements.accept.checked;if(f.elements.gcode)draft.gcode=f.elements.gcode.value;const gc=f.querySelector("details.gc");if(gc)draft.gcOpen=gc.open}
 const online=()=>!!(cfg&&cfg.stripe)&&draft.pay!=="transfer";/* online payment is the default when the order app offers it; the bank transfer stays one click away */
 
@@ -525,6 +560,7 @@ function renderForm(err){
     ${gf?`<li class="gift"><span>${esc(g.line.replace("{c}",gf.code))}</span><b>−${eur(gcut)}</b></li>`:""}
     <li class="tot"><span>${esc(gf||pr?g.due:t.total)}</span><b>${eur(due)}</b></li></ul>
   <p class="note" id="coWinF" hidden></p>
+  ${dovForm(ls,!!pr)}
   ${giftBoxHTML(items+sh-pcut)}
   ${short?`<p class="err" role="alert">${esc(t.min.replace("{s}",eur(min)).replace("{d}",eur(short)))}</p>`:""}
   <label class="acc"><input type="checkbox" name="accept" required${draft.accept?" checked":""}><span>${accHTML(t.acc)}</span></label>
@@ -684,7 +720,7 @@ function renderOk(r,warn){
     <h3>${esc(t.okT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
     ${warn?`<p class="err" role="alert">${esc(warn)}</p>`:""}
     <p>${esc(t.okP)}</p>
-    ${promoPartHTML(r.promo_cents)}${giftPartHTML(r.gift_cents)}
+    ${dovOk(r.dov)}${promoPartHTML(r.promo_cents)}${giftPartHTML(r.gift_cents)}
     ${bankHTML(pay,r.total_cents)}
   </div>`;
   svMount(r.number);fbMount();
@@ -697,7 +733,7 @@ function renderGiftPaid(r){
   $("#coT").textContent=t.t;
   $("#coF").innerHTML=`<div class="ok" role="status">
     <h3>${esc(xs().paidT)}</h3><p class="muted">${esc(t.okNr)}</p><p class="nr">${esc(r.number)}</p>
-    <p>${esc(gt().paidGiftP)}</p>${giftPartHTML(r.gift_cents)}
+    <p>${esc(gt().paidGiftP)}</p>${dovOk(r.dov)}${giftPartHTML(r.gift_cents)}
   </div>`;
   svMount(r.number);fbMount();
   $("#coFoot").hidden=false;
@@ -765,6 +801,7 @@ $("#coF").addEventListener("submit",async e=>{
   /* gift voucher: only the code is sent; the order app deducts min(balance, items + delivery). Covered in full -> no online payment */
   if(draft.gift)body.gift_code=draft.gift.code;
   if(draft.promo)body.promo_code=draft.promo.code;
+  else if((draft.dov_fb||"").trim()&&dovKind(ls))body.dov_fb=draft.dov_fb.trim();
   const cov=!!draft.gift&&formCov;
   const wantOnline=!cov&&online();/* the bank-transfer request is exactly the old one (no extra fields) unless the order app offers online payment */
   body.lang=BB.lang();/* the order app keeps the language for the "rate your purchase" e-mail */
@@ -1094,9 +1131,11 @@ function paintGoal(){
     else if(vDay()<=KAL.end&&!kalUsed()){
       /* only promotion items in the cart: the code gives nothing – no line */
       const z=ls.reduce((a,l)=>a+(akcSku(l.sku)?0:Math.round(l.cents*KAL.pct/100)*l.qty),0);
-      if(z>0)h=items<KAL.min?row("u-tag",fill(g.left,eur(KAL.min-items))):row("u-tag",`${fill(!offerOff&&offerCode()===KAL.code?g.au:g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`);
+      if(z>0&&!(z<1000&&dovKind(ls)))/* the gift is worth more than the code: only the gift line */h=items<KAL.min?row("u-tag",fill(g.left,eur(KAL.min-items))):row("u-tag",`${fill(!offerOff&&offerCode()===KAL.code?g.au:g.ok,eur(z))} <span class="co-gn">(${esc(g.no)})</span>`);
     }
   }
+  const dv=!(min&&items<min)&&dovC();
+  if(dv){const k=dovKind(ls);if(k)h+=row("u-tag",`${esc(dovT(dt().has,k))} <span class="co-gn">(${esc(dt().no)})</span>`);else if(ls.length&&items>=dv.min_cents*.3)h+=row("u-tag",esc(dt().left).replace("{x}",`<b>${esc(eur(dv.min_cents-items))}</b>`))}
   if(e.innerHTML!==h)e.innerHTML=h;e.hidden=!h;
 }
 let pdI=-1;
@@ -1104,7 +1143,7 @@ function paintInfo(){
   const p=pdI>=0?BB.P[pdI]:null;
   setInfo(infoEl("coShipPd","pd"),p?priceLine(!!(ship&&ship.bulky.has(p.k)),"pd"):"");
   setInfo(infoEl("coShipCart","cart"),BB.cart().size?priceLine(cartBulky(),"cart"):"");
-  xmasLine(p?xmasEl("coXmasPd","coShipPd"):null);
+  xmasLine(p?xmasEl("coXmasPd","coShipPd"):null);dovPd(p);
   const xc=xmasEl("coXmasCart","coShipCart");if(xc){if(BB.cart().size)xmasLine(xc);else{xc.hidden=true;xc.innerHTML=""}}
   paintGoal();
 }
@@ -1152,7 +1191,7 @@ function cfgLoad(now){
   if(cfgP)return cfgP;
   const wait=ms=>new Promise(r=>setTimeout(r,ms)),tries=now?2:3;
   const go=k=>cfgFetch().catch(e=>k+1<tries?wait(k?4000:1500).then(()=>go(k+1)):Promise.reject(e));
-  cfgP=go(0).then(c=>{cfg=c;cfgErr=false;cfgDone=true;cfgP=null;if(BB.setDeOpen)BB.setDeOpen(!!(c.DE&&c.DE.open===true));setButton();rerender();paintGoal();return c},
+  cfgP=go(0).then(c=>{cfg=c;cfgErr=false;cfgDone=true;cfgP=null;if(BB.setDeOpen)BB.setDeOpen(!!(c.DE&&c.DE.open===true));setButton();rerender();paintInfo();return c},
     ()=>{cfgErr=true;cfgDone=true;cfgP=null;setButton();rerender();return null});
   return cfgP;
 }
