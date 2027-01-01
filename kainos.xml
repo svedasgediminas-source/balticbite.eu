@@ -5823,15 +5823,6 @@
     <product_url>https://balticbite.eu/?p=lt-02866&amp;v=BSZI3000FD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
-  <product id="LRE4000FD">
-    <title>Ritė spiningavimui Lagoon Eagle 4000 (5+1)</title>
-    <item_price>35.00</item_price>
-    <manufacturer>Lagoon</manufacturer>
-    <manufacturer_code>LRE4000FD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-22_153450.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02867&amp;v=LRE4000FD</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
   <product id="LRH1000RD">
     <title>Ritė spiningavimui Lagoon Hawk 1000 (3+1)</title>
     <item_price>29.88</item_price>
@@ -5848,15 +5839,6 @@
     <manufacturer_code>LRH2000RD</manufacturer_code>
     <image_url>https://balticbite.eu/img/g/4372a3ae04c31535.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02869&amp;v=LRH2000RD</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="LRP3000RD">
-    <title>Ritė spiningavimui Lagoon Peregrin 3000 (9+1)</title>
-    <item_price>38.50</item_price>
-    <manufacturer>Lagoon</manufacturer>
-    <manufacturer_code>LRP3000RD</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/fead9a511d64c731.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02870&amp;v=LRP3000RD</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="MA10">
@@ -5920,24 +5902,6 @@
     <manufacturer_code>MI30</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2023/05/Rite-spiningavimui-Maximus-Indigo.jpg</image_url>
     <product_url>https://balticbite.eu/?p=lt-02877&amp;v=MI30</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="BWR-100">
-    <title>Ritė velkiavimui TROLLING MASTER Big Water BWR-100</title>
-    <item_price>30.00</item_price>
-    <manufacturer>Ecogroup</manufacturer>
-    <manufacturer_code>BWR-100</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-08-10_175627.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02879&amp;v=BWR-100</product_url>
-    <category>Žvejyba/Meškerės ir ritės</category>
-  </product>
-  <product id="TMR-300">
-    <title>Ritė velkiavimui TROLLING MASTER TMR-300</title>
-    <item_price>32.00</item_price>
-    <manufacturer>Ecogroup</manufacturer>
-    <manufacturer_code>TMR-300</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2018/11/vaizdas_2021-04-19_120420.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-02880&amp;v=TMR-300</product_url>
     <category>Žvejyba/Meškerės ir ritės</category>
   </product>
   <product id="J709">
@@ -9630,51 +9594,6 @@
     <product_url>https://balticbite.eu/?p=lt-04597&amp;v=WADER20047</product_url>
     <category>Žvejyba/Plūdinė žūklė</category>
   </product>
-  <product id="SF-CC18-XA">
-    <title>Termosas Zojirushi SF-CC18-XA 1.8L (Plienas)</title>
-    <item_price>92.00</item_price>
-    <manufacturer>Zojirushi</manufacturer>
-    <manufacturer_code>SF-CC18-XA</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/11/vaizdas_2021-11-29_191148.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04599&amp;v=SF-CC18-XA</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="SM-SHE48-VO">
-    <title>Termosas Zojirushi SM-SHE48-VO 0.48L</title>
-    <item_price>58.64</item_price>
-    <manufacturer>Zojirushi</manufacturer>
-    <manufacturer_code>SM-SHE48-VO</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/11/vaizdas_2021-11-29_194819.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04601&amp;v=SM-SHE48-VO</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="SM-YAF48-RA">
-    <title>Termosas Zojirushi SM-YAF48-RA 0.48 l (Raudonas)</title>
-    <item_price>90.00</item_price>
-    <manufacturer>Zojirushi</manufacturer>
-    <manufacturer_code>SM-YAF48-RA</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/11/vaizdas_2021-11-30_094521.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04602&amp;v=SM-YAF48-RA</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="SM-YAF48-TD">
-    <title>Termosas Zojirushi SM-YAF48-TD 0.48 l (Rudas)</title>
-    <item_price>90.00</item_price>
-    <manufacturer>Zojirushi</manufacturer>
-    <manufacturer_code>SM-YAF48-TD</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/11/vaizdas_2021-11-30_093927.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04603&amp;v=SM-YAF48-TD</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
-  <product id="SM-YAF48-XA">
-    <title>Termosas Zojirushi SM-YAF48-XA 0.48 l  (Plienas)</title>
-    <item_price>90.00</item_price>
-    <manufacturer>Zojirushi</manufacturer>
-    <manufacturer_code>SM-YAF48-XA</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/44465e751b90d325.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04604&amp;v=SM-YAF48-XA</product_url>
-    <category>Žvejyba/Dėžės ir aksesuarai</category>
-  </product>
   <product id="F0K3_F71V001">
     <title>Pintas valas jūriniam džigingui Toray Jigging PE Power Game (F71V), 200 m, PE 0,8 (5 kg)</title>
     <item_price>28.50</item_price>
@@ -10060,15 +9979,6 @@
     <manufacturer_code>K-1509-006</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-03-26_161641.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-04667&amp;v=K-1509-006</product_url>
-    <category>Žvejyba/Kabliukai ir pavadėliai</category>
-  </product>
-  <product id="K-1509-008">
-    <title>Trišakiai kabliukai Gurza ST-36 UV ORANG, #8</title>
-    <item_price>27.00</item_price>
-    <manufacturer>Gurza</manufacturer>
-    <manufacturer_code>K-1509-008</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2019/04/vaizdas_2021-03-26_161641.png</image_url>
-    <product_url>https://balticbite.eu/?p=lt-04667&amp;v=K-1509-008</product_url>
     <category>Žvejyba/Kabliukai ir pavadėliai</category>
   </product>
   <product id="K-1505-010">
@@ -10755,15 +10665,6 @@
     <product_url>https://balticbite.eu/?p=lt-05805&amp;v=AWSSGBXXL</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
-  <product id="MIRRI26M">
-    <title>Žieminis spiningas Maximus REVOLT ICE 26M 0,65m iki 30g</title>
-    <item_price>34.20</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MIRRI26M</manufacturer_code>
-    <image_url>https://balticbite.eu/img/g/b8fe5f1f129ba14a.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05806&amp;v=MIRRI26M</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
   <product id="MIRRI26MH">
     <title>Žieminis spiningas Maximus REVOLT ICE 26MH 0,65m iki 40g</title>
     <item_price>35.51</item_price>
@@ -11005,15 +10906,6 @@
     <manufacturer_code>MIRRISX302XXH</manufacturer_code>
     <image_url>https://www.luckytackle.eu/wp-content/uploads/2021/12/vaizdas_2022-01-03_124744.png</image_url>
     <product_url>https://balticbite.eu/?p=lt-05845&amp;v=MIRRISX302XXH</product_url>
-    <category>Žvejyba/Poledinė žūklė</category>
-  </product>
-  <product id="MIRRLSC302H">
-    <title>Žieminė meškerė Maximus Rascal Sport-Casting 75cm iki 50g</title>
-    <item_price>49.50</item_price>
-    <manufacturer>Maximus</manufacturer>
-    <manufacturer_code>MIRRLSC302H</manufacturer_code>
-    <image_url>https://www.luckytackle.eu/wp-content/uploads/2024/12/Ziemine-meskere-Maximus-Rascal-Sport-Casting.jpg</image_url>
-    <product_url>https://balticbite.eu/?p=lt-05846&amp;v=MIRRLSC302H</product_url>
     <category>Žvejyba/Poledinė žūklė</category>
   </product>
   <product id="BSIZ60">
